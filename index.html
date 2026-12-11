@@ -848,6 +848,55 @@ body.fsmode .sticky{z-index:70}
 .fbp-act{display:flex;padding:4px 8px}
 .fbp-act span{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:8px 0;color:#65676B;font-weight:600;font-size:14.5px;border-radius:6px}
 .noanim .fbp-img{opacity:1}
+/* chapter 5 tax mini-app */
+.stage.st-tax{max-width:620px}
+.tx{border-radius:16px;overflow:hidden;background:#F4F6FA;border:1px solid #D9DEE8;box-shadow:0 10px 30px rgba(15,30,70,.14);font-family:var(--sans);color:#14213D}
+.tx-hd{background:#142A5C;color:#fff;padding:22px 24px 54px;text-align:left}
+.tx-pill{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700}
+.tx-hd h3{font-size:26px;font-weight:700;margin:10px 0 6px;line-height:1.3}
+.tx-hd p{margin:0;font-size:14.5px;opacity:.85}
+.tx-sum{margin:-38px 18px 0;background:#fff;border-radius:14px;box-shadow:0 8px 24px rgba(15,30,70,.12);padding:16px 18px 18px;text-align:center;position:relative}
+.tx-lab{font-size:14.5px;color:#4A5568;font-weight:600}
+.tx-save{font-size:44px;font-weight:800;color:#1F8A5B;line-height:1.15;font-variant-numeric:tabular-nums}
+.tx-cap{display:inline-block;background:#EAF6EF;color:#1F6B4D;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600;margin-top:4px}
+.tx-cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.tx-box{border:1px solid #E1E6EE;border-radius:12px;padding:10px 8px;background:#FAFBFD;display:flex;flex-direction:column;gap:2px}
+.tx-box.aft{border-color:#BFE0CE;background:#F3FAF6}
+.tx-box small{font-size:13px;color:#4A5568}
+.tx-box b{font-size:24px;font-variant-numeric:tabular-nums}
+.tx-box.aft b{color:#1F8A5B}
+.tx-box em{font-style:normal;font-size:12px;color:#6B7280}
+.tx-in{padding:16px 20px 18px;display:flex;flex-direction:column;gap:14px}
+.tx-in label{display:grid;grid-template-columns:1fr auto;gap:6px 10px;font-size:15px;font-weight:600;align-items:center}
+.tx-in label b{font-variant-numeric:tabular-nums;color:#142A5C}
+.tx-in input[type=range]{grid-column:1/3;width:100%;accent-color:#142A5C;height:28px;cursor:pointer}
+.tx-note{font-size:12px;color:#6B7280;line-height:1.5}
+.tx.mini{font-size:12px;pointer-events:none}
+.tx.mini .tx-hd{padding:12px 14px 34px}.tx.mini .tx-hd h3{font-size:15px;margin:6px 0 3px}.tx.mini .tx-hd p{font-size:10.5px}.tx.mini .tx-pill{font-size:10px}
+.tx.mini .tx-sum{margin:-24px 10px 10px;padding:8px 10px 10px}.tx.mini .tx-save{font-size:26px}.tx.mini .tx-lab{font-size:10.5px}.tx.mini .tx-cap{font-size:9.5px;padding:2px 8px}
+.tx.mini .tx-box b{font-size:15px}.tx.mini .tx-box small{font-size:10px}.tx.mini .tx-box em{font-size:9px}
+.mb-w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:14px;align-items:center}
+.mb-l{display:flex;flex-direction:column;gap:8px}
+.mb-s{display:flex;align-items:center;gap:10px;font-size:15px;animation:fin .35s both;animation-delay:var(--d)}
+.mb-s .kc-b b{animation-delay:calc(var(--d) + .25s)}
+.mb-p{animation:rise .6s both;animation-delay:var(--d)}
+/* LINE reply */
+.lrow.in{justify-content:flex-start}
+.lbub.in{background:#fff;color:#111;border-bottom-right-radius:16px;border-bottom-left-radius:4px}
+.lbub.in:after{display:none}
+.llink{background:#fff;border-radius:14px;border-bottom-right-radius:4px;padding:10px 12px;max-width:82%;display:flex;flex-direction:column;gap:2px;cursor:pointer;box-shadow:0 1px 1px rgba(0,0,0,.12)}
+.llink .ll-top{font-size:12px;color:#1A73E8;word-break:break-all}
+.llink b{font-size:15px;color:#111;line-height:1.35}
+.llink small{font-size:13px;color:#6B7280}
+.lr-div{animation:fin .35s both;animation-delay:var(--d)}
+.lshot{background:#fff;border-radius:14px;border-bottom-left-radius:4px;overflow:hidden;max-width:78%;box-shadow:0 1px 1px rgba(0,0,0,.12)}
+.lsh-h{background:#142A5C;color:#fff;font-size:12.5px;padding:6px 12px}
+.lsh-b{display:flex;flex-direction:column;gap:3px;padding:9px 12px;font-size:14px;color:#14213D}
+.lsh-b b{color:#1F8A5B;font-size:16px}
+@media (max-width:820px){.mb-w{grid-template-columns:1fr}.tx-hd h3{font-size:21px}.tx-save{font-size:36px}.tx-cmp{grid-template-columns:1fr 1fr}.pill{padding:7px 10px;font-size:13.5px}}
+
+.llink .ll-top{word-break:normal;overflow-wrap:anywhere;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:820px){.pill{padding:6px 8px;font-size:12.5px}.pills{gap:4px}}
 </style></head><body>
 <header class="topnav"><div class="brand" id="brandSpark"><span class="bt">AI for FA · ทีม AI ส่วนตัว</span></div><nav class="pills" id="pills"></nav><div class="navctl"><button id="bPrev" title="ก่อนหน้า (ลูกศรขึ้น)"></button><button id="bNext" title="ถัดไป (ลูกศรลง หรือ Space)"><span class="lb">ถัดไป</span></button><button id="bPlay" title="เล่นอัตโนมัติ"><span class="lb">เล่นอัตโนมัติ</span></button></div><div class="progress" id="prog"></div></header>
 <section class="hero" id="hero">
@@ -926,9 +975,12 @@ deck:{title:'สไลด์พบคุณเจริญ มากทรัพ
 onepage:{title:'One-Page Summary · คุณเจริญ มากทรัพย์',sub:'เอกสาร · 1 หน้า A4',btn:'เปิดดูผลงานจริง',icon:I.doc,pages:[onepage]},
 fb:{title:'เช็กลิสต์ 5 ข้อ ก่อนต่ออายุกรมธรรม์',sub:'ภาพโพสต์ Facebook · 1:1',btn:'เปิดดูผลงานจริง',icon:I.img,pages:[fbpost]},
 dbd:{title:'รายงานงบการเงิน บจก. ศรีสุข กรุ๊ป จำกัด',sub:'รายงานแบบโต้ตอบ · 5 ปี',btn:'เปิดดูผลงานจริง',icon:I.chart,pages:[dbd]}
+,
+tax:{title:'คำนวณภาษี & สิทธิลดหย่อนประกัน 2569',sub:'Interactive Mini-App · คลิกเปิดลองกดจริง',btn:'เปิดลองกดจริง',icon:I.chart,pages:[function(){return txApp(false);}]}
 };
 function artCard(id){var A=ART[id];return '<button class="art" data-art="'+id+'" data-page="0"><span class="ico">'+ic(A.icon,22)+'</span><span class="tx"><span class="t">'+A.title+'</span><span class="s">'+A.sub+'</span></span><span class="go">'+A.btn+'</span></button>';}
 function thumbs(){return '<div class="thumbs">'+[slide1,slide2,slide3].map(function(f,i){return '<div class="thumb" role="button" tabindex="0" data-art="deck" data-page="'+i+'">'+f()+'</div>';}).join('')+'</div>';}
+function sw(r,o,s){return '<div class="swn"><div class="swn-h">สรุปสำหรับคุณ</div><div class="swn-r"><b class="k-r">ความเสี่ยง</b><span>'+r+'</span></div><div class="swn-r"><b class="k-o">โอกาส</b><span>'+o+'</span></div><div class="swn-r"><b class="k-s">กลยุทธ์</b><span>'+s+'</span></div></div>';}
 
 function li(c,h){return '<li'+(c?' class="'+c+'"':'')+'>'+h+'</li>';}
 var CH=[
@@ -977,7 +1029,19 @@ var CH=[
 {t:'ai',h:'<p><b>จุดที่น่าสังเกต</b> ปีล่าสุดกำไรโตช้ากว่ารายได้ แต่งบเปิดบอกไม่ได้ว่าเพราะอะไร อาจลงทุนขยาย อาจต้นทุนขึ้น หรืออาจรับงานมาร์จิ้นต่ำลง ลองถามเขาตรงๆ ดีกว่าเดาค่ะ เป็นคำถามที่เจ้าของกิจการชอบตอบ</p><div class="callout red"><b>ตัวเลขทั้งหมดเป็นของบริษัท ไม่ใช่รายได้ส่วนตัวของคุณสุธรรม</b> อย่าคุยสลับกันนะคะ</div><div class="swn"><div class="swn-h">สรุปสำหรับคุณ</div><div class="swn-r"><b class="k-r">ความเสี่ยง</b><span>ถ้าเดาเหตุผลแทนเขา อาจเข้าใจผิดและเสียความน่าเชื่อถือตั้งแต่ครั้งแรก</span></div><div class="swn-r"><b class="k-o">โอกาส</b><span>คำถามว่าทำไมกำไรโตช้ากว่ารายได้ เปิดทางให้เขาเล่าแผนธุรกิจ ซึ่งอาจนำไปสู่เรื่องความคุ้มครองและภาษี</span></div><div class="swn-r"><b class="k-s">กลยุทธ์</b><span>ในการพบครั้งแรก ถามเขาตรงๆ ว่าปีที่แล้วมีอะไรเปลี่ยนไปบ้าง แล้วจดคำตอบลงแฟ้มเพื่อเตรียมข้อเสนอครั้งถัดไป</span></div></div><p class="askq"><b>ร่างอีเมลขอเวลานัดคุยพร้อมแนบสรุปภาพรวมไว้ให้แล้ว ให้ส่งเมลออกให้เลยไหมคะ</b></p>'}
 ,{t:'user',h:'โอเค ส่งเมลเลยครับ'}
 ,{t:'ai',h:'<p>ส่งอีเมลขอเวลานัดคุยถึง<b>คุณสุธรรม ศรีสุข</b>เรียบร้อยแล้วค่ะ พร้อมแนบสรุปภาพรวมบริษัท และตั้งเตือนติดตามไว้ถ้ายังไม่มีการตอบกลับใน 4 วัน</p>'}
+]},
+{pill:'บทที่ 5 · มินิแอป',slide:'มินิแอป',role:'นักสร้างเครื่องมือ',chat:'มินิแอปคำนวณภาษี 2569',sub:'สร้างเครื่องมือเล็กๆ ให้ลูกค้าลองใช้เอง',tag:'บทที่ 5 · มินิแอปที่ลูกค้าใช้เองได้',beats:[
+{t:'empty'},
+{t:'user',h:'ลูกค้าใหม่ชื่อคุณพลอย (เพิ่งเริ่มวางแผนภาษี) ถามว่าก่อนเจอกันต้องส่งเอกสารอะไรไหม ช่วยสร้างมินิแอปคำนวณภาษี & สิทธิลดหย่อนประกัน 2569 แบบใช้ง่ายๆ ให้คุณพลอยลองกดเล่นเองก่อนเจอกันหน่อยครับ'},
+{t:'ai',think:'คิดอยู่ 8 วินาที',h:'<p>สร้างมินิแอปให้<b>คุณพลอย (ลูกค้าใหม่)</b>แล้วค่ะ เลื่อนปรับรายได้และงบประกันได้เอง ตัวเลขภาษีก่อนและหลังซื้อประกันจะเปลี่ยนตามทันที</p>'+artCard('tax')+sw('การขอเอกสารรายได้หรือภาษีตรงๆ มักทำให้ลูกค้ามือใหม่เกร็งหรือผัดวันไปก่อน',
+ 'ส่งมินิแอปส่วนตัวให้ลองกดเอง ช่วยลดความเกรงใจ และได้ตัวเลขงบจริงของลูกค้าก่อนวันเจอ',
+ 'ส่งลิงก์ทาง LINE ให้ลองกดแล้วแคปผลลัพธ์กลับมา จะได้เตรียมทางเลือกที่พอดีกับงบตั้งแต่วันแรก')+'<p class="askq"><b>สร้างมินิแอปพร้อมลิงก์เรียบร้อยแล้ว ให้ส่งให้คุณพลอยทาง LINE เลยไหมคะ</b></p>'},
+{t:'user',h:'โอเค ส่งให้คุณพลอยทาง LINE เลยครับ'},
+{t:'ai',h:'<p>ส่งลิงก์มินิแอปให้<b>คุณพลอย</b>ทาง LINE แล้วค่ะ และคุณพลอยตอบกลับมาพร้อมผลที่ลองคำนวณเอง</p>'+sw('ลูกค้ายังลังเลระหว่างบำนาญกับแบบอื่น ถ้าเสนอขายแบบเดียวอาจปิดไม่ได้',
+ 'ได้งบจริง 50,000 บาท และฐานภาษี 20% มาครบก่อนวันเจอ โดยไม่ต้องเค้นถาม',
+ 'เตรียมเทียบ 2 ทางเลือกในงบ 50,000 บาท คือบำนาญล้วน กับแบ่งเป็นบำนาญและสะสมทรัพย์ที่การันตีผลตอบแทนบางส่วน ให้ดูในวันนัดจริง')+''}
 ]}
+
 ];
 var KF={
 'client-portfolio.md':'<span class="h1">client-portfolio.md</span>\nแฟ้มลูกค้าชุดเดียวที่ทั้ง 5 บทบาทอ่าน · อัปเดตล่าสุด ศุกร์ 11 ธ.ค. 2569\nตัวละครสมมติเพื่อการสอน\n\n<span class="h2">บจก. ศรีสุข กรุ๊ป จำกัด</span>\n<span class="h3">คุณเจริญ มากทรัพย์ · Class B</span>\n· ผู้บริหารฝ่ายจัดซื้อ บจก. ศรีสุข กรุ๊ป\n· ถืออยู่ 3 ฉบับ · เบี้ยรวม 268,000 บาท/ปี · ทุนรวม 2,400,000 บาท\n   1) ประกันชีวิตตลอดชีพ · ทุน 1,000,000 · เบี้ย 48,000/ปี\n   2) สะสมทรัพย์ 15 ปี · ทุน 800,000 · เบี้ย 120,000/ปี\n   3) ยูนิตลิงก์ · ทุน 600,000 · เบี้ย 100,000/ปี\n· ก.พ. 2569 ยื่นประกันสุขภาพ ไม่ผ่าน · ยังไม่รู้เหตุผล\n· พบล่าสุด 28 พ.ย. 2569 · ขอดู 2 ทางเลือก แผนออมทรัพย์ กับแผนส่งต่อมรดก\n· นัดถัดไป เสาร์ 12 ธ.ค. 2569 10:00\n· จะแนะนำคุณสุธรรม ศรีสุข (MD) ให้รู้จัก\n· ชื่อภรรยาและลูก: ไม่มีข้อมูล\n\n<span class="h3">คุณอรทัย มั่นคง · Class C</span>\n· ผู้จัดการฝ่ายบุคคล บจก. ศรีสุข กรุ๊ป · เพื่อนร่วมงานคุณเจริญ\n· เบี้ยครบกำหนด 3 ธ.ค. 2569 · หักบัญชีอัตโนมัติ\n\n<span class="h3">คุณสุธรรม ศรีสุข · ว่าที่ลูกค้า (คาดว่า Class A)</span>\n· กรรมการผู้จัดการ และผู้มีอำนาจลงนามคนเดียว\n· คุณเจริญเป็นผู้แนะนำ · ยังไม่เคยพบ\n· ข้อมูลบริษัท: ดู dbd-cache.md\n\n<span class="h2">บ้านศรีวัฒนกุล</span>\n<span class="h3">คุณอาทิตย์ ศรีวัฒนกุล · Class A</span>\n· พบล่าสุด 25 ต.ค. 2569\n<span class="h3">คุณปิยะดา ศรีวัฒนกุล · Class B</span>\n· ภรรยาคุณอาทิตย์ · อยู่บ้านเดียวกัน\n· พบล่าสุด 2 พ.ย. 2569\n\n<span class="h2">เครือข่ายของบ้านศรีวัฒนกุล</span>\n<span class="h3">คุณศุภชัย ดีตระกูล · Class B</span>\n· เพื่อนรุ่นพี่ของคุณอาทิตย์\n· พบล่าสุด 24 พ.ย. 2569 · ปรับแผนหลังเปลี่ยนงานใหม่ รายได้เพิ่มขึ้น · กังวลค่าเทอมลูกในอีก 5 ปี\n· คำรับปาก: ส่งแผนการศึกษา 2 ทางเลือก ภายใน 4 ธ.ค. 2569\n· รายได้ใหม่: ยังไม่มีข้อมูล\n<span class="h3">คุณสมชาย ใจดี · Class C</span>\n· ลูกน้องเก่าของคุณศุภชัย · คุณศุภชัยแนะนำมาเมื่อปี 2567\n· เบี้ยครบกำหนด 12 พ.ย. 2569 · ชำระเอง\n<span class="h3">คุณวิภา พูนสุข · Class D</span>\n· เพื่อนสนิทคุณปิยะดา\n· เบี้ยครบกำหนด 29 พ.ย. 2569 · ชำระเอง',
@@ -1077,7 +1141,7 @@ var pane='<div class="lp"><div class="lph"><span class="lbk">'+ic('<path d="M15 
 +'<div class="lpc"><span class="dchip">วันนี้ · ศ. 11 ธ.ค. 2569</span>'+file+text+'</div>'
 +'<div class="lpf"><span class="lpl">+</span><span class="lin flip" style="--d:1.8s"><span class="fo snip">สวัสดีค่ะคุณเจริญ ขอบคุณที่…</span><span class="fi ph2">Aa</span></span><span class="lsend" style="--d:1.7s">'+ic(I.send,17)+'</span></div></div>';
 return '<div class="sc"'+D(0)+'>'+sch(I.chat,'ส่งไฟล์สรุปหน้าเดียวผ่าน LINE','ส่งแล้ว ✓',2.8)+'<div class="lps one">'+pane+'</div></div>';}
-function renderCard(c){return c.t==='fbpage'?fbPageCard(c):c.t==='block'?blockCard(c):c.t==='sched'?schedCard(c):c.t==='mail'?mailCard(c):c.t==='audio'?audioCard(c):c.t==='cal'?calCard(c):c.t==='files'?filesCard(c):c.t==='list'?listCard(c):c.t==='draft'?draftCard(c):c.t==='line'?lineCard(c):c.t==='linepdf'?linePdfCard(c):c.t==='brand'?brandCard(c):c.t==='dw'?dwCard(c):sheetCard(c);}
+function renderCard(c){return c.t==='build'?buildCard(c):c.t==='linereply'?lineReplyCard(c):c.t==='fbpage'?fbPageCard(c):c.t==='block'?blockCard(c):c.t==='sched'?schedCard(c):c.t==='mail'?mailCard(c):c.t==='audio'?audioCard(c):c.t==='cal'?calCard(c):c.t==='files'?filesCard(c):c.t==='list'?listCard(c):c.t==='draft'?draftCard(c):c.t==='line'?lineCard(c):c.t==='linepdf'?linePdfCard(c):c.t==='brand'?brandCard(c):c.t==='dw'?dwCard(c):sheetCard(c);}
 function stageHTML(sp){return '<div class="chips stgw"><button class="think">'+spark(18)+'<span>'+sp.title+'</span><i class="dur">'+sp.dur+'</i>'+ic(I.chev,14)+'</button><div class="stg">'+sp.cards.map(renderCard).join('')+'</div></div>';}
 var BGF=function(lines){return {name:'brand-style-guide.md',find:'สี และ ฟอนต์',lines:lines};};
 var STGMAP={
@@ -1085,6 +1149,8 @@ var STGMAP={
 '1.7':{ms:4600,title:'ตั้งเวลาส่งแจ้งเตือนล่วงหน้าให้ลูกค้า 138 คน',dur:'4 วินาที',cards:[{t:'sched'}]},
 '3.7':{ms:4400,title:'เขียนอีเมลและส่งถึงคุณสุธรรม',dur:'4 วินาที',cards:[{t:'mail'}]},
 '2.11':{ms:3800,title:'เผยแพร่โพสต์ลงเพจ Facebook',dur:'3 วินาที',cards:[{t:'fbpage'}]},
+'4.2':{ms:4200,title:'สร้างมินิแอปคำนวณภาษีและสิทธิลดหย่อนประกัน 2569',dur:'4 วินาที',cards:[{t:'build'}]},
+'4.4':{ms:4800,title:'ส่งลิงก์มินิแอปทาง LINE ให้คุณพลอย',dur:'4 วินาที',cards:[{t:'linereply'}]},
 '0.2':{ms:4800,title:'เปิดปฏิทินและแฟ้มลูกค้า',dur:'5 วินาที',cards:[{t:'cal'},{t:'files',d:2.0,title:'ค้นแฟ้มและกฎที่เกี่ยวข้อง',icon:I.doc,tag:'บ้านเดียวกัน 2 คน',files:[{name:'client-portfolio.md',find:'ศรีวัฒนกุล',lines:[['คุณอาทิตย์ ศรีวัฒนกุล · Class A','y'],['คุณปิยะดา · ภรรยา อยู่บ้านเดียวกัน','c'],['พบล่าสุด 47 วันก่อน','r']]},{name:'fa-rules.md',find:'Class A',lines:[['รอบพบ Class A ทุก 15 วัน','y'],['คนบ้านเดียวกัน นัดวันเดียวกัน','c'],['กันบ่ายศุกร์ 2 ช่องไว้เสนอขาย','g']]}],badges:[['เกินรอบ 32 วัน','r'],['จัดคู่วันเดียวกัน','c'],['กันช่องเสนอขาย','g']]}]},
 '0.4':{ms:3400,title:'เปิดแฟ้มคุณเจริญ เทียบกับกฎของคุณ',dur:'3 วินาที',cards:[{t:'files',title:'ค้นข้อเท็จจริงจากแฟ้มเดียวกัน',icon:I.doc,tag:'พบข้อห้าม 2 ข้อ',files:[{name:'client-portfolio.md',find:'เจริญ',lines:[['คุณเจริญ มากทรัพย์ · Class B','y'],['ก.พ. 2569 ยื่นสุขภาพ ไม่ผ่าน','r'],['พบล่าสุด 28 พ.ย. ขอดู 2 ทางเลือก',null],['จะแนะนำ คุณสุธรรม ศรีสุข (MD)','c']]},{name:'fa-rules.md',find:'ห้าม',lines:[['7. ห้ามเสนอสุขภาพซ้ำ ถ้ายังไม่รู้เหตุผล','r'],['8. ไม่รู้ชื่อคนในครอบครัว อย่าเดา',null],['9. เรื่องกรมธรรม์ของลูกค้าคนหนึ่ง ห้ามพูดกับอีกคน','r']]}],badges:[['② ห้ามเสนอสุขภาพ','r'],['④ โอกาสใหม่ คุณสุธรรม','c'],['⑤ ข้อมูล PDPA','y']]}]},
 '1.2':{ms:4700,title:'เปิดแฟ้มลูกค้า ไล่ดูสถานะเบี้ยทีละราย',dur:'4 วินาที',cards:[{t:'list'}]},
@@ -1105,6 +1171,25 @@ return '<div class="lp'+(dim?' lp2':'')+'"><div class="lph"><span class="lbk">'+
 +'<div class="lpc"><span class="dchip">วันนี้ · ศ. 11 ธ.ค. 2569</span><div class="lrow" style="--d:'+t0+'s"><span class="lstat"><small>ส่งแล้ว ✓</small><time>'+time+'</time></span><div class="lbub">'+msg+'</div></div></div>'
 +'<div class="lpf"><span class="lpl">+</span><span class="lin flip" style="--d:'+(t0-0.1).toFixed(2)+'s"><span class="fo snip">'+snip+'</span><span class="fi ph2">Aa</span></span><span class="lsend" style="--d:'+(t0-0.25).toFixed(2)+'s">'+ic(I.send,17)+'</span></div></div>';}
 function lineCard(c){return '<div class="sc"'+D(0)+'>'+sch(I.chat,'ส่งผ่าน LINE ให้ 2 ราย','ส่งแล้ว 2 จาก 2 ✓',2.7)+'<div class="lps">'+linePane('คุณสมชาย ใจดี',LMSG.sc,'15:42',0.7,false)+linePane('คุณวิภา พูนสุข',LMSG.wi,'15:43',2.0,true)+'</div></div>';}
+
+/* ---------- chapter 5: tax mini-app ---------- */
+function txPit(n){var br=[[150000,0],[300000,.05],[500000,.10],[750000,.15],[1000000,.20],[2000000,.25],[5000000,.30],[Infinity,.35]],tax=0,prev=0,rate=0;
+for(var i=0;i<br.length;i++){if(n>prev){tax+=(Math.min(n,br[i][0])-prev)*br[i][1];rate=br[i][1];}prev=br[i][0];if(n<=br[i][0])break;}
+return {tax:Math.round(tax),rate:Math.round(rate*100)};}
+function txFmt(n){return Math.round(n).toLocaleString('en-US');}
+function txCalc(inc,bud){var ded=Math.min(bud,300000);var net0=Math.max(0,inc-Math.min(inc*0.5,100000)-60000);var net1=Math.max(0,net0-ded);var a=txPit(net0),b=txPit(net1);return {ded:ded,net0:net0,net1:net1,t0:a.tax,t1:b.tax,r0:a.rate,r1:b.rate,save:a.tax-b.tax};}
+function txApp(mini){var inc=999500,bud=50000,r=txCalc(inc,bud);
+return '<div class="tx'+(mini?' mini':'')+'" data-tx><div class="tx-hd"><span class="tx-pill">ปีภาษี 2569</span><h3>ซื้อประกันแล้วประหยัดภาษีได้เท่าไหร่?</h3><p>คำนวณภาษีเงินได้บุคคลธรรมดาแบบง่าย สำหรับผู้มีรายได้จากเงินเดือน</p></div>'
++'<div class="tx-sum"><div class="tx-lab">ภาษีที่ประหยัดได้จากแผนประกันใหม่</div><div class="tx-save">฿<span data-k="save">'+txFmt(r.save)+'</span></div><div class="tx-cap">ฐานภาษีสูงสุดตอนนี้ <span data-k="r0">'+r.r0+'</span>% · ทุกหมื่นที่ลดหย่อนได้ ประหยัดประมาณ <span data-k="per">'+txFmt(r.r0*100)+'</span> บาท</div>'
++'<div class="tx-cmp"><div class="tx-box"><small>ก่อนซื้อประกันใหม่</small><b>฿<span data-k="t0">'+txFmt(r.t0)+'</span></b><em>เงินได้สุทธิ <span data-k="net0">'+txFmt(r.net0)+'</span> · ฐานภาษี <span data-k="rr0">'+r.r0+'</span>%</em></div><div class="tx-box aft"><small>หลังซื้อประกันใหม่</small><b>฿<span data-k="t1">'+txFmt(r.t1)+'</span></b><em>เงินได้สุทธิ <span data-k="net1">'+txFmt(r.net1)+'</span> · ฐานภาษี <span data-k="rr1">'+r.r1+'</span>%</em></div></div></div>'
++(mini?'':'<div class="tx-in"><label><span>รายได้ต่อปี (เงินเดือนทั้งปี)</span><b>฿<output data-k="inc">'+txFmt(inc)+'</output></b><input type="range" data-in="inc" min="200000" max="3000000" step="500" value="'+inc+'" aria-label="รายได้ต่อปี"></label>'
++'<label><span>งบประกันและประกันบำนาญที่วางแผนไว้</span><b>฿<output data-k="bud">'+txFmt(bud)+'</output></b><input type="range" data-in="bud" min="0" max="300000" step="1000" value="'+bud+'" aria-label="งบประกัน"></label>'
++'<div class="tx-note">หักค่าใช้จ่าย 50% ไม่เกิน 100,000 บาท และค่าลดหย่อนส่วนตัว 60,000 บาท · ลดหย่อนประกันชีวิตรวมประกันบำนาญได้ตามเพดานที่กฎหมายกำหนด · ตัวเลขเป็นการคำนวณอย่างง่ายเพื่อประกอบการวางแผน</div></div>')
++'</div>';}
+function txUpdate(root){var inc=+root.querySelector('[data-in=inc]').value,bud=+root.querySelector('[data-in=bud]').value,r=txCalc(inc,bud);
+var set=function(k,v){[].forEach.call(root.querySelectorAll('[data-k='+k+']'),function(e){e.textContent=v;});};
+set('inc',txFmt(inc));set('bud',txFmt(bud));set('save',txFmt(r.save));set('r0',r.r0);set('rr0',r.r0);set('rr1',r.r1);set('per',txFmt(r.r0*100));set('t0',txFmt(r.t0));set('t1',txFmt(r.t1));set('net0',txFmt(r.net0));set('net1',txFmt(r.net1));}
+document.addEventListener('input',function(e){var t=e.target;if(t&&t.matches&&t.matches('[data-in]')){var root=t.closest('[data-tx]');if(root)txUpdate(root);}});
 
 /* ---------- v4 execution cards ---------- */
 function gcShell(days,cols,extra,RH){RH=RH||36;var H=8*RH;var tl='';for(var i=0;i<=8;i++)tl+='<span class="gc-tl" style="top:'+(i*RH)+'px">'+pad2(9+i)+':00</span>';
@@ -1148,6 +1233,25 @@ return '<div class="sc"'+D(0)+'>'+sch(I.img,'เผยแพร่โพสต�
 +'<div class="fbp-cap">'+cap+'</div><div class="fbp-img">'+fbpost()+'</div>'
 +'<div class="fbp-cnt"><span>ถูกใจ 0</span><span>0 ความคิดเห็น · 0 แชร์</span></div>'
 +'<div class="fbp-act"><span>'+like+'ถูกใจ</span><span>'+cmt+'แสดงความคิดเห็น</span><span>'+shr+'แชร์</span></div></div></div>';}
+
+/* ----- ch5: building the mini-app + LINE send and client reply ----- */
+function buildCard(c){
+var steps=[['วางโครงหน้าแอปและหัวข้อ ปีภาษี 2569',.4],['ใส่ตารางอัตราภาษีแบบขั้นบันได ปี 2569',1.0],['ตั้งเพดานลดหย่อนประกันชีวิต 100,000 บาท และประกันบำนาญ',1.6],['ทำตัวเลขให้คำนวณใหม่ทันทีเมื่อเลื่อนปรับค่า',2.2],['ตรวจผลก่อนและหลังซื้อประกัน',2.8]];
+var li=steps.map(function(s){return '<div class="mb-s" style="--d:'+s[1]+'s"><span class="kc-b"><i></i><b>'+TICK+'</b></span><span>'+s[0]+'</span></div>';}).join('');
+return '<div class="sc"'+D(0)+'>'+sch(I.chart,'สร้างมินิแอป คำนวณภาษี & สิทธิลดหย่อนประกัน 2569','สร้างเสร็จ ✓',3.3)+'<div class="mb-w"><div class="mb-l">'+li+'</div><div class="mb-p" style="--d:1.2s">'+txApp(true)+'</div></div></div>';}
+function lineReplyCard(c){
+var msg='ทำแอปคำนวณภาษีอย่างง่ายให้คุณพลอยลองกดดูเล่นๆ ค่ะ กดเสร็จแคปส่งกลับมาได้เลย จะได้ช่วยวางงบให้ตรงกับแผนการเงินที่สุดค่ะ';
+var link='<div class="lrow" style="--d:.7s"><span class="lstat"><small>ส่งแล้ว ✓</small><time>10:12</time></span><div class="llink" role="button" tabindex="0" data-art="tax" data-page="0"><span class="ll-top">claude.ai/artifact/tax-insurance-2569-ploy</span><b>คำนวณภาษี & สิทธิลดหย่อนประกัน 2569</b><small>กดลองคำนวณภาษีด้วยตัวเอง</small></div></div>';
+var text='<div class="lrow" style="--d:1.3s"><span class="lstat"><small>ส่งแล้ว ✓</small><time>10:12</time></span><div class="lbub">'+msg+'</div></div>';
+var inb=function(h,d,cls){return '<div class="lrow in '+(cls||'')+'" style="--d:'+d+'s"><div class="lbub in">'+h+'</div></div>';};
+var shot='<div class="lrow in" style="--d:3.1s"><div class="lshot"><div class="lsh-h">ภาพหน้าจอผลคำนวณ</div><div class="lsh-b"><span>ฐานภาษี 20%</span><span>งบประกัน 50,000 บาท</span><b>ประหยัดภาษีเพิ่ม ฿10,000</b></div></div></div>';
+var pane='<div class="lp"><div class="lph"><span class="lbk">'+ic('<path d="M15 5l-7 7 7 7"/>',20)+'</span><b>คุณพลอย (ลูกค้าใหม่)</b><span class="lhi">'+ic(I.menu,19)+'</span></div>'
++'<div class="lpc"><span class="dchip">วันนี้ · ศ. 11 ธ.ค. 2569</span>'+link+text
++'<span class="dchip lr-div" style="--d:2.3s">1 ชั่วโมงต่อมา · คุณพลอยตอบกลับ</span>'
++inb('ดีเลยค่ะ ความรู้ภาษีแทบเป็น 0 เลย 5555',2.6)+shot
++inb('ตอนนี้น่าจะประมาณนี้ค่ะ ปีนี้น่าจะมีงบทำประกันประมาณ 50,000 ค่ะ แต่ยังไม่แน่ใจว่าควรทำบำนาญอย่างเดียวหรือกระจายแบบอื่นดี',3.6)
++'</div><div class="lpf"><span class="lpl">+</span><span class="lin"><span class="ph2">Aa</span></span><span class="lsend">'+ic(I.send,17)+'</span></div></div>';
+return '<div class="sc"'+D(0)+'>'+sch(I.chat,'ส่งลิงก์มินิแอปทาง LINE และรับคำตอบจากคุณพลอย','คุณพลอยตอบกลับแล้ว ✓',4.2)+'<div class="lps one">'+pane+'</div></div>';}
 
 (function(){
 function $(s){return document.querySelector(s);}
@@ -1214,7 +1318,7 @@ var ms=$$('.msg',inner).filter(function(m){return m.style.display!=='none';}),la
 function render(g){var f=flat[g];if(f.ci!==st.ci){buildChapter(f.ci,f.bi);}else if(f.bi>st.bi){hint=follow;for(var i=st.bi+1;i<=f.bi;i++)addBeat(f.ci,i,i===f.bi);hint=null;}else if(f.bi<st.bi){flushPend();$$('.msg',inner).forEach(function(m){if(+m.getAttribute('data-bi')>f.bi)m.remove();});if(f.bi===0)addBeat(f.ci,0,false);updPill();}st={ci:f.ci,bi:f.bi};}
 var lastG=-2;
 function onScroll(){var h=document.documentElement.scrollHeight-window.innerHeight;$('#prog').style.width=(h>0?Math.min(100,window.scrollY/h*100):0)+'%';var g=gNow();
-var pi=g<0?-1:flat[g].ci;$$('.pill').forEach(function(p){p.classList.toggle('on',+p.getAttribute('data-pill')===pi);});
+var pi=g<0?-1:flat[g].ci;$$('.pill').forEach(function(p){p.classList.toggle('on',+p.getAttribute('data-pill')===pi);});var onp=$('.pill.on');var pl=$('#pills');if(onp&&pl&&pl.scrollWidth>pl.clientWidth){var L=onp.offsetLeft-pl.offsetLeft-(pl.clientWidth-onp.offsetWidth)/2;pl.scrollTo({left:Math.max(0,L),behavior:'instant'});}
 if(g!==lastG){lastG=g;render(Math.max(0,g));}}
 function goBeat(t){if(t<0){window.scrollTo({top:0,behavior:'smooth'});return;}if(t>=total){window.scrollTo({top:$('#end').offsetTop-52,behavior:'smooth'});return;}var cur=gNow();window.scrollTo({top:story.offsetTop+t*BEAT+4,behavior:Math.abs(t-cur)>2?'auto':'smooth'});}
 function next(){var g=gNow();if(g>=total-1){stopPlay();goBeat(total);return;}goBeat(g+1);}
@@ -1240,7 +1344,7 @@ t=e.target.closest('[data-ch]');if(t){goBeat(first[+t.getAttribute('data-ch')]);
 t=e.target.closest('[data-pill]');if(t){var v=+t.getAttribute('data-pill');goBeat(v<0?-1:first[v]);return;}
 t=e.target.closest('.think');if(t){t.parentNode.classList.toggle('cl');return;}});
 $('#bCollapse').onclick=function(){app.classList.toggle('collapsed');};$('#bMenu').onclick=function(){app.classList.toggle('side-open');};
-document.addEventListener('keydown',function(e){var k=e.key;if($('#modal').classList.contains('on')){if(k==='Escape')closeKF();return;}
+document.addEventListener('keydown',function(e){var k=e.key;if(e.target&&e.target.matches&&e.target.matches('input,textarea,select'))return;if($('#modal').classList.contains('on')){if(k==='Escape')closeKF();return;}
 if(art&&ART[art].pages.length>1&&(k==='ArrowLeft'||k==='ArrowRight')){e.preventDefault();turn(k==='ArrowLeft'?-1:1);return;}
 if(k==='Escape'){if(panel.classList.contains('fs')){panel.classList.remove('fs');document.body.classList.remove('fsmode');}else if(art)closeArt();return;}
 if(k==='ArrowDown'||k==='PageDown'||k===' '||k==='ArrowRight'){e.preventDefault();stopPlay();next();}
