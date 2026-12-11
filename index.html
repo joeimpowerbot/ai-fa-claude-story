@@ -829,6 +829,25 @@ body.fsmode .sticky{z-index:70}
 .gc.bk .gc-bd{background:repeating-linear-gradient(to bottom,transparent 0,transparent 45px,#EEEBE3 45px,#EEEBE3 46px)}
 .gc-ev.blk{background:#E8EEF5;border:1.5px dashed #3E5C76;padding:3px 7px}
 .gc-ev.blk b{font-size:13px;font-weight:700;color:#2C4660}
+/* facebook page post */
+.fbp{max-width:520px;margin:0 auto;border:1px solid #DADDE1;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.08);font-family:var(--sans)}
+.fbp-top{display:flex;align-items:center;justify-content:space-between;background:#1877F2;color:#fff;padding:8px 14px}
+.fbp-logo{font-weight:700;font-size:20px;letter-spacing:-.5px}
+.fbp-st{font-size:13.5px;font-weight:700}
+.fbp-st .fo{background:rgba(255,255,255,.22);border-radius:999px;padding:3px 12px}
+.fbp-st .fi{background:#E4F2EA;color:#1F6B4D;border-radius:999px;padding:3px 12px}
+.fbp-hd{display:flex;align-items:center;gap:10px;padding:12px 14px 6px}
+.fbp-av{width:42px;height:42px;border-radius:50%;background:#921A1C;color:#F2D49B;font-weight:700;display:grid;place-items:center;font-size:15px}
+.fbp-nm{display:flex;flex-direction:column;line-height:1.3}.fbp-nm b{font-size:15.5px}.fbp-nm small{display:flex;align-items:center;gap:4px;color:#65676B;font-size:13px}
+.fbp-dots{margin-left:auto;color:#65676B;font-weight:700;letter-spacing:1px}
+.fbp-cap{padding:4px 14px 12px;font-size:15.5px;line-height:1.55;color:#050505}
+.fbp-img{width:100%;animation:fbin .6s ease both;animation-delay:.6s}
+@keyframes fbin{from{opacity:0;transform:scale(.97)}}
+.fbp-img .fb{border-radius:0;box-shadow:none}
+.fbp-cnt{display:flex;justify-content:space-between;padding:9px 14px;color:#65676B;font-size:13.5px;border-bottom:1px solid #E4E6EB}
+.fbp-act{display:flex;padding:4px 8px}
+.fbp-act span{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:8px 0;color:#65676B;font-weight:600;font-size:14.5px;border-radius:6px}
+.noanim .fbp-img{opacity:1}
 </style></head><body>
 <header class="topnav"><div class="brand" id="brandSpark"><span class="bt">AI for FA · ทีม AI ส่วนตัว</span></div><nav class="pills" id="pills"></nav><div class="navctl"><button id="bPrev" title="ก่อนหน้า (ลูกศรขึ้น)"></button><button id="bNext" title="ถัดไป (ลูกศรลง หรือ Space)"><span class="lb">ถัดไป</span></button><button id="bPlay" title="เล่นอัตโนมัติ"><span class="lb">เล่นอัตโนมัติ</span></button></div><div class="progress" id="prog"></div></header>
 <section class="hero" id="hero">
@@ -945,7 +964,9 @@ var CH=[
 {t:'user',h:'โอเค ส่งเลย'},
 {t:'ai',h:'<p>ส่งสรุปหน้าเดียวเป็นไฟล์ PDF ให้<b>คุณเจริญ มากทรัพย์</b>ทาง LINE เรียบร้อยแล้วค่ะ</p><div class="swn"><div class="swn-h">สรุปสำหรับคุณ</div><div class="swn-r"><b class="k-r">ความเสี่ยง</b><span>ถ้าส่งแล้วไม่ติดตามต่อ คุณเจริญอาจยังไม่ตัดสินใจระหว่าง 2 ทางเลือก</span></div><div class="swn-r"><b class="k-o">โอกาส</b><span>เขามีสรุปไว้ทบทวนเอง และมีเหตุผลให้เรากลับไปคุยต่อ</span></div><div class="swn-r"><b class="k-s">กลยุทธ์</b><span>ตั้งเตือนติดตามในอีก 3 วัน คือ อ. 15 ธ.ค. เพื่อถามว่าเขาเลือกทางเลือกไหน และตอบข้อสงสัยที่เหลือ</span></div></div>'},
 {t:'user',h:'ทำภาพโพสต์ Facebook เรื่องเช็กลิสต์ 5 ข้อก่อนต่ออายุกรมธรรม์ ขนาด 1:1 ให้หน่อย'},
-{t:'ai',think:'คิดอยู่ 3 วินาที',tools:['ใช้ brand-style-guide.md','ตรวจว่าไม่มีข้อมูลลูกค้า'],open:'fb',h:'<p>จัดให้ค่ะ ขนาด 1:1 ฟอนต์และสีตรงกับสไลด์ชุดเดียวกัน</p>'+artCard('fb')+'<p><b>อันนี้เป็นสื่อสาธารณะ</b> จึงไม่ใส่ชื่อหรือตัวเลขของลูกค้าคนไหนเลยค่ะ</p><div class="swn"><div class="swn-h">สรุปสำหรับคุณ</div><div class="swn-r"><b class="k-r">ความเสี่ยง</b><span>ถ้ามีชื่อหรือตัวเลขของลูกค้าหลุดไปในโพสต์สาธารณะ จะเป็นปัญหาเรื่องข้อมูลส่วนตัว</span></div><div class="swn-r"><b class="k-o">โอกาส</b><span>เช็กลิสต์ก่อนต่ออายุเป็นเรื่องที่ลูกค้าหลายคนกังวล ใช้เป็นเหตุผลในการทักลูกค้าที่ใกล้ต่ออายุได้</span></div><div class="swn-r"><b class="k-s">กลยุทธ์</b><span>โพสต์แล้วใช้เป็นข้ออ้างในการทักลูกค้าที่กรมธรรม์ใกล้ครบกำหนดต่ออายุ</span></div></div>'}
+{t:'ai',think:'คิดอยู่ 3 วินาที',tools:['ใช้ brand-style-guide.md','ตรวจว่าไม่มีข้อมูลลูกค้า'],open:'fb',h:'<p>จัดให้ค่ะ ขนาด 1:1 ฟอนต์และสีตรงกับสไลด์ชุดเดียวกัน</p>'+artCard('fb')+'<p><b>อันนี้เป็นสื่อสาธารณะ</b> จึงไม่ใส่ชื่อหรือตัวเลขของลูกค้าคนไหนเลยค่ะ</p><div class="swn"><div class="swn-h">สรุปสำหรับคุณ</div><div class="swn-r"><b class="k-r">ความเสี่ยง</b><span>ถ้ามีชื่อหรือตัวเลขของลูกค้าหลุดไปในโพสต์สาธารณะ จะเป็นปัญหาเรื่องข้อมูลส่วนตัว</span></div><div class="swn-r"><b class="k-o">โอกาส</b><span>เช็กลิสต์ก่อนต่ออายุเป็นเรื่องที่ลูกค้าหลายคนกังวล ใช้เป็นเหตุผลในการทักลูกค้าที่ใกล้ต่ออายุได้</span></div><div class="swn-r"><b class="k-s">กลยุทธ์</b><span>โพสต์แล้วใช้เป็นข้ออ้างในการทักลูกค้าที่กรมธรรม์ใกล้ครบกำหนดต่ออายุ</span></div></div><p class="askq"><b>เตรียมภาพ 1:1 พร้อมแคปชันไว้เรียบร้อยแล้ว ให้โพสต์ลงเพจ Facebook ให้เลยไหมคะ</b></p>'}
+,{t:'user',h:'โอเค โพสต์ลงเพจเลยครับ'}
+,{t:'ai',h:'<p>โพสต์ภาพเช็กลิสต์ 5 ข้อลงเพจ Facebook เรียบร้อยแล้วค่ะ</p><div class="swn"><div class="swn-h">สรุปสำหรับคุณ</div><div class="swn-r"><b class="k-r">ความเสี่ยง</b><span>ถ้าโพสต์แล้วไม่ติดตามต่อ คนที่เข้ามาถามหรือคอมเมนต์อาจไม่ได้รับการตอบกลับ</span></div><div class="swn-r"><b class="k-o">โอกาส</b><span>โพสต์เช็กลิสต์เป็นเหตุผลที่ใช่ในการทักลูกค้าที่กรมธรรม์ใกล้ครบกำหนดต่ออายุ</span></div><div class="swn-r"><b class="k-s">กลยุทธ์</b><span>ภายใน 24 ชั่วโมง เข้าไปตอบคอมเมนต์และข้อความที่เข้ามา แล้วทักลูกค้าที่ใกล้ต่ออายุโดยแนบโพสต์นี้ไปด้วย</span></div></div>'}
 ]},
 {pill:'บทที่ 4 · นักวิเคราะห์',slide:'สไลด์ 36',role:'นักวิเคราะห์',chat:'เจาะข้อมูล บจก. ศรีสุข กรุ๊ป',sub:'บอกว่ามีกำลังซื้อจริงไหม ไม่ใช่แค่หาข้อมูลมากอง',tag:'สไลด์ 36 · ดึงข้อมูลของลูกค้าได้อย่างลึกซึ้ง',beats:[
 {t:'empty'},
@@ -1056,13 +1077,14 @@ var pane='<div class="lp"><div class="lph"><span class="lbk">'+ic('<path d="M15 
 +'<div class="lpc"><span class="dchip">วันนี้ · ศ. 11 ธ.ค. 2569</span>'+file+text+'</div>'
 +'<div class="lpf"><span class="lpl">+</span><span class="lin flip" style="--d:1.8s"><span class="fo snip">สวัสดีค่ะคุณเจริญ ขอบคุณที่…</span><span class="fi ph2">Aa</span></span><span class="lsend" style="--d:1.7s">'+ic(I.send,17)+'</span></div></div>';
 return '<div class="sc"'+D(0)+'>'+sch(I.chat,'ส่งไฟล์สรุปหน้าเดียวผ่าน LINE','ส่งแล้ว ✓',2.8)+'<div class="lps one">'+pane+'</div></div>';}
-function renderCard(c){return c.t==='block'?blockCard(c):c.t==='sched'?schedCard(c):c.t==='mail'?mailCard(c):c.t==='audio'?audioCard(c):c.t==='cal'?calCard(c):c.t==='files'?filesCard(c):c.t==='list'?listCard(c):c.t==='draft'?draftCard(c):c.t==='line'?lineCard(c):c.t==='linepdf'?linePdfCard(c):c.t==='brand'?brandCard(c):c.t==='dw'?dwCard(c):sheetCard(c);}
+function renderCard(c){return c.t==='fbpage'?fbPageCard(c):c.t==='block'?blockCard(c):c.t==='sched'?schedCard(c):c.t==='mail'?mailCard(c):c.t==='audio'?audioCard(c):c.t==='cal'?calCard(c):c.t==='files'?filesCard(c):c.t==='list'?listCard(c):c.t==='draft'?draftCard(c):c.t==='line'?lineCard(c):c.t==='linepdf'?linePdfCard(c):c.t==='brand'?brandCard(c):c.t==='dw'?dwCard(c):sheetCard(c);}
 function stageHTML(sp){return '<div class="chips stgw"><button class="think">'+spark(18)+'<span>'+sp.title+'</span><i class="dur">'+sp.dur+'</i>'+ic(I.chev,14)+'</button><div class="stg">'+sp.cards.map(renderCard).join('')+'</div></div>';}
 var BGF=function(lines){return {name:'brand-style-guide.md',find:'สี และ ฟอนต์',lines:lines};};
 var STGMAP={
 '0.6':{ms:3400,title:'เปิด Google ปฏิทิน แล้วบล็อกเวลาเตรียมงาน',dur:'3 วินาที',cards:[{t:'block'}]},
 '1.7':{ms:4600,title:'ตั้งเวลาส่งแจ้งเตือนล่วงหน้าให้ลูกค้า 138 คน',dur:'4 วินาที',cards:[{t:'sched'}]},
 '3.7':{ms:4400,title:'เขียนอีเมลและส่งถึงคุณสุธรรม',dur:'4 วินาที',cards:[{t:'mail'}]},
+'2.11':{ms:3800,title:'เผยแพร่โพสต์ลงเพจ Facebook',dur:'3 วินาที',cards:[{t:'fbpage'}]},
 '0.2':{ms:4800,title:'เปิดปฏิทินและแฟ้มลูกค้า',dur:'5 วินาที',cards:[{t:'cal'},{t:'files',d:2.0,title:'ค้นแฟ้มและกฎที่เกี่ยวข้อง',icon:I.doc,tag:'บ้านเดียวกัน 2 คน',files:[{name:'client-portfolio.md',find:'ศรีวัฒนกุล',lines:[['คุณอาทิตย์ ศรีวัฒนกุล · Class A','y'],['คุณปิยะดา · ภรรยา อยู่บ้านเดียวกัน','c'],['พบล่าสุด 47 วันก่อน','r']]},{name:'fa-rules.md',find:'Class A',lines:[['รอบพบ Class A ทุก 15 วัน','y'],['คนบ้านเดียวกัน นัดวันเดียวกัน','c'],['กันบ่ายศุกร์ 2 ช่องไว้เสนอขาย','g']]}],badges:[['เกินรอบ 32 วัน','r'],['จัดคู่วันเดียวกัน','c'],['กันช่องเสนอขาย','g']]}]},
 '0.4':{ms:3400,title:'เปิดแฟ้มคุณเจริญ เทียบกับกฎของคุณ',dur:'3 วินาที',cards:[{t:'files',title:'ค้นข้อเท็จจริงจากแฟ้มเดียวกัน',icon:I.doc,tag:'พบข้อห้าม 2 ข้อ',files:[{name:'client-portfolio.md',find:'เจริญ',lines:[['คุณเจริญ มากทรัพย์ · Class B','y'],['ก.พ. 2569 ยื่นสุขภาพ ไม่ผ่าน','r'],['พบล่าสุด 28 พ.ย. ขอดู 2 ทางเลือก',null],['จะแนะนำ คุณสุธรรม ศรีสุข (MD)','c']]},{name:'fa-rules.md',find:'ห้าม',lines:[['7. ห้ามเสนอสุขภาพซ้ำ ถ้ายังไม่รู้เหตุผล','r'],['8. ไม่รู้ชื่อคนในครอบครัว อย่าเดา',null],['9. เรื่องกรมธรรม์ของลูกค้าคนหนึ่ง ห้ามพูดกับอีกคน','r']]}],badges:[['② ห้ามเสนอสุขภาพ','r'],['④ โอกาสใหม่ คุณสุธรรม','c'],['⑤ ข้อมูล PDPA','y']]}]},
 '1.2':{ms:4700,title:'เปิดแฟ้มลูกค้า ไล่ดูสถานะเบี้ยทีละราย',dur:'4 วินาที',cards:[{t:'list'}]},
@@ -1113,6 +1135,19 @@ return '<div class="sc"'+D(0)+'>'+sch(I.doc,'เขียนอีเมลแ�
 +'<div class="gm-b">'+body+'</div>'
 +'<div class="gm-att"><span class="lf-ic">PDF</span><span class="lf-tx"><b>สรุปภาพรวม-ศรีสุข-กรุ๊ป.pdf</b><small>PDF · 2 หน้า · 312 KB</small></span></div>'
 +'<div class="gm-ft"><span class="gm-send flip" style="--d:2.4s"><span class="fo">ส่ง</span><span class="fi">ส่งอีเมลแล้ว ✓</span></span><span class="gm-prog"><i></i></span><span class="gm-rem" style="--d:3.6s">ตั้งเตือนติดตามแล้ว · อ. 15 ธ.ค. ถ้ายังไม่มีการตอบกลับใน 4 วัน</span></div></div></div>';}
+
+/* ----- ch3: publish the 1:1 post to the Facebook Page ----- */
+function fbPageCard(c){
+var cap='เช็กลิสต์ 5 ข้อที่ควรดูให้ครบก่อนต่ออายุกรมธรรม์ทุกปี ใช้เวลาไม่ถึง 10 นาที แต่ช่วยให้ความคุ้มครองของคุณยังตรงกับชีวิตในวันนี้ค่ะ บันทึกโพสต์นี้ไว้ใช้ปีหน้าได้เลย';
+var globe='<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>';
+var like='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11v9H4v-9zM7 11l4-7a2 2 0 0 1 3 2l-1 5h5a2 2 0 0 1 2 2.3l-1.2 5A2 2 0 0 1 16.8 20H7"/></svg>';
+var cmt='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg>';
+var shr='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5l6 6-6 6v-3.5C9 13.5 6 15 4 19c0-6 3-10 10-10.5z"/></svg>';
+return '<div class="sc"'+D(0)+'>'+sch(I.img,'เผยแพร่โพสต์ลงเพจ Facebook','',0)+'<div class="fbp"><div class="fbp-top"><span class="fbp-logo">facebook</span><span class="flip fbp-st" style="--d:2.6s"><span class="fo">กำลังเผยแพร่…</span><span class="fi">โพสต์ลงเพจแล้ว ✓</span></span></div>'
++'<div class="fbp-hd"><span class="fbp-av">FA</span><span class="fbp-nm"><b>ที่ปรึกษาการเงิน · FA</b><small>เมื่อสักครู่ · '+globe+' สาธารณะ</small></span><span class="fbp-dots">···</span></div>'
++'<div class="fbp-cap">'+cap+'</div><div class="fbp-img">'+fbpost()+'</div>'
++'<div class="fbp-cnt"><span>ถูกใจ 0</span><span>0 ความคิดเห็น · 0 แชร์</span></div>'
++'<div class="fbp-act"><span>'+like+'ถูกใจ</span><span>'+cmt+'แสดงความคิดเห็น</span><span>'+shr+'แชร์</span></div></div></div>';}
 
 (function(){
 function $(s){return document.querySelector(s);}
