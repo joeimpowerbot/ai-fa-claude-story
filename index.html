@@ -1,0 +1,497 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>ทีม AI ส่วนตัวของ FA · AI for Financial Advisors</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Noto+Serif+Thai:wght@500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet"><style>
+:root{--canvas:#FAF9F5;--side:#F3F1E9;--line:#E5E2D9;--bubble:#ECEAE3;--clay:#D97757;--ink:#1C1B18;--mute:#6B6860;--crim:#921A1C;--gold:#B8892E;--sans:'Noto Sans Thai','Sarabun',system-ui,-apple-system,'Segoe UI',sans-serif;--serif:'Source Serif 4',Georgia,'Noto Serif Thai','Noto Sans Thai',serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);color:var(--ink);background:var(--canvas);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit}
+.topnav{position:fixed;top:0;left:0;right:0;height:52px;z-index:50;background:rgba(250,249,245,.93);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:0 14px}
+.brand{display:flex;align-items:center;gap:8px;font-family:var(--serif);font-weight:600;font-size:15px;white-space:nowrap}
+.pills{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+.pills::-webkit-scrollbar{display:none}
+.pill{white-space:nowrap;font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--mute);transition:.2s}
+.pill.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.navctl{display:flex;gap:6px}
+.navctl button{height:32px;min-width:32px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:#fff;font-size:13px;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.navctl button.on{background:var(--clay);color:#fff;border-color:var(--clay)}
+.progress{position:absolute;left:0;bottom:-1px;height:2px;background:var(--clay);width:0}
+.hero{padding:92px 24px 30px;max-width:1180px;margin:0 auto}
+.eyebrow{font-size:13px;letter-spacing:.08em;color:var(--clay);font-weight:600}
+.hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(32px,4.6vw,56px);line-height:1.2;margin:12px 0 14px}
+.hero h1 em{font-style:normal;color:var(--clay)}
+.lead{font-size:18px;color:var(--mute);max-width:760px;line-height:1.75}
+.roles{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:30px 0}
+.role{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+.role .av{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;margin-bottom:10px}
+.role h3{font-size:15px;font-weight:700;margin-bottom:6px}
+.role p{font-size:13px;color:var(--mute);line-height:1.65}
+.role .tg{margin-top:10px;font-size:12px;color:var(--clay);font-weight:600}
+.role .tg.off{color:#A9A497;font-weight:500}
+.map{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px}
+.map h2{font-family:var(--serif);font-weight:500;font-size:24px;margin-bottom:4px}
+.map .sub{color:var(--mute);font-size:14px;margin-bottom:12px}
+.mapwrap{overflow-x:auto}
+.mapwrap svg{width:100%;min-width:760px;height:auto;display:block}
+.cue{text-align:center;color:var(--mute);font-size:14px;margin:28px 0 6px}
+.cue span{display:inline-block;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+.story{position:relative}
+.sticky{position:sticky;top:52px;height:calc(100vh - 52px);height:calc(100dvh - 52px);padding:14px;display:flex}
+.app{flex:1;display:flex;background:var(--canvas);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.04),0 14px 44px rgba(60,40,20,.09);position:relative;min-width:0}
+.side{width:264px;background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;flex-shrink:0;transition:width .25s;overflow:hidden}
+.app.collapsed .side{width:58px}
+.app.collapsed .side .hc{display:none}
+.side-top{display:flex;align-items:center;justify-content:space-between;padding:12px 12px 6px}
+.logo{display:flex;align-items:center;gap:8px;font-family:var(--serif);font-size:21px;font-weight:500;letter-spacing:-.01em}
+.iconbtn{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:var(--mute);flex-shrink:0}
+.iconbtn:hover{background:rgba(0,0,0,.05)}
+.newchat{margin:4px 8px;display:flex;align-items:center;gap:10px;padding:8px 8px;border-radius:10px;font-size:14px;font-weight:500;white-space:nowrap}
+.newchat:hover{background:rgba(0,0,0,.04)}
+.newchat .plus{width:24px;height:24px;border-radius:50%;background:var(--clay);color:#fff;display:grid;place-items:center;flex-shrink:0}
+.navi{display:flex;align-items:center;gap:10px;padding:7px 8px;margin:0 8px;border-radius:10px;font-size:14px;color:#3a3833;white-space:nowrap}
+.sect{padding:12px 16px 4px;font-size:12px;color:var(--mute);font-weight:500;white-space:nowrap}
+.proj{margin:4px 10px;background:rgba(255,255,255,.6);border:1px solid var(--line);border-radius:12px;padding:10px}
+.proj .pt{font-size:14px;font-weight:600;display:flex;gap:8px;align-items:center}
+.proj .pd{font-size:12px;color:var(--mute);margin:4px 0 6px;line-height:1.5}
+.kh{font-size:11.5px;color:var(--mute);margin:6px 2px 2px;display:flex;justify-content:space-between}
+.kf{display:flex;align-items:center;gap:8px;width:100%;padding:5px 6px;border-radius:8px;font-size:12.5px}
+.kf:hover{background:#fff}
+.kf .doc{width:20px;height:24px;border:1px solid var(--line);background:#fff;border-radius:4px;font-size:7px;display:grid;place-items:center;color:var(--mute);flex-shrink:0;font-weight:700}
+.chats{flex:1;overflow:auto;padding:0 6px 8px}
+.chatitem{display:block;width:100%;font-size:13.5px;padding:8px 10px;border-radius:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#3a3833;transition:background .2s}
+.chatitem:hover{background:rgba(0,0,0,.04)}
+.chatitem.on{background:#E6E2D6;font-weight:600}
+.me{border-top:1px solid var(--line);padding:10px 12px;display:flex;align-items:center;gap:10px;font-size:13px;white-space:nowrap}
+.ava{width:30px;height:30px;border-radius:50%;background:#2E3A4B;color:#fff;display:grid;place-items:center;font-size:12px;font-weight:600;flex-shrink:0}
+.me small{display:block;color:var(--mute);font-size:11.5px}
+.main{flex:1;display:flex;flex-direction:column;min-width:0;position:relative}
+.mhead{height:50px;display:flex;align-items:center;gap:10px;padding:0 14px;flex-shrink:0}
+.crumb{font-size:14px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
+.crumb b{color:var(--ink);font-weight:500}
+.sbadge{font-size:12px;color:var(--clay);background:#FBEDE6;border-radius:999px;padding:3px 10px;white-space:nowrap;font-weight:600}
+.share{font-size:13px;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;white-space:nowrap}
+.mob{display:none}
+.thread{flex:1;overflow-y:auto;scroll-behavior:smooth}
+.inner{max-width:780px;margin:0 auto;padding:14px 26px 30px;min-height:100%}
+.msg{margin-bottom:22px}
+.msg.user{display:flex;justify-content:flex-end;animation:rise .4s cubic-bezier(.2,.7,.2,1) both}
+.msg.user .b{background:var(--bubble);border-radius:18px;padding:10px 16px;max-width:82%;font-size:15.5px;line-height:1.65}
+.msg.ai{font-size:15.5px;line-height:1.78}
+.msg.ai p{margin:0 0 10px}
+.msg.ai b{font-weight:700}
+.hot{color:#B4472C;font-weight:700}
+.msg.ai .body{animation:rise .45s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes sp{to{transform:rotate(360deg)}}
+@keyframes gone{to{width:0;height:0;border-width:0;opacity:0;margin:0}}
+@keyframes show{to{opacity:1;width:14px}}
+.chips{display:flex;flex-direction:column;gap:6px;margin-bottom:12px;align-items:flex-start}
+.think{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;color:var(--mute);padding:2px 0}
+.think:hover{color:var(--ink)}
+.chips.cl .chip{display:none}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:#4c4a44;border:1px solid var(--line);background:#fff;border-radius:10px;padding:5px 10px;max-width:100%;animation:rise .3s both}
+.chip .spin{width:12px;height:12px;border:2px solid var(--line);border-top-color:var(--clay);border-radius:50%;animation:sp .8s linear infinite,gone .01s forwards;flex-shrink:0}
+.chip .ok{color:#3E8E5B;opacity:0;width:0;display:inline-flex;animation:show .2s forwards;flex-shrink:0}
+.noanim,.noanim *{animation:none!important}
+.noanim .spin{display:none}
+.noanim .ok{opacity:1!important;width:14px!important}
+.actions{display:flex;gap:2px;margin-top:4px;color:var(--mute);align-items:center}
+.actions .iconbtn{width:28px;height:28px}
+.actions .sp{margin-left:6px}
+.card{border:1px solid var(--line);background:#fff;border-radius:12px;margin:10px 0 12px;overflow:hidden}
+.card .ch{padding:10px 14px;font-weight:700;font-size:14px;border-bottom:1px solid var(--line);background:#FCFBF8}
+.card ul{list-style:none;padding:6px 14px 8px}
+.card li{position:relative;padding:6px 0 6px 18px;font-size:14px;line-height:1.62;border-bottom:1px dashed #EEEBE3}
+.card li:last-child{border-bottom:0}
+.card li:before{content:"";position:absolute;left:2px;top:14px;width:7px;height:7px;border-radius:50%;background:var(--clay)}
+.card li.red:before{background:#B4472C}
+.card li.grey:before{background:#BDB8AC}
+.card .grp{padding:10px 14px 0;font-size:13px;font-weight:700;color:#B4472C}
+.card .foot{padding:9px 14px 11px;font-size:12.8px;color:var(--mute);background:#FCFBF8;border-top:1px solid var(--line);line-height:1.6}
+.sched{width:100%;border-collapse:collapse;font-size:13.5px}
+.sched td{padding:8px 14px;border-top:1px solid #EEEBE3;vertical-align:top}
+.sched td:first-child{white-space:nowrap;color:var(--mute);width:1%}
+.sched tr.blk td{background:#FBF1EC}
+.callout{border-left:3px solid var(--clay);background:#FBF1EC;padding:10px 14px;border-radius:0 10px 10px 0;margin:10px 0;font-size:14.5px;line-height:1.7}
+.callout.red{border-color:#B4472C;background:#F9E9E4}
+.draft{border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px 12px;margin:8px 0;font-size:14px;line-height:1.65}
+.draft .to{font-size:12px;color:var(--mute);margin-bottom:4px;display:flex;justify-content:space-between}
+.portal{display:inline-flex;align-items:center;gap:8px;border:1px dashed #cfc9bb;border-radius:10px;padding:7px 12px;font-size:13px;color:#4c4a44;background:#FCFBF8}
+.quote{font-family:var(--serif);font-size:22px;line-height:1.5;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;margin:4px 0 8px}
+.art{display:flex;align-items:center;gap:12px;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;margin:10px 0;width:100%;transition:.15s}
+.art:hover{border-color:#cfc9bb;box-shadow:0 3px 12px rgba(0,0,0,.06)}
+.art .ico{width:44px;height:44px;border-radius:10px;background:#F3EFE6;display:grid;place-items:center;color:var(--clay);flex-shrink:0}
+.art .tx{min-width:0;flex:1}
+.art .t{display:block;font-weight:600;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.art .s{display:block;font-size:12.5px;color:var(--mute)}
+.art .go{font-size:12.5px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;white-space:nowrap;background:#FAF9F5;flex-shrink:0}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 12px}
+.thumb{border-radius:6px;overflow:hidden;cursor:zoom-in;transition:.15s;display:block}
+.thumb:hover{transform:translateY(-2px)}
+.thumb .sl{box-shadow:0 0 0 1px var(--line)}
+.empty{min-height:62%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 16px}
+.empty h2{font-family:var(--serif);font-weight:500;font-size:30px;margin:14px 0 8px}
+.empty p{color:var(--mute);font-size:15.5px;max-width:520px}
+.empty .tag{margin-top:16px;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--mute);background:#fff}
+.composer{padding:0 26px 12px;flex-shrink:0}
+.cbox{max-width:780px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 2px 8px rgba(0,0,0,.035);padding:12px 10px 8px 16px}
+.cbox .ph{color:#9a968c;font-size:15px;min-height:24px}
+.crow{display:flex;align-items:center;gap:4px;margin-top:6px}
+.crow .iconbtn{border:1px solid var(--line);width:32px;height:32px}
+.model{margin-left:auto;font-size:13px;color:#4c4a44;display:flex;align-items:center;gap:4px;padding:4px 8px;border-radius:8px;white-space:nowrap}
+.send{width:32px;height:32px;border-radius:9px;background:var(--clay);color:#fff;display:grid;place-items:center;opacity:.5}
+.disc{max-width:780px;margin:6px auto 0;text-align:center;font-size:11.5px;color:#9a968c}
+.panel{width:0;flex-shrink:0;border-left:1px solid var(--line);background:#fff;display:flex;flex-direction:column;transition:width .35s cubic-bezier(.2,.7,.2,1);overflow:hidden}
+.app.art-open .panel{width:min(50%,760px)}
+.panel.fs{position:fixed;inset:0;width:auto!important;z-index:80;border:0}
+.phead{height:50px;display:flex;align-items:center;gap:6px;padding:0 8px 0 14px;border-bottom:1px solid var(--line);flex-shrink:0;min-width:320px}
+.phead .pic{color:var(--clay);display:grid;place-items:center}
+.phead .pw{min-width:0;flex:1}
+.phead .pt{font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.phead .ps{font-size:12px;color:var(--mute)}
+.ptabs{display:flex;background:#F3F1E9;border-radius:8px;padding:2px;font-size:12px;margin-right:4px}
+.ptabs span{padding:3px 9px;border-radius:6px;color:var(--mute)}
+.ptabs span.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.pbody{flex:1;overflow:auto;background:#F2F0EA;padding:22px 18px;display:flex;flex-direction:column;align-items:center;gap:14px;min-width:320px}
+.stage{width:100%;max-width:1100px;margin:0 auto}
+.stage.st-onepage{max-width:560px}
+.stage.st-fb{max-width:520px}
+.stage.st-dbd{max-width:780px}
+.panel.fs .stage.st-deck{max-width:min(1200px,calc((100vh - 230px) * 1.777))}
+.pager{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute)}
+.pager button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;display:flex;align-items:center;gap:4px}
+.strip{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.strip div{width:120px;border:2px solid transparent;border-radius:6px;overflow:hidden;cursor:pointer}
+.strip div.on{border-color:var(--clay)}
+.sl{aspect-ratio:16/9;container-type:inline-size;width:100%;position:relative;overflow:hidden;background:#FBF7F0;color:#2A2420;box-shadow:0 10px 34px rgba(0,0,0,.13);border-radius:4px}
+.sl .in{position:absolute;inset:0;font-size:1.55cqw;padding:5.2% 6% 4.2% 7%;display:flex;flex-direction:column;font-family:var(--sans)}
+.sl .bar{position:absolute;left:0;top:0;bottom:0;width:1.2%;background:var(--crim)}
+.sl .gl{position:absolute;left:1.2%;top:0;bottom:0;width:.35%;background:var(--gold)}
+.sl .ey{font-size:.8em;letter-spacing:.1em;color:var(--crim);font-weight:700}
+.sl h3{font-family:var(--serif);font-weight:600;font-size:2.25em;line-height:1.22;margin:.2em 0 .6em;color:#1E1A17}
+.sl .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1em;margin-bottom:1.1em}
+.sl .kpi{background:#fff;border:1px solid #EADFCF;border-radius:.6em;padding:.7em 1em}
+.sl .kpi .n{font-family:var(--serif);font-size:2.1em;font-weight:600;color:var(--crim);line-height:1.15}
+.sl .kpi .n small{font-size:.45em;color:#6d6257;font-family:var(--sans);font-weight:500}
+.sl .kpi .l{font-size:.85em;color:#6d6257}
+.sl table{width:100%;border-collapse:collapse;font-size:.92em;background:#fff;border-radius:.5em;overflow:hidden;border:1px solid #EADFCF}
+.sl th{background:#F1E7D8;text-align:left;padding:.45em .8em;font-weight:700;color:#5a4a3a}
+.sl td{padding:.5em .8em;border-top:1px solid #EFE6D8}
+.sl .r{text-align:right}
+.sl tr.tot td{font-weight:700;background:#FBF4EA;color:var(--crim)}
+.sl .ft{margin-top:auto;display:flex;justify-content:space-between;font-size:.72em;color:#8a7d70;padding-top:.7em}
+.sl .cov{display:grid;grid-template-columns:repeat(5,1fr);gap:.8em}
+.sl .cv{background:#fff;border:1px solid #EADFCF;border-radius:.6em;padding:.9em;min-height:9.5em;display:flex;flex-direction:column;gap:.4em}
+.sl .cv .k{font-weight:700}
+.sl .cv .st{font-size:.76em;font-weight:700;padding:.15em .6em;border-radius:1em;width:max-content}
+.sl .has{background:#E7F1E8;color:#2F6B43}
+.sl .gap{background:#FBE9DF;color:#A3401F}
+.sl .hold{background:#EEE9E1;color:#6d6257}
+.sl .cv .d{font-size:.8em;color:#6d6257;line-height:1.45}
+.sl .cv.held{background:repeating-linear-gradient(135deg,#fff,#fff .6em,#F6F1E8 .6em,#F6F1E8 1.2em);border-style:dashed}
+.sl .cv.gp{border-color:#E3B49C;box-shadow:inset 0 .22em 0 #C9663F}
+.sl .msgline{margin-top:1.1em;font-size:1.05em;color:#3b322b;max-width:60%;line-height:1.55}
+.sl .note{position:absolute;right:5%;bottom:11%;width:31%;background:#FFF5C4;border:1px solid #EAD98A;padding:.8em 1em;font-size:.78em;transform:rotate(1.2deg);box-shadow:0 .3em .9em rgba(0,0,0,.1);line-height:1.5}
+.sl .note b{display:block;color:#7a5d00;margin-bottom:.2em}
+.sl .plans{display:grid;grid-template-columns:1fr 1fr;gap:1.2em}
+.sl .plan{background:#fff;border:1px solid #EADFCF;border-radius:.7em;padding:.9em 1.2em;display:flex;flex-direction:column}
+.sl .plan .pn{font-size:.78em;font-weight:700;letter-spacing:.1em;color:var(--gold)}
+.sl .plan h4{font-family:var(--serif);font-size:1.45em;margin:.1em 0 .4em}
+.sl .plan .row{display:flex;justify-content:space-between;gap:1em;font-size:.88em;padding:.32em 0;border-bottom:1px solid #F1E9DD}
+.sl .plan .row b{color:var(--crim);text-align:right}
+.sl .plan .fit{margin-top:.5em;font-size:.84em;color:#5a4f45;line-height:1.5}
+.sl .plan.b{border-color:#C9A7A7;box-shadow:inset 0 .25em 0 var(--crim)}
+.sl .pdpa{position:absolute;right:5%;top:5.5%;font-size:.72em;font-weight:700;color:#2F6B43;background:#E7F1E8;border:1px solid #BBD8C2;padding:.35em .8em;border-radius:1em}
+.doc{aspect-ratio:1/1.414;container-type:inline-size;width:100%;background:#fff;box-shadow:0 10px 34px rgba(0,0,0,.13);position:relative;overflow:hidden}
+.doc .in{position:absolute;inset:0;font-size:2.35cqw;padding:7% 7.5%;display:flex;flex-direction:column;gap:1.1em;color:#2A2420}
+.doc .dtop{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:.15em solid var(--crim);padding-bottom:.8em}
+.doc .ey{font-size:.72em;letter-spacing:.08em;color:var(--crim);font-weight:700}
+.doc h3{font-family:var(--serif);font-size:2em;font-weight:600;line-height:1.2;margin-top:.15em}
+.doc .dl{font-size:.7em;color:#8a7d70;text-align:right;line-height:1.4}
+.doc .big{background:var(--crim);color:#fff;border-radius:.6em;padding:1em 1.2em;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1em;align-items:end}
+.doc .big .l{font-size:.72em;opacity:.85}
+.doc .big .n{font-family:var(--serif);font-size:2.3em;font-weight:600;line-height:1.1}
+.doc .big .n small{font-size:.4em;font-family:var(--sans)}
+.doc .big .n2{font-size:1.15em;font-weight:700}
+.doc table{width:100%;border-collapse:collapse;font-size:.85em}
+.doc th{text-align:left;color:#6d6257;font-weight:600;padding:.4em .2em;border-bottom:1px solid #E5DccF}
+.doc td{padding:.5em .2em;border-bottom:1px solid #F0E9DE}
+.doc .r{text-align:right}
+.doc tr.tot td{font-weight:700;color:var(--crim)}
+.doc .two{display:grid;grid-template-columns:1fr 1fr;gap:1em}
+.doc .box{background:#FBF7F0;border-radius:.5em;padding:.8em 1em;font-size:.82em;line-height:1.6}
+.doc .box b{display:block;color:var(--crim);margin-bottom:.3em}
+.doc .box ul{padding-left:1.1em}
+.doc .dfoot{margin-top:auto;font-size:.66em;color:#8a7d70;border-top:1px solid #EFE6D8;padding-top:.7em;line-height:1.5}
+.fb{aspect-ratio:1/1;container-type:inline-size;width:100%;background:var(--crim);box-shadow:0 10px 34px rgba(0,0,0,.15);position:relative;overflow:hidden;border-radius:4px}
+.fb .in{position:absolute;inset:0;font-size:3.2cqw;padding:8% 8% 7%;display:flex;flex-direction:column;color:#fff}
+.fb .ring{position:absolute;right:-18%;top:-18%;width:60%;aspect-ratio:1;border-radius:50%;border:2.2em solid rgba(184,137,46,.35)}
+.fb .k{font-size:.75em;letter-spacing:.3em;color:#F2D49B;font-weight:700}
+.fb h3{font-family:var(--serif);font-size:2.25em;line-height:1.2;margin:.3em 0 .8em;font-weight:600}
+.fb ol{list-style:none;display:flex;flex-direction:column;gap:.55em}
+.fb li{display:flex;gap:.7em;align-items:center;background:#FBF7F0;color:#2A2420;border-radius:.5em;padding:.55em .8em;font-size:.95em;font-weight:500}
+.fb li b{width:1.7em;height:1.7em;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center;flex-shrink:0;font-size:.9em}
+.fb .ff{margin-top:auto;font-size:.75em;color:#F2D49B;display:flex;justify-content:space-between}
+.rep{background:#fff;border-radius:12px;box-shadow:0 10px 34px rgba(0,0,0,.08);padding:22px;display:flex;flex-direction:column;gap:16px}
+.rep .rh{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.rep .rk{font-size:12px;color:var(--clay);font-weight:700;letter-spacing:.05em}
+.rep h3{font-family:var(--serif);font-weight:600;font-size:24px;margin:4px 0}
+.rep .rs{font-size:13px;color:var(--mute)}
+.rep .badge{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;white-space:nowrap;color:var(--mute)}
+.rkpi{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.rkpi div{background:#FAF9F5;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.rkpi b{display:block;font-family:var(--serif);font-size:22px;color:var(--ink)}
+.rkpi span{font-size:12px;color:var(--mute)}
+.rcard{border:1px solid var(--line);border-radius:12px;padding:14px}
+.rcard .rt{font-weight:700;font-size:14px;margin-bottom:8px}
+.rcard table{width:100%;border-collapse:collapse;font-size:13.5px}
+.rcard th{text-align:left;color:var(--mute);font-weight:500;padding:6px 4px;border-bottom:1px solid var(--line)}
+.rcard td{padding:8px 4px;border-bottom:1px solid #F0EEE7;vertical-align:top}
+.rcard.warn{background:#F9E9E4;border-color:#EBC3B6;font-size:14px;line-height:1.7}
+.chart{width:100%;height:auto;display:block}
+.chart rect.bar{transition:opacity .15s;cursor:pointer}
+.chart rect.bar:hover{opacity:.8}
+.inl{border:1px solid var(--line);border-radius:12px;background:#fff;padding:12px 14px;margin:10px 0}
+.inl .rt{font-weight:700;font-size:14px}
+#tip{position:fixed;z-index:120;pointer-events:none;background:var(--ink);color:#fff;font-size:12.5px;padding:6px 10px;border-radius:8px;opacity:0;transition:opacity .12s;white-space:nowrap}
+.modal{position:fixed;inset:0;background:rgba(28,27,24,.45);z-index:100;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.on{display:flex}
+.mbox{background:#fff;border-radius:16px;max-width:760px;width:100%;max-height:86vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.mhd{display:flex;align-items:center;gap:10px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+.mhd .t{font-weight:600;flex:1}
+.ro{font-size:11px;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:2px 7px}
+.mbd{overflow:auto;padding:16px 22px 22px;font-size:14px;line-height:1.8;white-space:pre-wrap;font-family:var(--sans);color:#33312c}
+.mbd .h1{font-family:var(--serif);font-size:20px;font-weight:600;color:var(--ink)}
+.mbd .h2{font-weight:700;color:var(--crim)}
+.mbd .h3{font-weight:700;color:var(--ink)}
+.endsec{max-width:860px;margin:0 auto;padding:80px 24px 90px;text-align:center}
+.endsec h2{font-family:var(--serif);font-weight:500;font-size:clamp(26px,3.6vw,40px);line-height:1.3;margin:14px 0}
+.endsec p{color:var(--mute);font-size:16px;line-height:1.8}
+.endsec .fine{margin-top:26px;font-size:13px;color:#9a968c}
+@media (max-width:1100px){.roles{grid-template-columns:repeat(3,1fr)}.app.art-open .side{width:58px}.app.art-open .side .hc{display:none}}
+@media (max-width:820px){
+.topnav{gap:8px;padding:0 10px}.brand .bt{display:none}.navctl .lb{display:none}
+.hero{padding:76px 16px 20px}.lead{font-size:16px}.roles{grid-template-columns:1fr 1fr}
+.sticky{padding:0}.app{border-radius:0;border-left:0;border-right:0}
+.side{display:none}.app.side-open .side{display:flex;position:absolute;z-index:30;top:0;bottom:0;left:0;width:270px;box-shadow:8px 0 30px rgba(0,0,0,.15)}
+.app.side-open .side .hc{display:revert}
+.mob{display:grid}.share,.sbadge{display:none}
+.app.art-open .panel{position:absolute;inset:0;width:100%;z-index:40}
+.phead,.pbody{min-width:0}
+.inner{padding:12px 14px 24px}.composer{padding:0 10px 8px}
+.msg.ai,.msg.user .b{font-size:14.5px}.quote{font-size:19px}
+.rkpi{grid-template-columns:1fr 1fr}.empty h2{font-size:25px}
+}
+body.fsmode .sticky{z-index:70}
+@media (max-width:820px){.ptabs{display:none}.strip div{width:84px}}
+</style></head><body>
+<header class="topnav"><div class="brand" id="brandSpark"><span class="bt">AI for FA · ทีม AI ส่วนตัว</span></div><nav class="pills" id="pills"></nav><div class="navctl"><button id="bPrev" title="ก่อนหน้า (ลูกศรขึ้น)"></button><button id="bNext" title="ถัดไป (ลูกศรลง หรือ Space)"><span class="lb">ถัดไป</span></button><button id="bPlay" title="เล่นอัตโนมัติ"><span class="lb">เล่นอัตโนมัติ</span></button></div><div class="progress" id="prog"></div></header>
+<section class="hero" id="hero">
+<div class="eyebrow">AI FOR FINANCIAL ADVISORS · สไลด์ 30 ถึง 36</div>
+<h1>ที่ปรึกษาหนึ่งคน กับ<em>ทีม AI ส่วนตัว 5 บทบาท</em> ที่อ่านแฟ้มลูกค้าชุดเดียวกัน</h1>
+<p class="lead">เลื่อนลงเพื่อดูทีมทำงานจริงใน Claude ในวันศุกร์ที่ 11 ธันวาคม 2569 ทุกบทบาทหยิบข้อมูลจากแฟ้มเดียวกัน สิ่งที่เลขาฯ จดไว้ ครีเอทีฟเห็นทันที สิ่งที่นักวิเคราะห์เจอ ทั้งทีมใช้ต่อได้</p>
+<div class="roles" id="roles"></div>
+<div class="map"><h2>ลูกค้าทุกคนในเรื่องนี้เชื่อมกันหมด</h2><div class="sub">แฟ้มเดียว 8 คน 2 ครอบครัว 1 บริษัท · ชื่อทั้งหมดเป็นตัวละครสมมติเพื่อการสอน</div><div class="mapwrap" id="map"></div></div>
+<div class="cue">เลื่อนลงเพื่อเข้า Claude <span>↓</span></div>
+</section>
+<section class="story" id="story"><div class="sticky"><div class="app" id="app">
+<aside class="side" id="side">
+<div class="side-top"><div class="logo"><span id="logoSpark"></span><span class="hc">Claude</span></div><button class="iconbtn hc" id="bCollapse" title="ย่อแถบข้าง"></button></div>
+<button class="newchat"><span class="plus" id="plusI"></span><span class="hc">แชตใหม่</span></button>
+<div class="navi hc" id="navChats"></div><div class="navi hc" id="navProj"></div>
+<div class="sect hc">โปรเจกต์</div>
+<div class="proj hc"><div class="pt" id="projT"></div><div class="pd">ทั้ง 5 บทบาทอ่านแฟ้มชุดนี้ก่อนตอบทุกครั้ง</div><div class="kh"><span>Project knowledge</span><span>4 ไฟล์</span></div><div id="kfs"></div></div>
+<div class="sect hc">แชตในโปรเจกต์</div>
+<div class="chats hc" id="chats"></div>
+<div class="me"><span class="ava">FA</span><span class="hc"><b>คุณ</b><small>FA หัวหน้าทีม · Max plan</small></span></div>
+</aside>
+<main class="main">
+<div class="mhead"><button class="iconbtn mob" id="bMenu"></button><div class="crumb" id="crumb"></div><span class="sbadge" id="sbadge"></span><button class="share">แชร์</button></div>
+<div class="thread" id="thread"><div class="inner" id="inner"></div></div>
+<div class="composer"><div class="cbox"><div class="ph" id="ph"></div><div class="crow"><span class="iconbtn" id="cPlus"></span><span class="iconbtn" id="cTools"></span><span class="model">Claude Opus 4.6 <span id="cChev"></span></span><span class="send" id="cSend"></span></div></div><div class="disc">Claude อาจผิดพลาดได้ โปรดตรวจตัวเลขก่อนส่งให้ลูกค้าทุกครั้ง</div></div>
+</main>
+<aside class="panel" id="panel"><div class="phead"><span class="pic" id="pIco"></span><div class="pw"><div class="pt" id="pT"></div><div class="ps" id="pS"></div></div><div class="ptabs"><span class="on">Preview</span><span>Code</span></div><button class="iconbtn" id="pFs" title="ขยายเต็มจอ"></button><button class="iconbtn" id="pX" title="ปิด (Esc)"></button></div><div class="pbody"><div class="stage" id="stage"></div><div class="pager" id="pager"><button id="pPrev"></button><span id="pNum"></span><button id="pNext"></button></div><div class="strip" id="strip"></div></div></aside>
+</div></div></section>
+<section class="endsec" id="end"><div id="endSpark"></div><h2>ทีมที่อ่านแฟ้มเดียวกัน ไม่ใช่ 5 แอปที่ไม่รู้จักกัน</h2><p>เลขาฯ จำว่าห้ามเสนออะไร ครีเอทีฟจึงไม่ใส่ลงสไลด์ นักวิเคราะห์รู้ว่าใครในบริษัทเป็นลูกค้าอยู่แล้ว จึงไม่พูดข้ามกัน ทั้งหมดนี้เกิดขึ้นในวันเดียว โดยคุณไม่ต้องบอกซ้ำสักครั้ง</p><p class="fine">ชื่อบุคคล บริษัท และตัวเลขทั้งหมดเป็นตัวละครสมมติเพื่อการสอน ไม่มีข้อมูลลูกค้าจริง · IM Impower Consulting · AI for Financial Advisors</p></section>
+<div class="modal" id="modal"><div class="mbox"><div class="mhd"><span id="mIco"></span><span class="t" id="mT"></span><span class="ro">อ่านอย่างเดียว</span><button class="iconbtn" id="mX"></button></div><div class="mbd" id="mB"></div></div></div>
+<div id="tip"></div>
+<script>
+var P='<path ';
+function ic(d,s){s=s||18;return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';}
+var I={
+side:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',
+chat:'<path d="M5 18l-1.5 3 4-1.5A8.5 8.5 0 1 0 5 18z"/>',
+folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
+up:'<path d="M7 11v9H4v-9zM7 11l4-7a2 2 0 0 1 3 2l-1 4h5a2 2 0 0 1 2 2.3l-1.2 6A2 2 0 0 1 16.8 20H7"/>',
+down:'<path d="M17 13V4h3v9zM17 13l-4 7a2 2 0 0 1-3-2l1-4H6a2 2 0 0 1-2-2.3l1.2-6A2 2 0 0 1 7.2 4H17"/>',
+retry:'<path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/>',
+chev:'<path d="M6 9l6 6 6-6"/>',
+check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+expand:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
+close:'<path d="M6 6l12 12M18 6L6 18"/>',
+prev:'<path d="M15 5l-7 7 7 7"/>',next:'<path d="M9 5l7 7-7 7"/>',
+send:'<path d="M12 19V5M5 12l7-7 7 7"/>',
+tools:'<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>',
+slides:'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',
+doc:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',
+img:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/>',
+chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',
+play:'<path d="M7 5l12 7-12 7z"/>',pause:'<path d="M8 5v14M16 5v14"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
+brain:'<path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V5a3 3 0 0 0-3-1zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1"/>',
+team:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c1-3.5 3.5-5 6-5s5 1.5 6 5M15 15c2.5 0 4.5 1.3 5.5 4"/>',
+brush:'<path d="M18 3l3 3-9 9-3-3zM9 12c-3 0-5 2-5 5 0 1.5-1 2.5-2 3 4 0 8-1 8-5"/>',
+cal:'<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'
+};
+function spark(s){var L=[1,.74,.92,.68,.96,.72,.9,.64,.98,.76,.86],n=L.length,p='';for(var i=0;i<n;i++){var a=(i/n)*Math.PI*2-Math.PI/2+0.07*Math.sin(i*2.3),r=47*L[i],w=0.2,b=9;p+='M'+(50+Math.cos(a-w)*b).toFixed(1)+' '+(50+Math.sin(a-w)*b).toFixed(1)+'L'+(50+Math.cos(a)*r).toFixed(1)+' '+(50+Math.sin(a)*r).toFixed(1)+'L'+(50+Math.cos(a+w)*b).toFixed(1)+' '+(50+Math.sin(a+w)*b).toFixed(1)+'Z';}return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 100 100" aria-hidden="true"><path d="'+p+'" fill="#D97757" stroke="#D97757" stroke-width="2.4" stroke-linejoin="round"/><circle cx="50" cy="50" r="10" fill="#D97757"/></svg>';}
+
+/* ---------- artifacts ---------- */
+function slide1(){return '<div class="sl"><div class="bar"></div><div class="gl"></div><div class="in"><div class="ey">คุณเจริญ มากทรัพย์ · 12 ธันวาคม 2569</div><h3>ภาพรวมความคุ้มครองที่มีอยู่ตอนนี้</h3><div class="kpis"><div class="kpi"><div class="n">3 <small>ฉบับ</small></div><div class="l">กรมธรรม์ที่ถืออยู่</div></div><div class="kpi"><div class="n">268,000 <small>บาท/ปี</small></div><div class="l">เบี้ยประกันรวม</div></div><div class="kpi"><div class="n">2.4 <small>ล้านบาท</small></div><div class="l">ทุนประกันรวม</div></div></div><table><tr><th>กรมธรรม์</th><th class="r">ทุนประกัน (บาท)</th><th class="r">เบี้ยต่อปี (บาท)</th></tr><tr><td>ประกันชีวิตตลอดชีพ</td><td class="r">1,000,000</td><td class="r">48,000</td></tr><tr><td>สะสมทรัพย์ 15 ปี</td><td class="r">800,000</td><td class="r">120,000</td></tr><tr><td>ยูนิตลิงก์</td><td class="r">600,000</td><td class="r">100,000</td></tr><tr class="tot"><td>รวม</td><td class="r">2,400,000</td><td class="r">268,000</td></tr></table><div class="ft"><span>จัดทำโดยที่ปรึกษาการเงินของคุณ</span><span>หน้า 1 / 3</span></div></div></div>';}
+function slide2(){return '<div class="sl"><div class="bar"></div><div class="gl"></div><div class="in"><div class="ey">คุณเจริญ มากทรัพย์ · 12 ธันวาคม 2569</div><h3>ความคุ้มครอง 5 ด้าน และช่องว่างที่เห็น</h3><div class="cov"><div class="cv"><span class="k">คุ้มครองชีวิต</span><span class="st has">มีแล้ว</span><span class="d">ตลอดชีพ ทุน 1,000,000 บาท</span></div><div class="cv"><span class="k">ออมทรัพย์</span><span class="st has">มีแล้ว</span><span class="d">สะสมทรัพย์ 15 ปี ทุน 800,000 บาท</span></div><div class="cv"><span class="k">ลงทุนระยะยาว</span><span class="st has">มีแล้ว</span><span class="d">ยูนิตลิงก์ ทุน 600,000 บาท</span></div><div class="cv gp"><span class="k">ส่งต่อมรดก</span><span class="st gap">ช่องว่าง</span><span class="d">ยังไม่มีแผนชัด ทางเลือกอยู่หน้า 3</span></div><div class="cv held"><span class="k">สุขภาพ</span><span class="st hold">ไม่นำเสนอรอบนี้</span><span class="d">พักหมวดนี้ไว้ก่อน</span></div></div><div class="msgline">สิ่งที่มีอยู่ดูแลเรื่องชีวิตและการออมได้ดีแล้ว ช่องว่างที่ควรคุยต่อคือการส่งต่อให้ครอบครัว</div><div class="note"><b>โน้ตสำหรับคุณ (ไม่แสดงตอนนำเสนอ)</b>เคยยื่นสุขภาพ ก.พ. 2569 ไม่ผ่าน · ห้ามเสนอซ้ำจนกว่าจะรู้เหตุผล · ที่มา: เลขาฯ ที่ลืมไม่เป็น</div><div class="ft"><span>จัดทำโดยที่ปรึกษาการเงินของคุณ</span><span>หน้า 2 / 3</span></div></div></div>';}
+function slide3(){return '<div class="sl"><div class="bar"></div><div class="gl"></div><div class="in"><div class="pdpa">PDPA · เก็บในเครื่องเท่านั้น ไม่ส่งขึ้นสาธารณะ</div><div class="ey">คุณเจริญ มากทรัพย์ · 12 ธันวาคม 2569</div><h3>2 ทางเลือกที่ขอดูไว้เมื่อ 28 พ.ย. 2569</h3><div class="plans"><div class="plan"><span class="pn">ทางเลือก A</span><h4>แผนออมทรัพย์ 10 ปี</h4><div class="row"><span>ระยะชำระเบี้ย</span><b>10 ปี</b></div><div class="row"><span>เบี้ยโดยประมาณ</span><b>100,000 บาท/ปี</b></div><div class="row"><span>เป้าหมาย</span><b>เงินก้อนหลังเกษียณ</b></div><div class="row"><span>จุดเด่น</span><b>รู้ผลชัด มีสภาพคล่อง</b></div><div class="fit">เหมาะถ้าอยากให้เงินก้อนกลับมาหาตัวเองก่อน</div></div><div class="plan b"><span class="pn">ทางเลือก B</span><h4>แผนส่งต่อมรดก</h4><div class="row"><span>ระยะชำระเบี้ย</span><b>15 ปี</b></div><div class="row"><span>เบี้ยโดยประมาณ</span><b>80,000 บาท/ปี</b></div><div class="row"><span>ทุนส่งต่อ</span><b>3,000,000 บาท</b></div><div class="row"><span>จุดเด่น</span><b>ส่งถึงครอบครัวโดยไม่ต้องรอแบ่ง</b></div><div class="fit">เหมาะถ้าอยากวางเงินก้อนไว้ให้ครอบครัวแน่นอน</div></div></div><div class="ft"><span>ตัวเลขสมมติเพื่อการสอน · ตัวเลขจริงขึ้นกับอายุ เพศ และผลพิจารณา</span><span>หน้า 3 / 3</span></div></div></div>';}
+function onepage(){return '<div class="doc"><div class="in"><div class="dtop"><div><div class="ey">สรุปความคุ้มครอง · หลังพบวันที่ 12 ธ.ค. 2569</div><h3>คุณเจริญ มากทรัพย์</h3></div><div class="dl">ที่ปรึกษาการเงินของคุณ<br>One-Page Summary</div></div><div class="big"><div><div class="l">เบี้ยประกันรวมต่อปี</div><div class="n">268,000 <small>บาท</small></div></div><div><div class="l">ทุนประกันรวม</div><div class="n2">2,400,000 บาท</div></div><div><div class="l">กรมธรรม์</div><div class="n2">3 ฉบับ</div></div></div><table><tr><th>กรมธรรม์</th><th class="r">ทุนประกัน</th><th class="r">เบี้ยต่อปี</th></tr><tr><td>ประกันชีวิตตลอดชีพ</td><td class="r">1,000,000</td><td class="r">48,000</td></tr><tr><td>สะสมทรัพย์ 15 ปี</td><td class="r">800,000</td><td class="r">120,000</td></tr><tr><td>ยูนิตลิงก์</td><td class="r">600,000</td><td class="r">100,000</td></tr><tr class="tot"><td>รวม</td><td class="r">2,400,000</td><td class="r">268,000</td></tr></table><div class="two"><div class="box"><b>สิ่งที่คุยกันวันนี้</b><ul><li>ทบทวนความคุ้มครองที่มีอยู่ 3 ฉบับ</li><li>ทางเลือก A แผนออมทรัพย์ 10 ปี</li><li>ทางเลือก B แผนส่งต่อมรดก ทุนส่งต่อ 3,000,000 บาท</li></ul></div><div class="box"><b>ขั้นตอนต่อไป</b><ul><li>คุณเจริญเลือกทางเลือกที่สนใจ</li><li>นัดคุยรายละเอียดเบี้ยและทุนอีกครั้ง</li><li>ทบทวนผู้รับประโยชน์ของทั้ง 3 ฉบับ</li></ul></div></div><div class="dfoot">สรุปจากข้อมูลในแฟ้ม ณ วันที่ 11 ธ.ค. 2569 · ตัวเลขสมมติเพื่อการสอน · ก่อนส่งจริงตรวจกับหน้ากรมธรรม์ทุกฉบับ</div></div></div>';}
+function fbpost(){return '<div class="fb"><div class="ring"></div><div class="in"><div class="k">CHECKLIST</div><h3>เช็กลิสต์ 5 ข้อ<br>ก่อนต่ออายุกรมธรรม์</h3><ol><li><b>1</b>เช็กวันครบกำหนดและช่องทางชำระเบี้ย</li><li><b>2</b>ทบทวนทุนประกันให้พอกับรายได้วันนี้</li><li><b>3</b>อัปเดตชื่อผู้รับประโยชน์</li><li><b>4</b>เช็กว่าวงเงินค่ารักษายังพอกับค่าโรงพยาบาลวันนี้</li><li><b>5</b>เก็บใบเสร็จไว้ใช้สิทธิลดหย่อนภาษี</li></ol><div class="ff"><span>ที่ปรึกษาการเงินของคุณ</span><span>บันทึกโพสต์นี้ไว้ใช้ปีหน้า</span></div></div></div>';}
+var REV=[[2564,228],[2565,247],[2566,268],[2567,286],[2568,320]];
+function chart(big){var W=520,H=big?250:200,base=H-34,mx=340,bw=64,gap=34,x0=36,s='<svg class="chart" viewBox="0 0 '+W+' '+H+'">';for(var g=0;g<=3;g++){var yv=base-(g*100/mx)*(base-24);s+='<line x1="20" x2="'+(W-10)+'" y1="'+yv.toFixed(1)+'" y2="'+yv.toFixed(1)+'" stroke="#EEEBE3"/>';}REV.forEach(function(r,i){var h=(r[1]/mx)*(base-24),x=x0+i*(bw+gap),y=base-h,pr=i?((r[1]/REV[i-1][1]-1)*100).toFixed(1):null,tip='ปี '+r[0]+' · รายได้ '+r[1]+' ล้านบาท'+(pr?' · โต '+pr+'% จากปีก่อน':' · ปีฐาน');s+='<rect class="bar" data-tip="'+tip+'" x="'+x+'" y="'+y.toFixed(1)+'" width="'+bw+'" height="'+h.toFixed(1)+'" rx="5" fill="'+(i>2?'#D97757':'#E6E1D6')+'"/><text x="'+(x+bw/2)+'" y="'+(y-7).toFixed(1)+'" text-anchor="middle" font-size="14" font-weight="700" fill="'+(i>2?'#B4472C':'#3a3833')+'">'+r[1]+'</text><text x="'+(x+bw/2)+'" y="'+(base+20)+'" text-anchor="middle" font-size="13" fill="#6B6860">'+r[0]+'</text>';});return s+'</svg>';}
+function dbd(){return '<div class="rep"><div class="rh"><div><div class="rk">รายงานจาก DBD · งบปี 2564 ถึง 2568</div><h3>บจก. ศรีสุข กรุ๊ป จำกัด</h3><div class="rs">ค้าส่งวัสดุก่อสร้าง · ก่อตั้ง 2551 · ทุนจดทะเบียน 50 ล้านบาท</div></div><span class="badge">ข้อมูลเปิด</span></div><div class="rkpi"><div><b>320 ลบ.</b><span>รายได้ปี 2568</span></div><div><b>9% ต่อปี</b><span>โตเฉลี่ย 5 ปี</span></div><div><b>180 ลบ.</b><span>ส่วนของผู้ถือหุ้น</span></div><div><b>140 ลบ.</b><span>หนี้สินรวม</span></div></div><div class="rcard"><div class="rt">รายได้ย้อนหลัง 5 ปี (ล้านบาท) · ชี้ที่แท่งเพื่อดูรายละเอียด</div>'+chart(true)+'</div><div class="rcard"><div class="rt">กรรมการ 3 คน · นามสกุลศรีสุขทั้งหมด</div><table><tr><th>ชื่อ</th><th>ตำแหน่ง</th><th>อำนาจลงนาม</th><th>ความหมายต่อการคุย</th></tr><tr><td><b>คุณสุธรรม ศรีสุข</b></td><td>กรรมการผู้จัดการ</td><td><span class="hot">ลงนามได้คนเดียว</span></td><td>คนตัดสินใจจริง</td></tr><tr><td>คุณวรรณา ศรีสุข</td><td>กรรมการ</td><td>ไม่มี</td><td>ธุรกิจครอบครัว คุยได้ทั้งบ้าน</td></tr><tr><td>คุณธนกฤต ศรีสุข</td><td>กรรมการ รุ่นที่สอง</td><td>ไม่มี</td><td>เรื่องส่งต่อธุรกิจ</td></tr></table></div><div class="rcard warn"><b>ตัวเลขทั้งหมดเป็นของบริษัท ไม่ใช่รายได้ส่วนตัวของคุณสุธรรม</b><br>งบล่าสุดที่ยื่นคือปี 2568 ช้ากว่าปีปัจจุบัน 1 ปีตามรอบยื่นงบ · ชื่อบุคคลและบริษัทเป็นตัวละครสมมติเพื่อการสอน</div></div>';}
+var ART={
+deck:{title:'สไลด์พบคุณเจริญ มากทรัพย์',sub:'งานนำเสนอ · 3 หน้า',btn:'เปิดดูสไลด์จริง',icon:I.slides,pages:[slide1,slide2,slide3]},
+onepage:{title:'One-Page Summary · คุณเจริญ มากทรัพย์',sub:'เอกสาร · 1 หน้า A4',btn:'เปิดดูผลงานจริง',icon:I.doc,pages:[onepage]},
+fb:{title:'เช็กลิสต์ 5 ข้อ ก่อนต่ออายุกรมธรรม์',sub:'ภาพโพสต์ Facebook · 1:1',btn:'เปิดดูผลงานจริง',icon:I.img,pages:[fbpost]},
+dbd:{title:'รายงานงบการเงิน บจก. ศรีสุข กรุ๊ป จำกัด',sub:'รายงานแบบโต้ตอบ · 5 ปี',btn:'เปิดดูผลงานจริง',icon:I.chart,pages:[dbd]}
+};
+function artCard(id){var A=ART[id];return '<button class="art" data-art="'+id+'" data-page="0"><span class="ico">'+ic(A.icon,22)+'</span><span class="tx"><span class="t">'+A.title+'</span><span class="s">'+A.sub+'</span></span><span class="go">'+A.btn+'</span></button>';}
+function thumbs(){return '<div class="thumbs">'+[slide1,slide2,slide3].map(function(f,i){return '<div class="thumb" role="button" tabindex="0" data-art="deck" data-page="'+i+'">'+f()+'</div>';}).join('')+'</div>';}
+
+function li(c,h){return '<li'+(c?' class="'+c+'"':'')+'>'+h+'</li>';}
+var CH=[
+{pill:'บทที่ 1 · เลขาฯ',slide:'สไลด์ 31',role:'เลขาฯ ที่ลืมไม่เป็น',chat:'จัดคิวนัด 2 สัปดาห์ · เตรียมพบคุณเจริญ',sub:'จัดคิวตามกฎของคุณ ไม่ใช่ตามความสะดวก',tag:'สไลด์ 31 · ทีม AI ของคุณ · รู้ว่าใครกำลังจะหลุด',beats:[
+{t:'empty'},
+{t:'user',h:'ช่วยจัดตารางนัดพบลูกค้าสองสัปดาห์ล่วงหน้าให้หน่อย ตาม priority'},
+{t:'ai',think:'คิดอยู่ 4 วินาที',tools:['อ่าน client-portfolio.md','ตรวจรอบการพบจาก fa-rules.md','เปิดปฏิทิน 14 ถึง 25 ธ.ค. 2569'],h:'<p>จัดตาม <b>«ใครเกินรอบต้องพบก่อน»</b> นะคะ ไม่ใช่ตามความสะดวก</p><div class="card"><div class="ch">เกินรอบแล้ว · ใส่ให้ก่อน 2 ราย (บ้านเดียวกัน)</div><ul>'+li('red','<b>คุณอาทิตย์ ศรีวัฒนกุล</b> Class A · พบล่าสุด 47 วันก่อน · <span class="hot">เกินรอบมา 32 วัน หนักสุด</span>')+li('red','<b>คุณปิยะดา ศรีวัฒนกุล</b> Class B · เกินรอบ 9 วัน · ภรรยาคุณอาทิตย์ อยู่บ้านเดียวกัน <span class="hot">จัดวันเดียวกันให้แล้ว</span>')+'</ul><div class="grp">ล็อกไว้แล้ว และต้องทำก่อน</div><ul>'+li('','<b>คุณเจริญ มากทรัพย์</b> เสาร์ 12 ธ.ค. 10:00 · นัดเดิม ไม่ย้าย')+li('','<b>คุณศุภชัย ดีตระกูล</b> ค้างส่งแผนการศึกษา เลยกำหนด 7 วัน · ใส่ช่องเช้าวันจันทร์ก่อนไปบ้านศรีวัฒนกุล เพราะเขาเป็นรุ่นพี่ของคุณอาทิตย์')+'</ul><table class="sched"><tr><td>จ. 14 ธ.ค. 09:00</td><td>ส่งแผนการศึกษา 2 ทางเลือกให้คุณศุภชัย</td></tr><tr><td>จ. 14 ธ.ค. 13:30</td><td>บ้านศรีวัฒนกุล · คุณอาทิตย์ และคุณปิยะดา</td></tr><tr class="blk"><td>ศ. 18 ธ.ค. บ่าย</td><td>กันไว้ 2 ช่อง · งานเสนอขาย</td></tr><tr class="blk"><td>ศ. 25 ธ.ค. บ่าย</td><td>กันไว้ 2 ช่อง · งานเสนอขาย</td></tr></table><div class="foot">รอบตาม Class: A ทุก 15 วัน · B ทุก 30 วัน · C ทุก 60 วัน · D ทุก 90 วัน · E ทุก 180 วัน<br>ยังไม่ถึงรอบอีก 6 ราย ตั้งใจไม่ใส่ จะขึ้นมาเองเมื่อถึงกำหนด ไม่ต้องจำค่ะ</div></div><p>กันบ่ายวันศุกร์ไว้ 2 ช่องสำหรับงานเสนอขายค่ะ สองสัปดาห์ที่ผ่านมาคุณเสนอขาย 0 ราย ถ้าไม่กันช่องไว้ งานบริการจะกินเวลาหมดเหมือนเดิม</p>'},
+{t:'user',h:'พรุ่งนี้จะไปหาคุณเจริญ มากทรัพย์ ต้องเตรียมอะไรบ้าง'},
+{t:'ai',think:'คิดอยู่ 3 วินาที',tools:['อ่านแฟ้มคุณเจริญ มากทรัพย์','ตรวจข้อห้ามจาก fa-rules.md','ค้นบันทึกการพบ 28 พ.ย. 2569'],h:'<p>เตรียมให้แล้วค่ะ ดู<b>ข้อ ②</b> ก่อนออกจากบ้านนะคะ</p><div class="card"><div class="ch">เตรียมก่อนพบ · คุณเจริญ มากทรัพย์ · เสาร์ 12 ธ.ค. 2569</div><ul>'+li('','<b>① ถืออะไรอยู่</b> 3 ฉบับ · เบี้ยรวม 268,000 บาท/ปี · ทุนรวม 2.4 ล้านบาท · Class B')+li('red','<span class="hot">② ห้ามเสนอประกันสุขภาพซ้ำ</span> ยื่นเมื่อ ก.พ. 2569 ไม่ผ่าน ยังไม่รู้เหตุผล อย่าเพิ่งเสนอจนกว่าจะรู้')+li('','<b>③ ค้างจากครั้งก่อน</b> 28 พ.ย. เขาขอดู 2 ทางเลือก แผนออมทรัพย์กับแผนส่งต่อมรดก · ให้ครีเอทีฟทำสไลด์ได้เลย')+li('','<b>④ โอกาสใหม่</b> เขาบอกว่าจะแนะนำคุณสุธรรม ศรีสุข MD ของบริษัทให้รู้จัก · ให้นักวิเคราะห์เตรียมข้อมูลบริษัทไว้ก่อน')+li('red','<span class="hot">⑤ อย่าเอ่ยถึงเรื่องเบี้ยของคุณอรทัย</span> คุณอรทัย มั่นคง ทำงานที่เดียวกัน ข้อมูลกรมธรรม์ของเธอเป็นเรื่องส่วนตัว (PDPA)')+li('red','<span class="hot">⑥ ชื่อภรรยาและลูก ระบบไม่มีข้อมูล</span> อย่าเดาชื่อ เรียกผิดเสียหายกว่าไม่เรียก')+'</ul></div>'},
+{t:'ai',h:'<p>บันทึกนัดนี้ลงแฟ้มเดียวกับทีมแล้วค่ะ ครีเอทีฟและนักวิเคราะห์จะเห็นข้อ ② กับข้อ ⑤ ทันที โดยคุณไม่ต้องบอกซ้ำ</p>'}
+]},
+{pill:'บทที่ 2 · เลขาฯ',slide:'สไลด์ 32',role:'เลขาฯ ที่ลืมไม่เป็น',chat:'เบี้ยเลยกำหนด · ติดตามคุณศุภชัย',sub:'รู้รายละเอียดทุกอย่าง ของลูกค้าทุกคน',tag:'สไลด์ 32 · ข้อมูลชุดเดียวกัน แต่การกระทำต่างกัน',beats:[
+{t:'empty'},
+{t:'user',h:'ตอนนี้ใครที่เบี้ยครบกำหนดหรือเลยกำหนดแล้วบ้างคะ'},
+{t:'ai',think:'คิดอยู่ 3 วินาที',tools:['อ่าน client-portfolio.md','ตรวจกฎเรื่องเบี้ยจาก fa-rules.md','เช็กสถานะการชำระในพอร์ทัล'],h:'<p>มี 3 รายค่ะ แต่<b>ต้องทำคนละแบบ</b>นะคะ</p><div class="card"><div class="ch">เบี้ยเลยกำหนด · 3 ราย · คนละวิธี</div><div class="grp">โทรเองวันนี้ · 2 ราย (ชำระเอง)</div><ul>'+li('red','<b>คุณสมชาย ใจดี</b> เลยกำหนด 29 วัน · <span class="hot">เหลืออีก 2 วันจะพ้นระยะผ่อนผัน 31 วัน</span> หลังจากนั้นระบบจะกู้อัตโนมัติจากมูลค่าเวนคืน')+li('','<b>คุณวิภา พูนสุข</b> เลยกำหนด 12 วัน · เพื่อนสนิทคุณปิยะดา โทรก่อนวันจันทร์ที่จะไปบ้านศรีวัฒนกุล')+'</ul><div class="grp">ห้ามโทรทวง · 1 ราย (หักบัญชีอัตโนมัติ)</div><ul>'+li('grey','<b>คุณอรทัย มั่นคง</b> เลยกำหนด 8 วัน · งานคือเช็กในพอร์ทัลว่าตัดผ่านไหม ไม่ใช่โทรหาเธอ')+'</ul><div class="foot">โทรทวงคนที่ตั้งหักบัญชีอัตโนมัติ เสียหน้าทั้งสองฝ่าย เธอจ่ายตรงมาตลอด อยู่ๆ โทรไปทวง เธอจะรู้สึกว่าเราไม่ได้ดูแลจริง และเธอทำงานที่เดียวกับคุณเจริญที่คุณจะพบพรุ่งนี้ค่ะ</div></div>'},
+{t:'ai',h:'<p>ร่างข้อความให้ 2 รายแรกแล้วค่ะ · รายที่ 3 เปิดหน้าพอร์ทัลรอไว้ให้แทน</p><div class="draft"><div class="to"><span>ถึง คุณสมชาย ใจดี · LINE</span><span>ร่าง</span></div>สวัสดีค่ะคุณสมชาย เบี้ยงวดล่าสุดยังไม่เข้าระบบนะคะ ถ้าชำระภายในวันอาทิตย์ที่ 13 ธ.ค. ความคุ้มครองจะเดินต่อตามปกติ สะดวกให้ส่งลิงก์ชำระให้เลยไหมคะ</div><div class="draft"><div class="to"><span>ถึง คุณวิภา พูนสุข · LINE</span><span>ร่าง</span></div>สวัสดีค่ะคุณวิภา แจ้งเตือนเบี้ยงวดวันที่ 29 พ.ย. นะคะ ตอนนี้ยังอยู่ในระยะผ่อนผัน ชำระได้ถึงวันที่ 30 ธ.ค. สะดวกช่องทางไหนบอกได้เลยค่ะ</div><div class="portal">'+ic(I.check,15)+' พอร์ทัล · คุณอรทัย มั่นคง · รอบหักบัญชี 3 ธ.ค. 2569 · รอตรวจ</div>'},
+{t:'user',h:'ล่าสุดที่เราเจอคุณศุภชัย ดีตระกูล คุยเรื่องอะไรไปบ้าง แล้วได้ข้อสรุปอะไร'},
+{t:'ai',think:'คิดอยู่ 2 วินาที',tools:['ค้นบันทึกการพบ คุณศุภชัย ดีตระกูล','ตรวจคำรับปากที่ยังค้าง'],h:'<p>เจอกันเมื่อ <b>24 พ.ย. 2569 · 17 วันที่แล้ว</b>ค่ะ</p><div class="card"><div class="ch">บันทึกการพบ และสิ่งที่ค้าง</div><ul>'+li('','<b>คุยเรื่อง</b> ปรับแผนหลังเปลี่ยนงานใหม่ รายได้เพิ่มขึ้น')+li('','<b>กังวล</b> ค่าเทอมลูกในอีก 5 ปีข้างหน้า')+li('','<b>ข้อสรุป</b> ขอดูแผนการศึกษา 2 ทางเลือกก่อนตัดสินใจ')+'</ul><div class="grp">คำรับปากที่ยังค้าง</div><ul>'+li('red','คุณรับปากส่งแผนการศึกษา 2 ทางเลือก <b>ภายใน 4 ธ.ค.</b> วันนี้ 11 ธ.ค. <span class="hot">เลยมา 7 วัน ยังไม่มีบันทึกว่าส่ง</span> · ถ้าส่งแล้วบอกได้เลยค่ะ จะได้ปิดงาน ถ้ายังไม่ได้ส่ง ควรทำก่อนเรื่องอื่นวันนี้')+li('','<b>เรื่องที่ระบบยังไม่รู้</b> เขาเพิ่งเปลี่ยนงาน รายได้เพิ่ม แต่ในแฟ้มยังไม่มีตัวเลขรายได้ อัปเดตให้หน่อยนะคะ จะจัดคิวติดตามได้แม่นขึ้น')+li('','<b>ความเชื่อมโยง</b> คุณศุภชัยเป็นรุ่นพี่ของคุณอาทิตย์ ที่คุณจะไปพบวันจันทร์ ส่งแผนให้ก่อน ถ้าคุณอาทิตย์ถามถึงจะได้ไม่เสียหน้าค่ะ')+'</ul></div>'},
+{t:'ai',h:'<div class="quote">คำรับปากที่ลืม กู้ยากกว่าเสียการขาย</div>'}
+]},
+{pill:'บทที่ 3 · ครีเอทีฟ',slide:'สไลด์ 33 ถึง 35',role:'ครีเอทีฟ',chat:'สไลด์พบคุณเจริญ · ภาพโพสต์ Facebook',sub:'สไลด์ในสไตล์ของคุณ ทำจากแฟ้มลูกค้าจริง',tag:'สไลด์ 33 ถึง 35 · ทำจากแฟ้มลูกค้าจริง',beats:[
+{t:'empty'},
+{t:'user',h:'ช่วยทำสไลด์พบลูกค้าในสไตล์แบรนด์ของเราหน่อย'},
+{t:'ai',think:'คิดอยู่ 6 วินาที',tools:['อ่านแฟ้มคุณเจริญ มากทรัพย์','อ่านข้อห้ามที่เลขาฯ บันทึกไว้ใน fa-rules.md','ใช้ brand-style-guide.md','สร้างสไลด์ 3 หน้า'],open:'deck',h:'<p>ทำให้<b>คุณเจริญที่จะพบพรุ่งนี้</b>เลยนะคะ ดึงตัวเลขจากแฟ้มเขาจริง ไม่ใช่ตัวอย่าง</p>'+artCard('deck')+thumbs()},
+{t:'ai',h:'<div class="callout"><b>หน้า 2 ตั้งใจไม่ใส่หมวดสุขภาพค่ะ</b> เพราะเลขาฯ บันทึกข้อห้ามไว้ในแฟ้มว่าเคยยื่นไม่ผ่านเมื่อ ก.พ. 2569 ทุกบทบาทอ่านแฟ้มเดียวกัน จึงไม่มีใครเสนอซ้ำ แม้คุณไม่ได้สั่ง</div><p>ไฟล์นี้มีข้อมูลลูกค้า จึงเก็บในเครื่องอย่างเดียว ไม่ส่งขึ้นที่ไหน (PDPA) · สไตล์แบรนด์จำไว้แล้วตั้งแต่ครั้งก่อน ครั้งหน้าไม่ต้องบอกซ้ำค่ะ</p>'},
+{t:'user',h:'ขอสรุปหน้าเดียวไว้ส่ง LINE ให้คุณเจริญหลังพบด้วย'},
+{t:'ai',think:'คิดอยู่ 3 วินาที',tools:['ใช้ตัวเลขชุดเดียวกับสไลด์','จัดหน้า A4 แนวตั้ง'],open:'onepage',h:'<p>ได้ค่ะ ตัวเลขทุกตัวตรงกับสไลด์ชุดเดียวกัน ก่อนส่งจริงตรวจกับหน้ากรมธรรม์อีกรอบนะคะ</p>'+artCard('onepage')},
+{t:'user',h:'ทำภาพโพสต์ Facebook เรื่องเช็กลิสต์ 5 ข้อก่อนต่ออายุกรมธรรม์ ขนาด 1:1 ให้หน่อย'},
+{t:'ai',think:'คิดอยู่ 3 วินาที',tools:['ใช้ brand-style-guide.md','ตรวจว่าไม่มีข้อมูลลูกค้า'],open:'fb',h:'<p>จัดให้ค่ะ ขนาด 1:1 ฟอนต์และสีตรงกับสไลด์ชุดเดียวกัน</p>'+artCard('fb')+'<p><b>อันนี้เป็นสื่อสาธารณะ</b> จึงไม่ใส่ชื่อหรือตัวเลขของลูกค้าคนไหนเลยค่ะ</p>'}
+]},
+{pill:'บทที่ 4 · นักวิเคราะห์',slide:'สไลด์ 36',role:'นักวิเคราะห์',chat:'เจาะข้อมูล บจก. ศรีสุข กรุ๊ป',sub:'บอกว่ามีกำลังซื้อจริงไหม ไม่ใช่แค่หาข้อมูลมากอง',tag:'สไลด์ 36 · ดึงข้อมูลของลูกค้าได้อย่างลึกซึ้ง',beats:[
+{t:'empty'},
+{t:'user',h:'คุณเจริญจะแนะนำ MD ของเขาให้รู้จัก ช่วยศึกษาข้อมูล บจก. ศรีสุข กรุ๊ป และกรรมการทุกคนให้หน่อย โดยเฉพาะคุณสุธรรม ศรีสุข'},
+{t:'ai',think:'คิดอยู่ 7 วินาที',tools:['ดึงงบจาก DBD Registry','บันทึกลง dbd-cache.md','เทียบค่ากลางหมวดค้าส่งวัสดุก่อสร้าง','อ่านแฟ้มลูกค้าที่ทำงานที่นี่'],h:'<p>ดึงจาก DBD แล้วค่ะ · <b>งบล่าสุดที่ยื่นคือปี 2568</b> ช้ากว่าปีปัจจุบัน 1 ปีตามรอบยื่นงบ อย่าพูดกับเขาว่าเป็นตัวเลขปีนี้นะคะ</p><div class="card"><div class="ch">บจก. ศรีสุข กรุ๊ป จำกัด · ข้อมูลเปิด DBD</div><ul>'+li('','<b>ธุรกิจ</b> ค้าส่งวัสดุก่อสร้าง · ก่อตั้ง 2551 · ทุนจดทะเบียน 50 ล้านบาท')+li('','<b>รายได้ 320 ล้านบาท</b> สูงกว่าค่ากลางของหมวดนี้ 4.6 เท่า <span class="hot">มีกำลังซื้อจริง ไม่ใช่แค่ชื่อบริษัทใหญ่</span>')+li('','<b>ส่วนของผู้ถือหุ้น 180 ล้านบาท</b> ความมั่งคั่งอยู่ในบริษัท <span class="hot">คุยเรื่องส่งต่อธุรกิจและภาษีได้</span>')+li('red','<b>คุณสุธรรมเป็นผู้มีอำนาจลงนามคนเดียว</b> <span class="hot">คนตัดสินใจจริง</span> อีก 2 คนมีชื่อเป็นกรรมการแต่ไม่มีอำนาจลงนาม')+li('','<b>นามสกุลศรีสุข 3 คน</b> ธุรกิจครอบครัวรุ่นที่สอง คุยได้ทั้งบ้าน')+li('','<b>หนี้สินรวม 140 ล้านบาท</b> ถามว่ามีค้ำประกันส่วนตัวไหม ถ้ามี นี่คือ<span class="hot">ความจำเป็น ไม่ใช่ความอยาก</span>')+li('grey','<b>คนในแฟ้มที่ทำงานที่นี่</b> คุณเจริญ (ผู้แนะนำ) และคุณอรทัย · ห้ามนำข้อมูลกรมธรรม์ของทั้งสองคนไปพูดกับคุณสุธรรม')+'</ul><div class="foot">เก็บข้อมูลดิบไว้ใน dbd-cache.md ของโปรเจกต์แล้ว ปีหน้าอยากดูรายการอื่นในงบ ไม่ต้องดึงใหม่ค่ะ</div></div>'},
+{t:'user',h:'งบย้อนหลัง 5 ปีเป็นยังไง โตขึ้นหรือชะลอ'},
+{t:'ai',think:'คิดอยู่ 2 วินาที',tools:['อ่าน dbd-cache.md','คำนวณอัตราเติบโตเฉลี่ย'],open:'dbd',h:'<p>โตต่อเนื่องค่ะ <b>เฉลี่ยปีละ 9%</b></p><div class="inl"><div class="rt">รายได้ย้อนหลัง 5 ปี (ล้านบาท)</div>'+chart(false)+'</div>'+artCard('dbd')},
+{t:'ai',h:'<p><b>จุดที่น่าสังเกต</b> ปีล่าสุดกำไรโตช้ากว่ารายได้ แต่งบเปิดบอกไม่ได้ว่าเพราะอะไร อาจลงทุนขยาย อาจต้นทุนขึ้น หรืออาจรับงานมาร์จิ้นต่ำลง ลองถามเขาตรงๆ ดีกว่าเดาค่ะ เป็นคำถามที่เจ้าของกิจการชอบตอบ</p><div class="callout red"><b>ตัวเลขทั้งหมดเป็นของบริษัท ไม่ใช่รายได้ส่วนตัวของคุณสุธรรม</b> อย่าคุยสลับกันนะคะ</div>'}
+]}
+];
+var KF={
+'client-portfolio.md':'<span class="h1">client-portfolio.md</span>\nแฟ้มลูกค้าชุดเดียวที่ทั้ง 5 บทบาทอ่าน · อัปเดตล่าสุด ศุกร์ 11 ธ.ค. 2569\nตัวละครสมมติเพื่อการสอน\n\n<span class="h2">บจก. ศรีสุข กรุ๊ป จำกัด</span>\n<span class="h3">คุณเจริญ มากทรัพย์ · Class B</span>\n· ผู้บริหารฝ่ายจัดซื้อ บจก. ศรีสุข กรุ๊ป\n· ถืออยู่ 3 ฉบับ · เบี้ยรวม 268,000 บาท/ปี · ทุนรวม 2,400,000 บาท\n   1) ประกันชีวิตตลอดชีพ · ทุน 1,000,000 · เบี้ย 48,000/ปี\n   2) สะสมทรัพย์ 15 ปี · ทุน 800,000 · เบี้ย 120,000/ปี\n   3) ยูนิตลิงก์ · ทุน 600,000 · เบี้ย 100,000/ปี\n· ก.พ. 2569 ยื่นประกันสุขภาพ ไม่ผ่าน · ยังไม่รู้เหตุผล\n· พบล่าสุด 28 พ.ย. 2569 · ขอดู 2 ทางเลือก แผนออมทรัพย์ กับแผนส่งต่อมรดก\n· นัดถัดไป เสาร์ 12 ธ.ค. 2569 10:00\n· จะแนะนำคุณสุธรรม ศรีสุข (MD) ให้รู้จัก\n· ชื่อภรรยาและลูก: ไม่มีข้อมูล\n\n<span class="h3">คุณอรทัย มั่นคง · Class C</span>\n· ผู้จัดการฝ่ายบุคคล บจก. ศรีสุข กรุ๊ป · เพื่อนร่วมงานคุณเจริญ\n· เบี้ยครบกำหนด 3 ธ.ค. 2569 · หักบัญชีอัตโนมัติ\n\n<span class="h3">คุณสุธรรม ศรีสุข · ว่าที่ลูกค้า (คาดว่า Class A)</span>\n· กรรมการผู้จัดการ และผู้มีอำนาจลงนามคนเดียว\n· คุณเจริญเป็นผู้แนะนำ · ยังไม่เคยพบ\n· ข้อมูลบริษัท: ดู dbd-cache.md\n\n<span class="h2">บ้านศรีวัฒนกุล</span>\n<span class="h3">คุณอาทิตย์ ศรีวัฒนกุล · Class A</span>\n· พบล่าสุด 25 ต.ค. 2569\n<span class="h3">คุณปิยะดา ศรีวัฒนกุล · Class B</span>\n· ภรรยาคุณอาทิตย์ · อยู่บ้านเดียวกัน\n· พบล่าสุด 2 พ.ย. 2569\n\n<span class="h2">เครือข่ายของบ้านศรีวัฒนกุล</span>\n<span class="h3">คุณศุภชัย ดีตระกูล · Class B</span>\n· เพื่อนรุ่นพี่ของคุณอาทิตย์\n· พบล่าสุด 24 พ.ย. 2569 · ปรับแผนหลังเปลี่ยนงานใหม่ รายได้เพิ่มขึ้น · กังวลค่าเทอมลูกในอีก 5 ปี\n· คำรับปาก: ส่งแผนการศึกษา 2 ทางเลือก ภายใน 4 ธ.ค. 2569\n· รายได้ใหม่: ยังไม่มีข้อมูล\n<span class="h3">คุณสมชาย ใจดี · Class C</span>\n· ลูกน้องเก่าของคุณศุภชัย · คุณศุภชัยแนะนำมาเมื่อปี 2567\n· เบี้ยครบกำหนด 12 พ.ย. 2569 · ชำระเอง\n<span class="h3">คุณวิภา พูนสุข · Class D</span>\n· เพื่อนสนิทคุณปิยะดา\n· เบี้ยครบกำหนด 29 พ.ย. 2569 · ชำระเอง',
+'fa-rules.md':'<span class="h1">fa-rules.md</span>\nกฎการทำงานของคุณ · ทุกบทบาทในทีมอ่านไฟล์นี้ก่อนตอบ\n\n<span class="h2">รอบการพบตาม Class</span>\nA ทุก 15 วัน · B ทุก 30 วัน · C ทุก 60 วัน · D ทุก 90 วัน · E ทุก 180 วัน\n\n<span class="h2">การจัดคิว</span>\n1. ใครเกินรอบนานที่สุดได้คิวก่อน ไม่ใช่ใครสะดวก\n2. คนบ้านเดียวกัน นัดวันเดียวกัน\n3. กันบ่ายวันศุกร์ 2 ช่องไว้สำหรับงานเสนอขายเสมอ\n\n<span class="h2">เบี้ยประกัน</span>\n4. ระยะผ่อนผัน 31 วัน หลังจากนั้นระบบกู้อัตโนมัติจากมูลค่าเวนคืน\n5. ลูกค้าที่ชำระเอง: โทรเองและส่งข้อความเตือน\n6. ลูกค้าที่หักบัญชีอัตโนมัติ: ห้ามโทรทวง ให้เช็กพอร์ทัลว่าตัดผ่านไหม\n\n<span class="h2">ข้อห้าม (ใช้กับทุกบทบาท รวมถึงสไลด์)</span>\n7. ลูกค้าที่เคยยื่นสุขภาพไม่ผ่าน ห้ามเสนอสุขภาพซ้ำจนกว่าจะรู้เหตุผล\n8. ไม่รู้ชื่อคนในครอบครัว อย่าเดา\n9. ข้อมูลกรมธรรม์ของลูกค้าคนหนึ่ง ห้ามพูดกับลูกค้าอีกคน แม้ทำงานที่เดียวกัน\n10. ไฟล์ที่มีข้อมูลลูกค้า เก็บในเครื่องเท่านั้น (PDPA) · สื่อสาธารณะห้ามมีชื่อหรือตัวเลขลูกค้า\n11. งบจาก DBD ช้ากว่าปีปัจจุบัน 1 ปี · ตัวเลขบริษัทไม่ใช่รายได้ส่วนตัวของกรรมการ\n\n<span class="h2">คำรับปาก</span>\n12. คำรับปากที่เลยกำหนด ต้องทำก่อนงานอื่นของวัน',
+'brand-style-guide.md':'<span class="h1">brand-style-guide.md</span>\nสไตล์แบรนด์ของคุณ · ครีเอทีฟใช้ทุกชิ้นงาน\n\n<span class="h2">สี</span>\n· ครีม #FBF7F0 พื้นหลัก\n· แดงเข้ม #921A1C ตัวเลขสำคัญ และแถบซ้าย\n· ทอง #B8892E รายละเอียดเล็ก\n\n<span class="h2">ฟอนต์</span>\n· หัวข้อ: Source Serif 4 และ Noto Serif Thai\n· เนื้อหา: Noto Sans Thai\n\n<span class="h2">หลักการ</span>\n· ตัวเลขใหญ่หนึ่งตัวต่อหน้า\n· ภาษาง่าย ลูกค้าอ่านเองเข้าใจ ไม่มีศัพท์เทคนิค\n· สไลด์ลูกค้า: ใส่ป้าย PDPA และเก็บในเครื่องเท่านั้น\n· สื่อสาธารณะ: ไม่มีชื่อ ไม่มีตัวเลขของลูกค้าคนไหน',
+'dbd-cache.md':'<span class="h1">dbd-cache.md</span>\nข้อมูลดิบจาก DBD ที่นักวิเคราะห์เก็บไว้ · ดึงเมื่อ 11 ธ.ค. 2569\nตัวละครสมมติเพื่อการสอน\n\n<span class="h2">บจก. ศรีสุข กรุ๊ป จำกัด</span>\n· ธุรกิจ: ค้าส่งวัสดุก่อสร้าง · ก่อตั้ง 2551\n· ทุนจดทะเบียน: 50 ล้านบาท\n· งบล่าสุดที่ยื่น: ปี 2568\n\n<span class="h3">รายได้ (ล้านบาท)</span>\n2564: 228 · 2565: 247 · 2566: 268 · 2567: 286 · 2568: 320\nโตเฉลี่ยราว 9% ต่อปี\n\n<span class="h3">งบดุลปี 2568</span>\n· ส่วนของผู้ถือหุ้น 180 ล้านบาท\n· หนี้สินรวม 140 ล้านบาท\n· ปีล่าสุดกำไรโตช้ากว่ารายได้\n\n<span class="h3">กรรมการ</span>\n· คุณสุธรรม ศรีสุข · กรรมการผู้จัดการ · ลงนามได้คนเดียว\n· คุณวรรณา ศรีสุข · กรรมการ · ไม่มีอำนาจลงนาม\n· คุณธนกฤต ศรีสุข · กรรมการ รุ่นที่สอง · ไม่มีอำนาจลงนาม'
+};
+
+(function(){
+function $(s){return document.querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+var wide=function(){return window.innerWidth>820;};
+// static fills
+$('#brandSpark').insertAdjacentHTML('afterbegin',spark(20));$('#logoSpark').innerHTML=spark(24);$('#endSpark').innerHTML=spark(44);
+$('#bCollapse').innerHTML=ic(I.side);$('#plusI').innerHTML=ic(I.plus,14);$('#navChats').innerHTML=ic(I.chat,17)+'แชต';$('#navProj').innerHTML=ic(I.folder,17)+'โปรเจกต์';
+$('#projT').innerHTML=ic(I.folder,16)+'ทีม AI ส่วนตัว · FA';$('#bMenu').innerHTML=ic(I.menu);
+$('#cPlus').innerHTML=ic(I.plus,17);$('#cTools').innerHTML=ic(I.tools,17);$('#cChev').innerHTML=ic(I.chev,14);$('#cSend').innerHTML=ic(I.send,17);
+$('#pFs').innerHTML=ic(I.expand);$('#pX').innerHTML=ic(I.close);$('#pPrev').innerHTML=ic(I.prev,15)+'ก่อนหน้า';$('#pNext').innerHTML='ถัดไป'+ic(I.next,15);$('#mX').innerHTML=ic(I.close);$('#mIco').innerHTML=ic(I.doc);
+$('#bPrev').innerHTML=ic(I.prev.replace('M15 5l-7 7 7 7','M5 15l7-7 7 7'),16);$('#bNext').insertAdjacentHTML('afterbegin',ic('<path d="M5 9l7 7 7-7"/>',16));$('#bPlay').insertAdjacentHTML('afterbegin',ic(I.play,15));
+var ROLES=[['เลขาฯ ที่ลืมไม่เป็น','จำลูกค้าได้ทุกคน จำผลิตภัณฑ์ได้ทุกตัว จำตารางคุณได้ทุกวัน','บทที่ 1 และ 2',I.cal,'#C2603E'],['โค้ชส่วนตัว','โคลนนิ่งสมองของคุณมาไว้ใน AI เป็นผู้ช่วยและโค้ชของคุณ','',I.brain,'#3E5C76'],['ผู้ช่วยหัวหน้าทีม','ก็อปตัวคุณเองให้ AI สิ่งที่ต้องทวงทีมซ้ำทุกวัน เขาคิดให้ วางแผนให้','',I.team,'#6B5B8E'],['ครีเอทีฟ','ทำสไลด์ ทำภาพโพสต์ ตรงแบรนด์คุณทุกชิ้น','บทที่ 3',I.brush,'#921A1C'],['นักวิเคราะห์','หาข้อมูลได้ทุกบริษัท เจาะได้ทุกกรรมการ','บทที่ 4',I.chart,'#2F6B5B']];
+$('#roles').innerHTML=ROLES.map(function(r){return '<div class="role"><div class="av" style="background:'+r[4]+'">'+ic(r[3],22)+'</div><h3>'+r[0]+'</h3><p>'+r[1]+'</p><div class="tg'+(r[2]?'':' off')+'">'+(r[2]?'ดูทำงานจริงใน'+r[2]:'อ่านแฟ้มชุดเดียวกัน')+'</div></div>';}).join('');
+// map
+(function(){var N={su:[180,95,'คุณสุธรรม ศรีสุข','MD · ว่าที่ลูกค้า · บทที่ 4'],ja:[180,235,'คุณเจริญ มากทรัพย์','ฝ่ายจัดซื้อ · Class B · บทที่ 1, 3'],on:[180,375,'คุณอรทัย มั่นคง','ฝ่ายบุคคล · หักบัญชี · บทที่ 2'],ar:[742,262,'คุณอาทิตย์ ศรีวัฒนกุล','Class A · เกินรอบ 32 วัน'],pi:[912,262,'คุณปิยะดา ศรีวัฒนกุล','ภรรยา · Class B'],sp:[742,82,'คุณศุภชัย ดีตระกูล','Class B · ค้างส่งแผน'],sc:[912,82,'คุณสมชาย ใจดี','ชำระเอง · เหลือ 2 วัน'],wi:[912,410,'คุณวิภา พูนสุข','ชำระเอง · เลย 12 วัน']};
+var E=[['ja','su','แนะนำให้รู้จัก'],['ja','on','ทำงานที่เดียวกัน'],['ar','pi','บ้านเดียวกัน'],['sp','ar','รุ่นพี่'],['sc','sp','ลูกน้องเก่า'],['wi','pi','เพื่อนสนิท']];
+var s='<svg viewBox="0 0 1010 460" font-family="Noto Sans Thai, sans-serif"><rect x="40" y="30" width="280" height="410" rx="18" fill="#FBF6F1" stroke="#EAD9CC"/><text x="58" y="56" font-size="13" font-weight="700" fill="#921A1C">บจก. ศรีสุข กรุ๊ป จำกัด</text><rect x="650" y="200" width="352" height="124" rx="18" fill="#F4F6F8" stroke="#D6DEE6"/><text x="666" y="222" font-size="13" font-weight="700" fill="#3E5C76">บ้านศรีวัฒนกุล</text>';
+Object.keys(N).forEach(function(k){var n=N[k];s+='<line x1="505" y1="235" x2="'+n[0]+'" y2="'+n[1]+'" stroke="#E5C9BB" stroke-dasharray="4 5"/>';});
+E.forEach(function(e){var a=N[e[0]],b=N[e[1]],mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;s+='<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="#1C1B18" stroke-width="1.6"/><rect x="'+(mx-46)+'" y="'+(my-11)+'" width="92" height="22" rx="11" fill="#1C1B18"/><text x="'+mx+'" y="'+(my+4.5)+'" font-size="11.5" text-anchor="middle" fill="#fff">'+e[2]+'</text>';});
+s+='<circle cx="505" cy="235" r="92" fill="#fff" stroke="#D97757" stroke-width="2"/><g transform="translate(485,160) scale(.4)">'+spark(100).replace(/<\/?svg[^>]*>/g,'')+'</g><text x="505" y="232" text-anchor="middle" font-size="15" font-weight="700" fill="#1C1B18">แฟ้มลูกค้าชุดเดียว</text><text x="505" y="254" text-anchor="middle" font-size="12" fill="#6B6860">client-portfolio.md</text><text x="505" y="276" text-anchor="middle" font-size="12" fill="#D97757" font-weight="600">ทีม AI 5 บทบาทอ่านร่วมกัน</text>';
+Object.keys(N).forEach(function(k){var n=N[k];s+='<rect x="'+(n[0]-82)+'" y="'+(n[1]-25)+'" width="164" height="50" rx="12" fill="#fff" stroke="#D9D4C8"/><text x="'+n[0]+'" y="'+(n[1]-4)+'" text-anchor="middle" font-size="14" font-weight="700" fill="#1C1B18">'+n[2]+'</text><text x="'+n[0]+'" y="'+(n[1]+14)+'" text-anchor="middle" font-size="11" fill="#6B6860">'+n[3]+'</text>';});
+$('#map').innerHTML=s+'</svg>';})();
+// knowledge + chats
+$('#kfs').innerHTML=Object.keys(KF).map(function(k){return '<button class="kf" data-kf="'+k+'"><span class="doc">MD</span>'+k+'</button>';}).join('');
+$('#chats').innerHTML=CH.map(function(c,i){return '<button class="chatitem" data-ch="'+i+'">'+c.role+' · '+c.chat+'</button>';}).join('');
+$('#pills').innerHTML='<button class="pill" data-pill="-1">ภาพรวม · สไลด์ 30</button>'+CH.map(function(c,i){return '<button class="pill" data-pill="'+i+'">'+c.pill+'</button>';}).join('');
+// flatten
+var flat=[],first=[];CH.forEach(function(c,ci){first.push(flat.length);c.beats.forEach(function(b,bi){var nx=c.beats[bi+1];b.end=b.t==='ai'&&(!nx||nx.t!=='ai');flat.push({ci:ci,bi:bi});});});
+var total=flat.length,BEAT=500,story=$('#story'),thread=$('#thread'),inner=$('#inner'),app=$('#app'),panel=$('#panel');
+var st={ci:-1,bi:-1},art=null,page=0,timer=null,play=null;
+function layout(){BEAT=Math.max(340,Math.round(window.innerHeight*0.55));story.style.height=(total*BEAT+window.innerHeight)+'px';}
+function gNow(){var y=window.scrollY-story.offsetTop;if(y<0)return -1;return Math.min(total-1,Math.floor(y/BEAT));}
+function emptyHTML(c){return '<div class="empty">'+spark(40)+'<h2>'+c.role+' พร้อมทำงานค่ะ</h2><p>'+c.sub+'</p><span class="tag">'+c.tag+'</span></div>';}
+var ACT='<div class="actions"><span class="iconbtn" title="คัดลอก">'+ic(I.copy,16)+'</span><span class="iconbtn" title="ถูกใจ">'+ic(I.up,16)+'</span><span class="iconbtn" title="ไม่ถูกใจ">'+ic(I.down,16)+'</span><span class="iconbtn" title="ลองใหม่">'+ic(I.retry,16)+'</span></div>';
+function aiHTML(b){var h='',d=0.1;if(b.tools){h+='<div class="chips"><button class="think">'+spark(16)+'<span>'+b.think+'</span>'+ic(I.chev,14)+'</button>';b.tools.forEach(function(t,k){var dl=(0.5+k*0.35).toFixed(2);h+='<div class="chip" style="animation-delay:'+(k*0.35).toFixed(2)+'s"><span class="spin" style="animation-delay:0s,'+dl+'s"></span><span class="ok" style="animation-delay:'+dl+'s">'+ic(I.check,14)+'</span>'+t+'</div>';});h+='</div>';d=0.5+b.tools.length*0.35;}
+return h+'<div class="body" style="animation-delay:'+d.toFixed(2)+'s">'+b.h+(b.end?ACT:'')+'</div>';}
+function addBeat(ci,i,anim){var c=CH[ci],b=c.beats[i];if(b.t==='empty'){inner.innerHTML=emptyHTML(c);if(!anim)inner.firstChild.classList.add('noanim');return;}
+var e=inner.querySelector('.empty');if(e)e.remove();var el=document.createElement('div');el.className='msg '+b.t+(anim?'':' noanim');el.setAttribute('data-bi',i);el.innerHTML=b.t==='user'?'<div class="b">'+b.h+'</div>':aiHTML(b);inner.appendChild(el);
+if(anim&&b.open&&wide()){clearTimeout(timer);var dl=b.tools?(0.9+b.tools.length*0.35)*1000:700;timer=setTimeout(function(){if(st.ci===ci&&st.bi>=i)openArt(b.open,0);},dl);}
+toBottom(anim);}
+function toBottom(anim){var go=function(){thread.scrollTo({top:thread.scrollHeight,behavior:anim?'smooth':'auto'});};go();if(anim){setTimeout(go,600);setTimeout(go,1600);setTimeout(go,2400);}}
+function buildChapter(ci,bi){closeArt();clearTimeout(timer);inner.innerHTML='';for(var i=0;i<bi;i++)addBeat(ci,i,false);addBeat(ci,bi,true);
+var c=CH[ci];$('#crumb').innerHTML='ทีม AI ส่วนตัว · FA &nbsp;/&nbsp; <b>'+c.role+' · '+c.chat+'</b>';$('#sbadge').textContent=c.slide;$('#ph').textContent='ตอบกลับ'+c.role+'…';
+$$('.chatitem').forEach(function(x,k){x.classList.toggle('on',k===ci);});}
+function render(g){var f=flat[g];if(f.ci!==st.ci){buildChapter(f.ci,f.bi);}else if(f.bi>st.bi){for(var i=st.bi+1;i<=f.bi;i++)addBeat(f.ci,i,true);}else if(f.bi<st.bi){$$('.msg',inner).forEach(function(m){if(+m.getAttribute('data-bi')>f.bi)m.remove();});if(f.bi===0)addBeat(f.ci,0,false);if(art)closeArt();toBottom(false);}
+st={ci:f.ci,bi:f.bi};}
+var lastG=-2;
+function onScroll(){var h=document.documentElement.scrollHeight-window.innerHeight;$('#prog').style.width=(h>0?Math.min(100,window.scrollY/h*100):0)+'%';var g=gNow();
+var pi=g<0?-1:flat[g].ci;$$('.pill').forEach(function(p){p.classList.toggle('on',+p.getAttribute('data-pill')===pi);});
+if(g!==lastG){lastG=g;render(Math.max(0,g));}}
+function goBeat(t){if(t<0){window.scrollTo({top:0,behavior:'smooth'});return;}if(t>=total){window.scrollTo({top:$('#end').offsetTop-52,behavior:'smooth'});return;}var cur=gNow();window.scrollTo({top:story.offsetTop+t*BEAT+4,behavior:Math.abs(t-cur)>2?'auto':'smooth'});}
+function next(){var g=gNow();if(g>=total-1){stopPlay();goBeat(total);return;}goBeat(g+1);}
+function prev(){goBeat(gNow()-1);}
+function stopPlay(){if(play){clearInterval(play);play=null;$('#bPlay').classList.remove('on');}}
+$('#bNext').onclick=next;$('#bPrev').onclick=prev;$('#bPlay').onclick=function(){if(play){stopPlay();return;}this.classList.add('on');next();play=setInterval(next,3400);};
+// artifacts
+function openArt(id,p){art=id;page=p||0;app.classList.add('art-open');renderPanel();}
+function closeArt(){art=null;app.classList.remove('art-open');panel.classList.remove('fs');document.body.classList.remove('fsmode');}
+function renderPanel(){var A=ART[art],n=A.pages.length;$('#pIco').innerHTML=ic(A.icon,18);$('#pT').textContent=A.title;$('#pS').textContent=n>1?('หน้า '+(page+1)+' จาก '+n+' · ใช้ลูกศรซ้ายขวาเปลี่ยนหน้า'):A.sub;
+var sg=$('#stage');sg.className='stage st-'+art;sg.innerHTML=A.pages[page]();$('#pager').style.display=n>1?'flex':'none';$('#pNum').textContent=(page+1)+' / '+n;
+$('#strip').innerHTML=n>1?A.pages.map(function(f,i){return '<div data-sp="'+i+'" class="'+(i===page?'on':'')+'">'+f()+'</div>';}).join(''):'';}
+function turn(d){if(!art)return;var n=ART[art].pages.length;page=(page+d+n)%n;renderPanel();}
+$('#pPrev').onclick=function(){turn(-1);};$('#pNext').onclick=function(){turn(1);};$('#pX').onclick=closeArt;$('#pFs').onclick=function(){panel.classList.toggle('fs');document.body.classList.toggle('fsmode',panel.classList.contains('fs'));};
+// modal
+function openKF(k){$('#mT').textContent=k;$('#mB').innerHTML=KF[k];$('#modal').classList.add('on');}
+function closeKF(){$('#modal').classList.remove('on');}
+$('#mX').onclick=closeKF;$('#modal').onclick=function(e){if(e.target===this)closeKF();};
+document.addEventListener('click',function(e){var t=e.target.closest('[data-art]');if(t){openArt(t.getAttribute('data-art'),+t.getAttribute('data-page'));return;}
+t=e.target.closest('[data-sp]');if(t){page=+t.getAttribute('data-sp');renderPanel();return;}
+t=e.target.closest('[data-kf]');if(t){openKF(t.getAttribute('data-kf'));app.classList.remove('side-open');return;}
+t=e.target.closest('[data-ch]');if(t){goBeat(first[+t.getAttribute('data-ch')]);app.classList.remove('side-open');return;}
+t=e.target.closest('[data-pill]');if(t){var v=+t.getAttribute('data-pill');goBeat(v<0?-1:first[v]);return;}
+t=e.target.closest('.think');if(t){t.parentNode.classList.toggle('cl');return;}});
+$('#bCollapse').onclick=function(){app.classList.toggle('collapsed');};$('#bMenu').onclick=function(){app.classList.toggle('side-open');};
+document.addEventListener('keydown',function(e){var k=e.key;if($('#modal').classList.contains('on')){if(k==='Escape')closeKF();return;}
+if(art&&ART[art].pages.length>1&&(k==='ArrowLeft'||k==='ArrowRight')){e.preventDefault();turn(k==='ArrowLeft'?-1:1);return;}
+if(k==='Escape'){if(panel.classList.contains('fs')){panel.classList.remove('fs');document.body.classList.remove('fsmode');}else if(art)closeArt();return;}
+if(k==='ArrowDown'||k==='PageDown'||k===' '||k==='ArrowRight'){e.preventDefault();stopPlay();next();}
+else if(k==='ArrowUp'||k==='PageUp'||k==='ArrowLeft'){e.preventDefault();stopPlay();prev();}});
+// tooltip
+var tip=$('#tip');document.addEventListener('mousemove',function(e){var t=e.target.closest&&e.target.closest('[data-tip]');if(t){tip.textContent=t.getAttribute('data-tip');tip.style.opacity=1;tip.style.left=Math.min(e.clientX+14,window.innerWidth-tip.offsetWidth-8)+'px';tip.style.top=(e.clientY-36)+'px';}else tip.style.opacity=0;});
+window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',function(){layout();onScroll();});
+layout();onScroll();
+window.__story={goBeat:goBeat,openArt:openArt,total:total,first:first};
+})();
+</script></body></html>
