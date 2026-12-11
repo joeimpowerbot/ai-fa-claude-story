@@ -516,6 +516,207 @@ body.fsmode .sticky{z-index:70}
 .noanim .lp2{animation:none}
 @media (max-width:820px){.lps{grid-template-columns:1fr}.lbub{font-size:16px}.lph{font-size:16px}.lp{min-height:280px}}
 .mapwrap svg{min-width:900px}
+
+/* ===== v3: grounded stage cards ===== */
+@keyframes lscb{from{opacity:0;transform:scale(.3)}}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+@keyframes gcin{from{opacity:0;transform:scaleY(.6)}}
+@keyframes gcsel{from{box-shadow:0 0 0 0 transparent,0 0 0 0 transparent}}
+@keyframes gcrip{0%{opacity:.6;transform:scale(.2)}100%{opacity:0;transform:scale(1.7)}}
+@keyframes gccur{
+0%{left:calc(var(--x1)*1% + 70px);top:calc(var(--y1)*1px + 90px);opacity:0;animation-timing-function:ease-out}
+10%{opacity:1}
+28%{left:calc(var(--x1)*1%);top:calc(var(--y1)*1px);animation-timing-function:ease-in-out}
+34%{left:calc(var(--x1)*1%);top:calc(var(--y1)*1px)}
+54%{left:calc(var(--x2)*1%);top:calc(var(--y2)*1px);animation-timing-function:ease-in-out}
+60%{left:calc(var(--x2)*1%);top:calc(var(--y2)*1px)}
+80%{left:calc(var(--x3)*1%);top:calc(var(--y3)*1px);animation-timing-function:ease-in-out}
+88%{left:calc(var(--x3)*1%);top:calc(var(--y3)*1px);opacity:1}
+100%{left:calc(var(--x3)*1% + 30px);top:calc(var(--y3)*1px + 40px);opacity:0}}
+/* calendar */
+.gc{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden;font-size:14px}
+.gc-tb{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid #EEEBE3}
+.gc-tb b{font-size:16px;margin-right:auto}
+.gc-ch{border:1px solid var(--line);border-radius:999px;padding:2px 12px;font-size:13.5px;color:#4c4a44}
+.gc-hd,.gc-bd{display:grid;grid-template-columns:52px repeat(4,1fr)}
+.gc-hd span{display:flex;flex-direction:column;align-items:center;padding:6px 0;line-height:1.1;border-bottom:1px solid #EEEBE3}
+.gc-hd small{font-size:12.5px;color:var(--mute)}
+.gc-hd b{font-size:19px;font-weight:600;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;margin-top:2px}
+.gc-hd .today small{color:#B4472A}.gc-hd .today b{background:#D97757;color:#fff}
+.gc-bd{position:relative;background:repeating-linear-gradient(to bottom,transparent 0,transparent 35px,#EEEBE3 35px,#EEEBE3 36px)}
+.gc-tls{position:relative}
+.gc-tl{position:absolute;right:8px;font-size:12px;color:var(--mute);transform:translateY(-8px);background:#fff;padding:0 2px}
+.gc-cd{position:relative;border-left:1px solid #EEEBE3}
+.gc-cd.today{background:rgba(217,119,87,.05)}
+.gc-ev{position:absolute;left:3px;right:3px;height:34px;border-radius:6px;padding:2px 7px;color:#fff;font-size:13.5px;line-height:1.3;overflow:hidden;z-index:2;box-shadow:0 0 0 2px #2A2420,0 6px 14px rgba(0,0,0,.2);animation:gcin .35s both,gcsel .3s both;animation-delay:var(--a),var(--s);transform-origin:top}
+.gc-ev b{font-weight:600}.gc-ev i{font-style:normal;font-size:12px;opacity:.92;margin-left:6px}
+.gc-ev.clay{background:#D97757}.gc-ev.crim{background:#921A1C}.gc-ev.gold{background:#B8892E}
+.gc-now{position:absolute;left:0;right:0;height:2px;background:#D93025;z-index:1}
+.gc-now:before{content:"";position:absolute;left:-5px;top:-4px;width:10px;height:10px;border-radius:50%;background:#D93025}
+.gc-rip{position:absolute;left:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(42,36,32,.28);opacity:0;animation:gcrip .5s ease-out forwards;animation-delay:var(--s);z-index:3;pointer-events:none}
+.gc-cw{position:absolute;left:52px;right:0;top:0;bottom:0;pointer-events:none;z-index:6}
+.gc-cur{position:absolute;left:0;top:0;opacity:0;animation:gccur var(--cd) linear var(--cs) forwards}
+/* file viewer */
+.fgrid.one{grid-template-columns:1fr}
+@keyframes vws{0%{transform:translateY(0);animation-timing-function:cubic-bezier(.2,.8,.3,1)}28%{transform:translateY(calc(var(--o)*-.42))}36%{transform:translateY(calc(var(--o)*-.42));animation-timing-function:cubic-bezier(.2,.8,.3,1)}64%{transform:translateY(calc(var(--o)*-.86))}72%{transform:translateY(calc(var(--o)*-.86));animation-timing-function:cubic-bezier(.2,.8,.3,1)}100%{transform:translateY(calc(var(--o)*-1))}}
+@keyframes vwth{0%{top:0;animation-timing-function:cubic-bezier(.2,.8,.3,1)}28%{top:calc(var(--tp)*.42)}36%{top:calc(var(--tp)*.42);animation-timing-function:cubic-bezier(.2,.8,.3,1)}64%{top:calc(var(--tp)*.86)}72%{top:calc(var(--tp)*.86);animation-timing-function:cubic-bezier(.2,.8,.3,1)}100%{top:var(--tp)}}
+.vw{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden;animation:rise .35s both;animation-delay:var(--d);min-width:0}
+.vw-hd{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid #EEEBE3;background:#FAF8F3;min-width:0}
+.vw-hd .doc{width:22px;height:26px;border:1px solid var(--line);background:#FBF7F0;border-radius:4px;font-size:8px;display:grid;place-items:center;color:var(--mute);flex-shrink:0}
+.vw-hd b{font-size:13.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vw-find{margin-left:auto;display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:8px;padding:2px 8px;font-size:12.5px;background:#fff;color:#4c4a44;white-space:nowrap;flex-shrink:0}
+.vw-find em{font-style:normal}
+.vw-find u{text-decoration:none;color:#8E6A12;background:#FFF1B8;border-radius:5px;padding:0 6px;animation:fin .3s both;animation-delay:calc(var(--d) + 1.2s)}
+.vw-vp{position:relative;height:calc(var(--n)*var(--lh,30px) + 30px);overflow:hidden;padding:0 16px}
+.vw-in{transform:translateY(calc(var(--o)*-1));animation:vws 1.25s both;animation-delay:var(--d)}
+.vw-r{height:30px;line-height:30px;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#33312c}
+.vw-r.hit{height:var(--lh,30px)}
+.vw-r.bl{color:transparent;text-shadow:0 0 5px rgba(60,55,45,.5);user-select:none}
+.vw-h{border-radius:4px;padding:1px 5px;margin:0 -5px;background-repeat:no-repeat;background-size:100% 100%;animation:hlg .4s ease-out both;animation-delay:var(--d)}
+.vw-h.r{background-image:linear-gradient(rgba(180,71,44,.2),rgba(180,71,44,.2));font-weight:600;color:#8E2F18}
+.vw-h.c{background-image:linear-gradient(rgba(217,119,87,.28),rgba(217,119,87,.28));font-weight:600}
+.vw-h.g{background-image:linear-gradient(rgba(47,143,107,.2),rgba(47,143,107,.2));font-weight:600;color:#1F6B4D}
+.vw-h.y{background-image:linear-gradient(rgba(255,214,64,.5),rgba(255,214,64,.5));font-weight:600}
+.vw-sw{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid rgba(0,0,0,.2);margin-right:7px;vertical-align:-1px}
+.vw-th{position:absolute;right:3px;width:5px;border-radius:3px;background:rgba(60,55,45,.35);top:var(--tp);animation:vwth 1.25s both;animation-delay:var(--d)}
+/* ch2 client list */
+@keyframes lss{0%{transform:translateY(0);animation-timing-function:cubic-bezier(.2,.8,.3,1)}9%{transform:translateY(var(--s1))}12%{transform:translateY(var(--s1));animation-timing-function:cubic-bezier(.2,.8,.3,1)}24%{transform:translateY(var(--s2))}27%{transform:translateY(var(--s2));animation-timing-function:cubic-bezier(.2,.8,.3,1)}39%{transform:translateY(var(--s3))}42%{transform:translateY(var(--s3));animation-timing-function:cubic-bezier(.2,.8,.3,1)}54%{transform:translateY(var(--s4))}58%{transform:translateY(var(--s4));animation-timing-function:cubic-bezier(.4,0,.2,1)}100%{transform:translateY(var(--s5))}}
+@keyframes lst{0%{top:0;animation-timing-function:cubic-bezier(.2,.8,.3,1)}9%{top:var(--t1)}12%{top:var(--t1);animation-timing-function:cubic-bezier(.2,.8,.3,1)}24%{top:var(--t2)}27%{top:var(--t2);animation-timing-function:cubic-bezier(.2,.8,.3,1)}39%{top:var(--t3)}42%{top:var(--t3);animation-timing-function:cubic-bezier(.2,.8,.3,1)}54%{top:var(--t4)}58%{top:var(--t4);animation-timing-function:cubic-bezier(.4,0,.2,1)}100%{top:var(--t5)}}
+@keyframes lsh{from{background-color:#fff}}
+.ls{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;font-size:15px}
+.ls-h,.ls-r{display:grid;grid-template-columns:34px minmax(0,1.5fr) minmax(0,1fr) minmax(0,.9fr) minmax(0,1fr);align-items:center;padding:0 14px 0 12px;gap:8px}
+.ls-h{height:34px;background:#FAF8F3;border-bottom:1px solid var(--line);font-size:13px;color:var(--mute);font-weight:700}
+.ls-vp{position:relative;height:var(--vh);overflow:hidden}
+.ls-in{transform:translateY(var(--s5));animation:lss 2.2s both;animation-delay:.35s}
+.ls-r{height:44px;border-bottom:1px solid #F0EDE5;background:#fff}
+.ls-n{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ls-p,.ls-m,.ls-s{color:#6B6860;font-size:14px;white-space:nowrap}
+.ls-r.hit{background:#FBEDE6;animation:lsh .35s both;animation-delay:var(--d)}
+.ls-r.hit .ls-s{color:#B4472A;font-weight:700}
+.ls-cb{position:relative;width:20px;height:20px}
+.ls-cb i{position:absolute;inset:0;border:2px solid #B9B4A6;border-radius:5px;background:#fff}
+.ls-cb b{position:absolute;inset:0;border-radius:5px;background:#C2603E;display:grid;place-items:center;animation:lscb .3s cubic-bezier(.3,1.6,.5,1) both;animation-delay:var(--d)}
+.ls-th{position:absolute;right:3px;top:var(--t5);width:6px;height:var(--th);border-radius:3px;background:rgba(60,55,45,.4);animation:lst 2.2s both;animation-delay:.35s}
+/* drafts typed */
+@keyframes twin{from{opacity:0}}
+.dtx{margin-top:6px;font-size:15.5px;line-height:1.65;color:#2b2925}
+.tw{animation:twin .01s both;animation-delay:var(--d)}
+.dcar{display:inline-block;width:2px;height:1.05em;background:#C2603E;vertical-align:-3px;margin-left:1px;opacity:0;animation:blink 1s steps(1) infinite;animation-delay:var(--d)}
+/* brand */
+.kc{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:#fff}
+.kc-h{font-weight:700;font-size:15px;margin-bottom:4px}
+.kc-i{display:flex;align-items:center;gap:10px;font-size:15.5px;padding:4px 0}
+.kc-b{position:relative;width:20px;height:20px;flex-shrink:0}
+.kc-b i{position:absolute;inset:0;border:2px solid #B9B4A6;border-radius:5px;background:#fff}
+.kc-b b{position:absolute;inset:0;border-radius:5px;background:#2F8F6B;display:grid;place-items:center;animation:lscb .3s cubic-bezier(.3,1.6,.5,1) both;animation-delay:var(--d)}
+.kc-cap{font-size:13.5px;color:var(--mute);margin-top:8px;animation:fin .4s both;animation-delay:var(--d)}
+.wf{animation:fin .4s both;animation-delay:var(--d);cursor:pointer;transition:transform .15s,box-shadow .15s,border-color .15s}
+.wf:hover,.wf:focus{transform:translateY(-2px);box-shadow:0 6px 16px rgba(60,40,20,.16);border-color:#C2603E;outline:none}
+.wb{animation:none}
+/* DBD DataWarehouse+ browser */
+@keyframes dwl{0%{opacity:1;transform:scaleX(0)}70%{opacity:1;transform:scaleX(.9)}100%{opacity:0;transform:scaleX(1)}}
+@keyframes dwf{0%{opacity:.35;background:#fff}30%{opacity:1;background:#FFE08A}100%{opacity:1;background:#F1F8F3}}
+@keyframes dwul{from{left:16px}}
+@keyframes dwta{from{color:#14305F;font-weight:700}}
+@keyframes dwtb{from{color:#8a857a;font-weight:400}}
+@keyframes dwcur{0%{left:430px;top:240px;opacity:0}15%{opacity:1}55%,68%{left:236px;top:118px;opacity:1}85%{left:262px;top:150px;opacity:1}100%{left:262px;top:150px;opacity:0}}
+@keyframes dwspin{to{transform:rotate(360deg)}}
+.dw-wrap{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:12px;align-items:start}
+.dw-w{border:1px solid #CFCABB;border-radius:10px;overflow:hidden;background:#fff;font-size:13.5px}
+.dw-ts{background:#E8E4DA;padding:6px 8px 0;display:flex}
+.dw-tab{background:#fff;border-radius:8px 8px 0 0;padding:6px 12px;display:flex;align-items:center;gap:7px;font-size:12.5px}
+.dw-tab i{width:14px;height:14px;border-radius:3px;background:#1D3A73;color:#fff;font-style:normal;font-size:9px;display:grid;place-items:center;font-weight:700}
+.dw-tab u{text-decoration:none;color:#8a857a;margin-left:6px}
+.dw-nv{display:flex;align-items:center;gap:8px;padding:6px 10px;background:#fff}
+.dw-bi{color:#8a857a;font-size:18px;line-height:1;width:20px;text-align:center}
+.dw-bi.rl{display:inline-block;animation:dwspin .9s linear 2}
+.dw-url{flex:1;min-width:0;background:#F1EFE9;border-radius:999px;padding:4px 12px;display:flex;align-items:center;gap:7px;font-size:12.5px;white-space:nowrap;overflow:hidden}
+.dw-url span{color:#2b2925}.dw-url em{font-style:normal;color:#8a857a;overflow:hidden;text-overflow:ellipsis}
+.dw-ld{height:3px;position:relative;background:#E5E2D9}
+.dw-ld i{position:absolute;left:0;top:0;height:100%;width:100%;background:#3B64B8;transform-origin:left;opacity:0}
+.dw-ld .l1{animation:dwl 1s ease-out both}
+.dw-ld .l2{animation:dwl .5s ease-out both;animation-delay:var(--d)}
+.dw-pg{position:relative;background:#F6F8FB;overflow:hidden}
+.dw-top{background:#1D3A73;color:#fff;height:38px;display:flex;align-items:center;gap:10px;padding:0 14px;font-size:13.5px}
+.dw-top b{font-weight:700}.dw-top span{opacity:.88;border-left:1px solid rgba(255,255,255,.35);padding-left:10px}
+.dw-co{padding:8px 16px;background:#fff;border-bottom:1px solid #E1E6EE;height:64px}
+.dw-co .nm{font-size:17px;font-weight:700;color:#14305F}
+.dw-co .rw{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:4px;font-size:13px;color:#4c4a44}
+.dw-co .st{background:#E4F2EA;color:#1F6B4D;border:1px solid #BBDCCB;border-radius:999px;padding:1px 10px;font-weight:700}
+.dw-tabs{position:relative;display:flex;padding:0 16px;background:#fff;border-bottom:1px solid #D9DEE8;height:40px}
+.dw-t{width:150px;display:grid;place-items:center;font-size:14px;white-space:nowrap}
+.dw-t.a{color:#8a857a;animation:dwta .2s both;animation-delay:1.5s}
+.dw-t.b{color:#14305F;font-weight:700;animation:dwtb .2s both;animation-delay:1.5s}
+.dw-ul{position:absolute;bottom:-1px;left:166px;width:150px;height:3px;background:#1D3A73;animation:dwul .25s ease both;animation-delay:var(--d)}
+.dw-ct{display:grid;padding:12px 16px;min-height:236px;align-content:start}
+.dw-ct>*{grid-area:1/1}
+.dw-pa{display:grid;grid-template-columns:1fr 1fr;gap:2px 16px;align-content:start}
+.dw-kv{display:flex;flex-direction:column;padding:6px 0;border-bottom:1px solid #E5E9F0}
+.dw-kv.w2{grid-column:1/3}
+.dw-kv span{font-size:12px;color:#6B6860}.dw-kv b{font-size:14.5px;color:#14305F}
+.dw-th,.dw-tr,.dw-tf{display:grid;grid-template-columns:1fr 1.5fr 1fr 28px;align-items:center;height:30px;padding:0 8px;font-size:13.5px;border-bottom:1px solid #E5E9F0;background:#fff}
+.dw-th{background:#EAF0F8;color:#14305F;font-weight:700;font-size:12.5px}
+.dw-th .n,.dw-tr .n,.dw-tf .n{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.dw-th .g,.dw-tr .g,.dw-tf .g{text-align:right;color:#6B6860;font-variant-numeric:tabular-nums}
+.dw-tr{background:#F1F8F3;animation:dwf .55s both;animation-delay:var(--d)}
+.dw-tr .ok{display:grid;place-items:center}
+.dw-tr .ok b{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#2F8F6B;animation:lscb .3s cubic-bezier(.3,1.6,.5,1) both;animation-delay:var(--d)}
+.dw-tr .ok svg{width:12px;height:12px}
+.dw-tf{font-weight:700;background:#FFF6D6;animation:fin .35s both;animation-delay:var(--d)}
+.dw-tf .g{color:#1F6B4D}
+.dw-bs{display:flex;gap:8px;margin-top:8px}
+.dw-bc{flex:1;border:1px solid #D9DEE8;background:#fff;border-radius:8px;padding:5px 10px;animation:fin .35s both;animation-delay:var(--d)}
+.dw-bc small{display:block;font-size:12px;color:#6B6860}.dw-bc b{font-size:14.5px;color:#14305F}
+.dw-cur{position:absolute;z-index:6;left:262px;top:150px;opacity:0;pointer-events:none;animation:dwcur 1.5s linear .35s forwards}
+.dw-rip{position:absolute;left:224px;top:105px;width:34px;height:34px;border-radius:50%;background:rgba(29,58,115,.25);opacity:0;animation:gcrip .5s ease-out 1.4s forwards;pointer-events:none}
+.dw-ft{font-size:11.5px;color:#8a857a;padding:4px 10px;border-top:1px solid #E5E9F0;background:#fff;text-align:right}
+.dw-side{display:flex;flex-direction:column;gap:8px;min-width:0}
+.dw-lh{font-size:13px;font-weight:700;color:var(--mute)}
+.dw-lgs{border:1px solid var(--line);border-radius:10px;background:#FAF8F3;padding:8px 10px;font-size:13px;line-height:1.6}
+.dw-lg{animation:fin .25s both;animation-delay:var(--d);font-variant-numeric:tabular-nums}
+.dw-lg em{font-style:normal;color:#1F7A57;font-weight:700}
+.dw-lg.done{color:#1F6B4D;font-weight:700}
+.dw-cd{border:1px dashed #C9C2B0;border-radius:10px;padding:8px 10px;font-size:12.5px;background:#fff;animation:fin .4s both;animation-delay:var(--d)}
+.dw-cd b{display:block;margin-bottom:2px}.dw-cd span{display:block;color:#4c4a44}
+.dw-open{margin-top:12px;display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 14px;font:inherit;font-size:14.5px;font-weight:700;cursor:pointer;animation:fin .4s both;animation-delay:var(--d);color:var(--ink)}
+.dw-open:hover{border-color:#C2603E;background:#FBEDE6}
+/* sheet */
+@keyframes sxsel{from{clip-path:inset(0 0 100% 0)}}
+.sx{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;font-size:14px}
+.sx-cl,.sx-r{display:grid;grid-template-columns:34px 1.2fr 1.3fr 1fr}
+.sx-cl{background:#F3F1EA;height:26px;align-items:center;color:var(--mute);font-size:12.5px;text-align:center;border-bottom:1px solid var(--line)}
+.sx-vp{position:relative;height:238px;overflow:hidden}
+.sx-in{transform:translateY(calc(var(--o)*-1));animation:vws 1.3s both;animation-delay:.1s}
+.sx-r{height:34px;align-items:stretch;border-bottom:1px solid #EEEBE3}
+.sx-r span{padding:0 10px;border-right:1px solid #EEEBE3;display:flex;align-items:center;white-space:nowrap}
+.sx-r .rn{background:#F3F1EA;color:var(--mute);justify-content:center;font-size:12px;padding:0}
+.sx-r .n,.sx-r .g{justify-content:flex-end;font-variant-numeric:tabular-nums}
+.sx-r.hd span{font-weight:700;background:#FAF8F3}
+.sx-r.bl span:not(.rn){color:transparent;text-shadow:0 0 5px rgba(60,55,45,.5)}
+.sx-sel{position:absolute;left:calc(34px + (100% - 34px)*1.2/3.5);width:calc((100% - 34px)*1.3/3.5);top:51px;height:170px;border:2px solid #3E5C76;background:rgba(62,92,118,.08);animation:sxsel .6s ease-out both;animation-delay:1.5s;pointer-events:none}
+.sx-th{position:absolute;right:3px;width:5px;border-radius:3px;background:rgba(60,55,45,.35);top:var(--tp);animation:vwth 1.3s both;animation-delay:.1s}
+.sx-sb{display:flex;justify-content:space-between;gap:10px;padding:6px 12px;background:#F3F1EA;border-top:1px solid var(--line);font-size:13.5px;flex-wrap:wrap}
+.sx-sb b{color:#1F6B4D;animation:fin .4s both;animation-delay:2.2s}
+/* no-auto-jump pill */
+.npw{position:sticky;bottom:0;height:0;pointer-events:none;z-index:5}
+.npb{position:absolute;right:26px;bottom:14px;pointer-events:auto;border:0;background:#1C1B18;color:#fff;border-radius:999px;padding:9px 18px;font:inherit;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.28);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s}
+.npw.on .npb{opacity:1;visibility:visible;transform:none}
+/* composer typing */
+.cbox .ph.typing{color:var(--ink)}
+.ph .car{display:inline-block;width:2px;height:1.1em;background:#C2603E;vertical-align:-3px;margin-left:1px;animation:blink 1s steps(1) infinite}
+.send{transition:transform .12s,background .12s,opacity .12s}
+.send.ready{opacity:1}
+.send.press{transform:scale(.92);background:#B4472A;opacity:1}
+@keyframes upop{from{opacity:0;transform:translateY(10px) scale(.96)}}
+.msg.user.pop .b{animation:upop .35s cubic-bezier(.3,1.4,.5,1) both}
+@media (max-width:820px){
+.vw{--lh:44px}.vw-r.hit{white-space:normal;line-height:21px;display:flex;align-items:center}
+.ls-h,.ls-r{grid-template-columns:34px minmax(0,1.4fr) minmax(0,.8fr) minmax(0,1fr)}.ls-p{display:none}
+.gc-ev{font-size:12.5px;padding:2px 4px}.gc-ev i{display:block;margin:0;font-size:11px}.gc-hd,.gc-bd{grid-template-columns:42px repeat(4,1fr)}.gc-cw{left:42px}
+.dw-wrap{grid-template-columns:1fr}
+.dw-t{width:46%}.dw-ul{width:calc(50% - 16px);left:calc(50% + 0px)}.dw-tabs{padding:0 16px}
+.npb{right:14px}.dw-cur,.dw-rip{display:none}
+}
 </style></head><body>
 <header class="topnav"><div class="brand" id="brandSpark"><span class="bt">AI for FA · ทีม AI ส่วนตัว</span></div><nav class="pills" id="pills"></nav><div class="navctl"><button id="bPrev" title="ก่อนหน้า (ลูกศรขึ้น)"></button><button id="bNext" title="ถัดไป (ลูกศรลง หรือ Space)"><span class="lb">ถัดไป</span></button><button id="bPlay" title="เล่นอัตโนมัติ"><span class="lb">เล่นอัตโนมัติ</span></button></div><div class="progress" id="prog"></div></header>
 <section class="hero" id="hero">
@@ -617,7 +818,6 @@ var CH=[
 {t:'ai',h:'<p>ส่งไลน์ให้<b>คุณสมชายและคุณวิภา</b>เรียบร้อยแล้วค่ะ พร้อมลงบันทึกการติดตามในแฟ้มลูกค้าให้แล้ว</p>'},
 {t:'user',h:'ล่าสุดที่เราเจอคุณศุภชัย ดีตระกูล คุยเรื่องอะไรไปบ้าง แล้วได้ข้อสรุปอะไร'},
 {t:'ai',think:'คิดอยู่ 2 วินาที',tools:['ค้นบันทึกการพบ คุณศุภชัย ดีตระกูล','ตรวจคำรับปากที่ยังค้าง'],h:'<p>เจอกันเมื่อ <b>24 พ.ย. 2569 · 17 วันที่แล้ว</b>ค่ะ</p><div class="card"><div class="ch">บันทึกการพบ และสิ่งที่ค้าง</div><ul>'+li('','<b>คุยเรื่อง</b> ปรับแผนหลังเปลี่ยนงานใหม่ รายได้เพิ่มขึ้น')+li('','<b>กังวล</b> ค่าเทอมลูกในอีก 5 ปีข้างหน้า')+li('','<b>ข้อสรุป</b> ขอดูแผนการศึกษา 2 ทางเลือกก่อนตัดสินใจ')+'</ul><div class="grp">คำรับปากที่ยังค้าง</div><ul>'+li('red','คุณรับปากส่งแผนการศึกษา 2 ทางเลือก <b>ภายใน 4 ธ.ค.</b> วันนี้ 11 ธ.ค. <span class="hot">เลยมา 7 วัน ยังไม่มีบันทึกว่าส่ง</span> · ถ้าส่งแล้วบอกได้เลยค่ะ จะได้ปิดงาน ถ้ายังไม่ได้ส่ง ควรทำก่อนเรื่องอื่นวันนี้')+li('','<b>เรื่องที่ระบบยังไม่รู้</b> เขาเพิ่งเปลี่ยนงาน รายได้เพิ่ม แต่ในแฟ้มยังไม่มีตัวเลขรายได้ อัปเดตให้หน่อยนะคะ จะจัดคิวติดตามได้แม่นขึ้น')+li('','<b>ความเชื่อมโยง</b> คุณศุภชัยเป็นรุ่นพี่ของคุณอาทิตย์ ที่คุณจะไปพบวันจันทร์ ส่งแผนให้ก่อน ถ้าคุณอาทิตย์ถามถึงจะได้ไม่เสียหน้าค่ะ')+'</ul></div>'},
-{t:'ai',h:'<div class="quote">คำรับปากที่ลืม กู้ยากกว่าเสียการขาย</div>'}
 ]},
 {pill:'บทที่ 3 · ครีเอทีฟ',slide:'สไลด์ 33 ถึง 35',role:'ครีเอทีฟ',chat:'สไลด์พบคุณเจริญ · ภาพโพสต์ Facebook',sub:'สไลด์ในสไตล์ของคุณ ทำจากแฟ้มลูกค้าจริง',tag:'สไลด์ 33 ถึง 35 · ทำจากแฟ้มลูกค้าจริง',beats:[
 {t:'empty'},
@@ -645,45 +845,88 @@ var KF={
 'dbd-cache.md':'<span class="h1">dbd-cache.md</span>\nข้อมูลดิบจาก DBD ที่นักวิเคราะห์เก็บไว้ · ดึงเมื่อ 11 ธ.ค. 2569\nตัวละครสมมติเพื่อการสอน\n\n<span class="h2">บจก. ศรีสุข กรุ๊ป จำกัด</span>\n· ธุรกิจ: ค้าส่งวัสดุก่อสร้าง · ก่อตั้ง 2551\n· ทุนจดทะเบียน: 50 ล้านบาท\n· งบล่าสุดที่ยื่น: ปี 2568\n\n<span class="h3">รายได้ (ล้านบาท)</span>\n2564: 228 · 2565: 247 · 2566: 268 · 2567: 286 · 2568: 320\nโตเฉลี่ยราว 9% ต่อปี\n\n<span class="h3">งบดุลปี 2568</span>\n· ส่วนของผู้ถือหุ้น 180 ล้านบาท\n· หนี้สินรวม 140 ล้านบาท\n· ปีล่าสุดกำไรโตช้ากว่ารายได้\n\n<span class="h3">กรรมการ</span>\n· คุณสุธรรม ศรีสุข · กรรมการผู้จัดการ · ลงนามได้คนเดียว\n· คุณวรรณา ศรีสุข · กรรมการ · ไม่มีอำนาจลงนาม\n· คุณธนกฤต ศรีสุข · กรรมการ รุ่นที่สอง · ไม่มีอำนาจลงนาม'
 };
 
-/* ---------- live action stage cards ---------- */
+/* ---------- live action stage cards (v3: grounded, realistic) ---------- */
 function D(x){return ' style="--d:'+x+'s"';}
 function sch(icon,txt,tag,td){return '<div class="sc-h"><span class="ic">'+ic(icon,20)+'</span><span class="sct">'+txt+'</span>'+(tag?'<span class="tagp"'+D(td||1.9)+'>'+tag+'</span>':'')+'</div>';}
 function pad2(n){return ('0'+n).slice(-2);}
-function calCard(c){var RH=32,H=8*RH,days=[{h:'ศ. 11 ธ.ค.',n:'วันนี้',ev:[[16,0,'โทรคุณวิภา','gold']]},{h:'ส. 12 ธ.ค.',n:'พรุ่งนี้',ev:[[10,0,'คุณเจริญ','clay']]},{h:'จ. 14 ธ.ค.',n:'',ev:[[13,30,'คุณอาทิตย์','crim']]}];
-var tl='';for(var i=0;i<=8;i++)tl+='<span class="tl" style="top:'+(i*RH)+'px">'+pad2(9+i)+':00</span>';
-var head='<div class="calh"><span></span>'+days.map(function(d,k){return '<span class="'+(k===0?'today':'')+'"><b>'+d.h+'</b>'+(d.n?'<small>'+d.n+'</small>':'')+'</span>';}).join('')+'</div>';
-var cols=days.map(function(d,k){return '<div class="cd'+(k===0?' today':'')+'">'+d.ev.map(function(v){var top=((v[0]-9)+v[1]/60)*RH,t=(0.25+top/H*1.5+0.05).toFixed(2);return '<div class="ev '+v[3]+'" style="top:'+top+'px;--d:'+t+'s"><b>'+v[2]+'</b><i>'+pad2(v[0])+':'+pad2(v[1])+'</i></div>';}).join('')+'</div>';}).join('');
-return '<div class="sc"'+D(c.d||0)+'>'+sch(I.cal,'สแกนปฏิทิน 09:00 ถึง 17:00','พบ 3 นัดสำคัญ',1.9)+'<div class="calw">'+head+'<div class="calb" style="height:'+H+'px"><div class="tls">'+tl+'</div>'+cols+'<div class="scanbar"></div></div></div></div>';}
-function filesCard(c){var d0=c.d||0;var fs=c.files.map(function(f,k){return '<div class="fc" style="--d:'+(d0+k*0.15).toFixed(2)+'s"><div class="fh"><span class="doc">MD</span>'+f.name+'</div><div class="fscan" style="--d:'+(d0+0.2+k*0.1).toFixed(2)+'s"></div>'+f.lines.map(function(l){return '<div class="ln"><span class="hlt '+(l[1]||'')+'" style="--d:'+(d0+l[2]).toFixed(2)+'s">'+l[0]+'</span></div>';}).join('')+'</div>';}).join('');
-var bd=(c.badges||[]).map(function(b){return '<span class="bd '+b[1]+'" style="--d:'+(d0+b[2]).toFixed(2)+'s">'+b[0]+'</span>';}).join('');
-return '<div class="sc"'+D(d0)+'>'+sch(c.icon||I.doc,c.title,c.tag,d0+(c.tagd||1.6))+'<div class="fgrid">'+fs+'</div>'+(bd?'<div class="bds">'+bd+'</div>':'')+'</div>';}
-function radarCard(c){var rows=c.rows.map(function(r){return '<div class="rr"><span class="av2">'+r[0]+'</span><span class="rn"><b>'+r[1]+'</b><small>'+r[2]+'</small></span><span class="flip" style="--d:'+r[5]+'s"><span class="fo pl wait">รอตรวจ</span><span class="fi pl '+r[4]+'">'+r[3]+'</span></span></div>';}).join('');
-var svg='<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#FCFBF8" stroke="#E5E2D9"/><circle cx="50" cy="50" r="31" fill="none" stroke="#E5E2D9"/><circle cx="50" cy="50" r="16" fill="none" stroke="#E5E2D9"/><path d="M50 4V96M4 50H96" stroke="#EEEBE3"/><g class="rsweep"><path d="M50 50 L50 4 A46 46 0 0 1 82.5 17.5 Z" fill="rgba(217,119,87,.38)"/></g><circle class="blip" style="--d:.5s" cx="70" cy="30" r="4.5" fill="#B4472C"/><circle class="blip" style="--d:.9s" cx="28" cy="62" r="4.5" fill="#D97757"/><circle class="blip" style="--d:1.3s" cx="62" cy="76" r="4.5" fill="#8A857A"/></svg>';
-return '<div class="sc"'+D(c.d||0)+'>'+sch(I.team,'เรดาร์ติดตามลูกค้า · ตรวจเบี้ย 3 ราย','จัดคิวแล้ว',1.9)+'<div class="rd"><div class="rdr">'+svg+'</div><div class="rrows">'+rows+'</div></div></div>';}
-function draftCard(c){var one=function(n,d){return '<div class="dr"><span class="dn">ถึง '+n+' · LINE</span><div class="skw" style="--d:1.55s"><div class="sk" style="--d:'+d+'s;width:96%"></div><div class="sk" style="--d:'+(d+0.25)+'s;width:84%"></div><div class="sk" style="--d:'+(d+0.5)+'s;width:55%"></div></div></div>';};
-return '<div class="sc"'+D(0)+'><div class="sc-h"><span class="ic">'+ic(I.doc,20)+'</span><span class="sct">ร่างข้อความตามนิสัยลูกค้าแต่ละคน</span><span class="flip st2" style="--d:1.6s"><span class="fo wavew"><span class="wave"><i></i><i></i><i></i><i></i><i></i></span>กำลังร่าง</span><span class="fi okt">ร่างเสร็จ 2 ฉบับ ✓</span></span></div>'+one('คุณสมชาย ใจดี',0.2)+one('คุณวิภา พูนสุข',0.45)+'</div>';}
+var SRCH='<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>';
+var TICK='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+var CURSVG='<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 3l14 8.2-6.2 1.6 3.4 6.3-2.6 1.4-3.4-6.3L5 18.6z" fill="#1C1B18" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+/* ----- calendar (Google Calendar style, 4-day view) ----- */
+function calCard(c){var RH=36,H=8*RH;
+var days=[{w:'ศ.',n:11,today:1,ev:[[16,0,'โทรคุณวิภา','gold']]},{w:'ส.',n:12,ev:[[10,0,'คุณเจริญ','clay']]},{w:'อา.',n:13,ev:[]},{w:'จ.',n:14,ev:[[13,30,'คุณอาทิตย์','crim']]}];
+var tl='';for(var i=0;i<=8;i++)tl+='<span class="gc-tl" style="top:'+(i*RH)+'px">'+pad2(9+i)+':00</span>';
+var head='<div class="gc-hd"><span></span>'+days.map(function(d){return '<span class="'+(d.today?'today':'')+'"><small>'+d.w+'</small><b>'+d.n+'</b></span>';}).join('')+'</div>';
+var cs=0.5,cd=2.2,P=[0.28,0.55,0.82],k=0,pos=[];
+var cols=days.map(function(d,di){return '<div class="gc-cd'+(d.today?' today':'')+'">'+d.ev.map(function(v){var top=((v[0]-9)+v[1]/60)*RH,sel=(cs+cd*P[k]).toFixed(2);pos.push([(di+0.5)*25,top+RH*0.55,sel]);k++;
+return '<div class="gc-ev '+v[3]+'" style="top:'+top+'px;--a:'+(0.15+k*0.08).toFixed(2)+'s;--s:'+sel+'s"><b>'+v[2]+'</b><i>'+pad2(v[0])+':'+pad2(v[1])+'</i></div><span class="gc-rip" style="top:'+(top+RH*0.5)+'px;--s:'+sel+'s"></span>';}).join('')+(d.today?'<div class="gc-now" style="top:'+(((6+40/60)*RH).toFixed(1))+'px"></div>':'')+'</div>';}).join('');
+var cv='--x1:'+pos[0][0]+';--y1:'+pos[0][1].toFixed(0)+';--x2:'+pos[1][0]+';--y2:'+pos[1][1].toFixed(0)+';--x3:'+pos[2][0]+';--y3:'+pos[2][1].toFixed(0)+';--cs:'+cs+'s;--cd:'+cd+'s';
+return '<div class="sc"'+D(c.d||0)+'>'+sch(I.cal,'เปิดปฏิทิน · 11 ถึง 14 ธ.ค. 2569','พบ 3 นัดสำคัญ',2.5)+'<div class="gc"><div class="gc-tb"><b>ธันวาคม 2569</b><span class="gc-ch">วันนี้</span><span class="gc-ch">4 วัน ▾</span></div>'+head+'<div class="gc-bd" style="height:'+H+'px;'+cv+'"><div class="gc-tls">'+tl+'</div>'+cols+'<div class="gc-cw"><span class="gc-cur">'+CURSVG+'</span></div></div></div></div>';}
+/* ----- file viewer: fast scroll, then Ctrl+F style highlights ----- */
+var FILL=['บันทึกรายละเอียดลูกค้าและเงื่อนไขกรมธรรม์ประจำปี','ช่องทางติดต่อที่สะดวก และผู้รับผลประโยชน์ตามกรมธรรม์','ประวัติการพบ การโทร และข้อความที่ส่งไปแล้ว','หมายเหตุอื่นๆ ที่บันทึกไว้ในแฟ้มเดียวกันนี้','รายการเอกสารที่รับมา และวันที่นัดครั้งถัดไป','สรุปการพูดคุยครั้งก่อน และสิ่งที่ต้องติดตามต่อ'];
+function fillRows(n,seed){var h='';for(var i=0;i<n;i++)h+='<div class="vw-r bl">'+FILL[(i*5+seed)%FILL.length]+'</div>';return h;}
+function viewer(f,d0,k){var n=f.lines.length,pre=8,post=2,LH=30,off=pre*LH-14,tot=(pre+n+post)*LH,vh=n*LH+30,t0=d0+0.15+k*0.1,hl0=t0+1.2;
+var hits=f.lines.map(function(l,i){return '<div class="vw-r hit"><span class="vw-h '+(l[1]||'')+'" style="--d:'+(hl0+i*0.28).toFixed(2)+'s">'+(l[2]?'<i class="vw-sw" style="background:'+l[2]+'"></i>':'')+l[0]+'</span></div>';}).join('');
+var cnt=f.lines.filter(function(l){return l[1];}).length;
+return '<div class="vw" style="--n:'+n+';--o:'+off+'px;--d:'+t0.toFixed(2)+'s;--tp:'+(off/tot*100).toFixed(1)+'%"><div class="vw-hd"><span class="doc">MD</span><b>'+f.name+'</b><span class="vw-find">'+ic(SRCH,14)+'<em>'+(f.find||'')+'</em><u>'+cnt+' รายการ</u></span></div><div class="vw-vp"><div class="vw-in">'+fillRows(pre,k)+hits+fillRows(post,k+3)+'</div><i class="vw-th" style="height:'+(vh/tot*100).toFixed(1)+'%"></i></div></div>';}
+function filesCard(c){var d0=c.d||0;var fs=c.files.map(function(f,k){return viewer(f,d0,k);}).join('');
+var bd=(c.badges||[]).map(function(b,i){return '<span class="bd '+b[1]+'" style="--d:'+(d0+3.0+i*0.2).toFixed(2)+'s">'+b[0]+'</span>';}).join('');
+return '<div class="sc"'+D(d0)+'>'+sch(c.icon||I.doc,c.title,c.tag,d0+3.0)+'<div class="fgrid">'+fs+'</div>'+(bd?'<div class="bds">'+bd+'</div>':'')+'</div>';}
+/* ----- ch2: client list, rapid scroll, tick the overdue rows ----- */
+var LR=[['กมล วงศ์สวัสดิ์','ตลอดชีพ','ชำระเอง','ชำระแล้ว'],['นภา สุขเกษม','สะสมทรัพย์','หักบัญชี','ชำระแล้ว'],['ธนวัฒน์ ศรีทอง','ยูนิตลิงก์','ชำระเอง','ชำระแล้ว'],['มาลี รุ่งเรือง','ตลอดชีพ','หักบัญชี','ชำระแล้ว'],['พิชัย แก้วมณี','สะสมทรัพย์','ชำระเอง','ชำระแล้ว'],['สุรีย์ ทองดี','ตลอดชีพ','ชำระเอง','ชำระแล้ว'],['วีรพล ชัยมงคล','ยูนิตลิงก์','หักบัญชี','ชำระแล้ว'],['รัตนา เจริญผล','สะสมทรัพย์','ชำระเอง','ชำระแล้ว'],['ประสิทธิ์ บุญมา','ตลอดชีพ','หักบัญชี','ชำระแล้ว'],['ลัดดา พงษ์ไพร','ตลอดชีพ','ชำระเอง','ชำระแล้ว'],['อนันต์ สุวรรณ','ยูนิตลิงก์','ชำระเอง','ชำระแล้ว'],['จิราพร ดวงแก้ว','สะสมทรัพย์','หักบัญชี','ชำระแล้ว'],
+['เจริญ มากทรัพย์','ตลอดชีพ','ชำระเอง','ชำระแล้ว'],['สมชาย ใจดี','สะสมทรัพย์','ชำระเอง','เลย 29 วัน',1],['อาทิตย์ ศรีวัฒนกุล','ตลอดชีพ','ชำระเอง','ชำระแล้ว'],['วิภา พูนสุข','ยูนิตลิงก์','ชำระเอง','เลย 12 วัน',1],['ปิยะดา ศรีวัฒนกุล','สะสมทรัพย์','ชำระเอง','ชำระแล้ว'],['อรทัย มั่นคง','ตลอดชีพ','หักบัญชี','เลย 8 วัน',1],['ศุภชัย ดีตระกูล','สะสมทรัพย์','ชำระเอง','ชำระแล้ว'],
+['บุญเลิศ ใจเย็น','ตลอดชีพ','หักบัญชี','ชำระแล้ว'],['ชนิดา พึ่งบุญ','ยูนิตลิงก์','ชำระเอง','ชำระแล้ว'],['ไพโรจน์ มีสุข','สะสมทรัพย์','หักบัญชี','ชำระแล้ว'],['ศิริพร แสงทอง','ตลอดชีพ','ชำระเอง','ชำระแล้ว'],['ทวีศักดิ์ กลิ่นหอม','ยูนิตลิงก์','หักบัญชี','ชำระแล้ว']];
+function listCard(c){var RH=44,VH=7*RH,N=LR.length,TOP=12,tot=N*RH,maxs=tot-VH,thH=Math.round(VH*VH/tot),trk=VH-thH;
+var S=[190,390,590,maxs,TOP*RH],T=S.map(function(s){return Math.round(s/maxs*trk);});
+var hk=0,rows=LR.map(function(r){var hit=r[4],d=(2.95+hk*0.35).toFixed(2);if(hit)hk++;
+return '<div class="ls-r'+(hit?' hit':'')+'"'+(hit?' style="--d:'+d+'s"':'')+'><span class="ls-cb"><i></i>'+(hit?'<b>'+TICK+'</b>':'')+'</span><span class="ls-n">คุณ'+r[0]+'</span><span class="ls-p">'+r[1]+'</span><span class="ls-m">'+r[2]+'</span><span class="ls-s">'+r[3]+'</span></div>';}).join('');
+var v='--s1:-'+S[0]+'px;--s2:-'+S[1]+'px;--s3:-'+S[2]+'px;--s4:-'+S[3]+'px;--s5:-'+S[4]+'px;--t1:'+T[0]+'px;--t2:'+T[1]+'px;--t3:'+T[2]+'px;--t4:'+T[3]+'px;--t5:'+T[4]+'px;--vh:'+VH+'px;--th:'+thH+'px';
+return '<div class="sc"'+D(0)+'>'+sch(I.doc,'เปิด client-portfolio.md · ลูกค้า 24 ราย','เจอเบี้ยเลยกำหนด 3 ราย',4.1)+'<div class="ls" style="'+v+'"><div class="ls-h"><span></span><span>ชื่อลูกค้า</span><span class="ls-p">แบบประกัน</span><span class="ls-m">ผู้ชำระ</span><span>สถานะเบี้ย</span></div><div class="ls-vp"><div class="ls-in">'+rows+'</div><i class="ls-th"></i></div></div></div>';}
+/* ----- drafts: typed word by word ----- */
+function chunks(s){var out=[],cur='';for(var i=0;i<s.length;i++){var ch=s.charAt(i),code=ch.charCodeAt(0);var comb=code===0x0E31||(code>=0x0E34&&code<=0x0E3A)||(code>=0x0E47&&code<=0x0E4E);if(cur.length>=5&&!comb&&ch!==' '&&s.charAt(i-1)!==' '){out.push(cur);cur='';}cur+=ch;}if(cur)out.push(cur);return out;}
+function typed(msg,d0,dur){var ch=chunks(msg),per=dur/ch.length;return ch.map(function(w,i){return '<span class="tw" style="--d:'+(d0+i*per).toFixed(2)+'s">'+w+'</span>';}).join('');}
+function draftCard(c){var one=function(n,m,d0,dur){return '<div class="dr"><span class="dn">ถึง '+n+' · LINE · ร่าง</span><div class="dtx">'+typed(m,d0,dur)+'<span class="dcar" style="--d:'+(d0+dur).toFixed(2)+'s"></span></div></div>';};
+return '<div class="sc"'+D(0)+'><div class="sc-h"><span class="ic">'+ic(I.doc,20)+'</span><span class="sct">ร่างข้อความตามนิสัยลูกค้าแต่ละคน</span><span class="flip st2" style="--d:3.5s"><span class="fo wavew">กำลังพิมพ์…</span><span class="fi okt">ร่างเสร็จ 2 ฉบับ ✓</span></span></div>'+one('คุณสมชาย ใจดี',LMSG.sc,0.2,1.5)+one('คุณวิภา พูนสุข',LMSG.wi,1.9,1.4)+'</div>';}
+/* ----- brand: open brand-style-guide.md, PDPA checklist, clickable thumbnails ----- */
 var WF={deck:[[[0,0,3,100,'#921A1C'],[9,12,52,9,'#2A2420'],[9,32,26,24,'#fff',1],[38,32,26,24,'#fff',1],[67,32,26,24,'#fff',1],[9,64,84,6,'#EADFCF'],[9,74,84,6,'#EADFCF'],[9,84,50,6,'#C9A04A']],[[0,0,3,100,'#921A1C'],[9,12,52,9,'#2A2420'],[9,32,15,40,'#fff',1],[26,32,15,40,'#fff',1],[43,32,15,40,'#fff',1],[60,32,15,40,'#F6D9CC',1],[77,32,15,40,'#EEE9E1',1],[9,82,84,7,'#F7E7A3']],[[0,0,3,100,'#921A1C'],[9,12,52,9,'#2A2420'],[9,32,40,50,'#fff',1],[52,32,40,50,'#F4E3E3',1],[9,86,84,5,'#EADFCF']]],a4:[[[0,0,100,6,'#2A2420'],[8,12,55,6,'#2A2420'],[8,24,84,16,'#921A1C'],[8,46,84,5,'#EADFCF'],[8,55,84,5,'#EADFCF'],[8,64,84,5,'#EADFCF'],[8,76,40,14,'#FBF7F0',1],[52,76,40,14,'#FBF7F0',1]]],sq:[[[0,0,100,100,'#921A1C'],[10,9,50,6,'#F2D49B'],[10,19,70,10,'#fff'],[10,36,80,9,'#FBF7F0'],[10,48,80,9,'#FBF7F0'],[10,60,80,9,'#FBF7F0'],[10,72,80,9,'#FBF7F0'],[10,84,80,9,'#FBF7F0']]]};
-function wfCard(v,d0){var arr=WF[v];return arr.map(function(blocks,k){return '<div class="wf '+v+'">'+blocks.map(function(b,i){return '<span class="wb" style="left:'+b[0]+'%;top:'+b[1]+'%;width:'+b[2]+'%;height:'+b[3]+'%;background:'+b[4]+';'+(b[5]?'border:1px solid #EADFCF;':'')+'--d:'+(d0+0.55+k*0.22+i*0.07).toFixed(2)+'s;--x:'+((i%3-1)*18)+'px"></span>';}).join('')+'</div>';}).join('');}
-function brandCard(c){var sw=[['#FBF7F0','ครีม','พื้นหลัง'],['#921A1C','แดงเข้ม','#921A1C'],['#B8892E','ทอง','#B8892E'],['#2A2420','หมึก','ตัวอักษร']].map(function(s,i){return '<span class="sw" style="--d:'+(0.1+i*0.14).toFixed(2)+'s"><i style="background:'+s[0]+'"></i><b>'+s[1]+'</b><small>'+s[2]+'</small></span>';}).join('');
-var shield='<svg class="shield" viewBox="0 0 24 24" width="38" height="38" aria-hidden="true"><path d="M12 2.5L20.5 6V12C20.5 16.8 17 20.2 12 21.5C7 20.2 3.5 16.8 3.5 12V6Z" fill="#E4F2EA" stroke="#2F8F6B" stroke-width="1.6" stroke-linejoin="round"/><path class="tk" d="M8 12.3l3 3 5-6" fill="none" stroke="#2F8F6B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-var bd=c.badges.map(function(b,i){return '<span class="bd '+b[1]+'" style="--d:'+(1.5+i*0.18).toFixed(2)+'s">'+b[0]+'</span>';}).join('');
-return '<div class="sc"'+D(0)+'>'+sch(I.brush,c.title,c.tag,1.9)+'<div class="brw"><div class="sws">'+sw+'</div><div class="pdpa2"><span class="shw">'+shield+'</span><span class="pt2"><b>ตรวจ PDPA</b><em>'+c.pdpa+' ✓</em></span></div></div><div class="wfs '+c.wf+'">'+wfCard(c.wf,0.2)+'</div><div class="bds">'+bd+'</div></div>';}
-function dbdCard(c){var rows=REV.map(function(r,i){var w=(r[1]/320*100).toFixed(1);return '<div class="dbr" style="--d:'+(0.15+i*0.2).toFixed(2)+'s"><span class="yr">'+r[0]+'</span><span class="trk"><span class="bf'+(i>2?' hot':'')+'" style="width:'+w+'%;--d:'+(0.25+i*0.2).toFixed(2)+'s"></span></span><span class="vl" style="--d:'+(0.6+i*0.2).toFixed(2)+'s">'+r[1]+' ล้าน</span></div>';}).join('');
-return '<div class="sc"'+D(0)+'>'+sch(I.chart,'ดึงงบจาก DBD Registry · ปี 2564 ถึง 2568','',0)+'<div class="dbrows">'+rows+'</div><div class="bds"><span class="bd g" style="--d:1.3s">228 ล้าน → 320 ล้าน · +40.4%</span><span class="bd c" style="--d:1.5s">โตเฉลี่ย 9% ต่อปี</span><span class="bd y" style="--d:1.7s">งบล่าสุดคือปี 2568</span></div></div>';}
-function renderCard(c){return c.t==='cal'?calCard(c):c.t==='files'?filesCard(c):c.t==='radar'?radarCard(c):c.t==='draft'?draftCard(c):c.t==='line'?lineCard(c):c.t==='brand'?brandCard(c):dbdCard(c);}
+function wfCard(v,art,d0){return WF[v].map(function(blocks,k){return '<div class="wf '+v+'" role="button" tabindex="0" data-art="'+art+'" data-page="'+k+'" style="--d:'+(d0+k*0.15).toFixed(2)+'s">'+blocks.map(function(b){return '<span class="wb" style="left:'+b[0]+'%;top:'+b[1]+'%;width:'+b[2]+'%;height:'+b[3]+'%;background:'+b[4]+';'+(b[5]?'border:1px solid #EADFCF;':'')+'"></span>';}).join('')+'</div>';}).join('');}
+function brandCard(c){var items=c.items.map(function(t,i){return '<div class="kc-i" style="--d:'+(2.5+i*0.4).toFixed(2)+'s"><span class="kc-b"><i></i><b>'+TICK+'</b></span><span>'+t+'</span></div>';}).join('');
+var t3=2.5+c.items.length*0.4+0.1;
+return '<div class="sc"'+D(0)+'>'+sch(I.brush,c.title,c.tag,t3+0.2)+'<div class="fgrid one">'+viewer(c.file,0,0)+'</div><div class="kc"><div class="kc-h">'+c.ckTitle+'</div>'+items+'</div><div class="wfs">'+wfCard(c.wf,c.art,t3)+'</div><div class="kc-cap" style="--d:'+(t3+0.3).toFixed(2)+'s">คลิกที่ชิ้นงานเพื่อเปิดดูตัวเต็ม</div></div>';}
+/* ----- ch4: DBD DataWarehouse+ live browser scrape ----- */
+var DW=[['2564',228,null],['2565',247,'+8.3%'],['2566',268,'+8.5%'],['2567',286,'+6.7%'],['2568',320,'+11.9%']];
+function dwCard(c){var rows=DW.map(function(r,i){var d=(2.1+i*0.3).toFixed(2);return '<div class="dw-tr" style="--d:'+d+'s"><span>'+r[0]+'</span><span class="n">'+r[1]+'</span><span class="g">'+(r[2]||'-')+'</span><span class="ok"><b>'+TICK+'</b></span></div>';}).join('');
+var lg=function(t,x,cls){return '<div class="dw-lg '+(cls||'')+'" style="--d:'+t+'s">'+x+'</div>';};
+var okx='<em>[OK]</em> ';
+var log=lg(0.5,'GET /company/profile/0105551000123 · 200')+lg(1.6,'คลิกแท็บ งบการเงิน (5 ปี)')+DW.map(function(r,i){return lg((2.15+i*0.3).toFixed(2),okx+'ปี '+r[0]+' · '+r[1]+' ลบ.'+(i===4?' · +40.4%':''));}).join('')+lg(3.9,okx+'งบดุล 2568 · ผู้ถือหุ้น 180 ลบ. · หนี้สิน 140 ลบ.')+lg(4.35,'บันทึกลง dbd-cache.md · 7 รายการ ✓','done');
+var code='<div class="dw-cd" style="--d:4.4s"><b>dbd-cache.md</b><span>2564: 228 · 2565: 247 · 2566: 268</span><span>2567: 286 · 2568: 320 · โต +40.4%</span></div>';
+var pA='<div class="dw-pa fo" style="--d:1.55s"><div class="dw-kv"><span>ประเภทนิติบุคคล</span><b>บริษัทจำกัด</b></div><div class="dw-kv"><span>จดทะเบียนเมื่อ</span><b>2551</b></div><div class="dw-kv"><span>ทุนจดทะเบียน</span><b>50,000,000 บาท</b></div><div class="dw-kv"><span>กรรมการ</span><b>3 คน</b></div><div class="dw-kv w2"><span>ประกอบธุรกิจ</span><b>ค้าส่งวัสดุก่อสร้าง</b></div></div>';
+var pB='<div class="dw-pb fi" style="--d:1.6s"><div class="dw-tb"><div class="dw-th"><span>ปีงบการเงิน</span><span class="n">รายได้รวม (ล้านบาท)</span><span class="g">เทียบปีก่อน</span><span></span></div>'+rows+'<div class="dw-tf" style="--d:3.6s"><span>2564 ถึง 2568</span><span class="n">228 → 320</span><span class="g">+40.4%</span><span></span></div></div><div class="dw-bs"><div class="dw-bc" style="--d:3.9s"><small>ส่วนของผู้ถือหุ้น ปี 2568</small><b>180 ล้านบาท</b></div><div class="dw-bc" style="--d:4.05s"><small>หนี้สินรวม ปี 2568</small><b>140 ล้านบาท</b></div></div></div>';
+var tabs='<div class="dw-tabs"><span class="dw-t a">ข้อมูลนิติบุคคล</span><span class="dw-t b">งบการเงิน (5 ปี)</span><i class="dw-ul" style="--d:1.5s"></i></div>';
+var browser='<div class="dw-w"><div class="dw-ts"><span class="dw-tab"><i>D</i>DBD DataWarehouse+<u>×</u></span></div><div class="dw-nv"><span class="dw-bi">‹</span><span class="dw-bi">›</span><span class="dw-bi rl">⟳</span><div class="dw-url"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="#2F7A5B" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>https://datawarehouse.dbd.go.th</span><em>/company/profile/0105551000123</em></div></div><div class="dw-ld"><i class="l1"></i><i class="l2" style="--d:1.5s"></i></div>'
++'<div class="dw-pg"><div class="dw-top"><b>กรมพัฒนาธุรกิจการค้า</b><span>DBD DataWarehouse+</span></div><div class="dw-co"><div class="nm">บริษัท ศรีสุข กรุ๊ป จำกัด</div><div class="rw"><span class="st">ยังดำเนินกิจการอยู่</span><span>ทุนจดทะเบียน 50,000,000 บาท</span></div></div>'+tabs+'<div class="dw-ct">'+pA+pB+'</div><span class="dw-cur">'+CURSVG+'</span><span class="dw-rip"></span></div><div class="dw-ft">หน้าจอจำลองเพื่อการสอน · ตัวละครสมมติ</div></div>';
+return '<div class="sc"'+D(0)+'>'+sch(I.chart,'เปิดเว็บ DBD DataWarehouse+ และดึงงบการเงิน','ดึงครบ 5 ปี ✓',4.5)+'<div class="dw-wrap">'+browser+'<div class="dw-side"><div class="dw-lh">บันทึกการดึงข้อมูล</div><div class="dw-lgs">'+log+'</div>'+code+'</div></div><button class="dw-open" data-art="dbd" data-page="0" style="--d:4.8s">'+ic(I.chart,16)+'เปิดกราฟแบบโต้ตอบ</button></div>';}
+/* ----- ch4: open dbd-cache.md as a sheet, select the revenue range ----- */
+function sheetCard(c){var RH=34,pre=7,post=2,off=pre*RH-17,tot=(pre+7+post)*RH;
+var blur=function(n,s){var h='';var L=[['ทุนจดทะเบียน','50 ล้านบาท'],['ก่อตั้ง','2551'],['ประเภทธุรกิจ','ค้าส่งวัสดุก่อสร้าง'],['กรรมการ','3 คน'],['งบล่าสุดที่ยื่น','ปี 2568'],['ดึงเมื่อ','11 ธ.ค. 2569'],['แหล่งข้อมูล','DBD']];for(var i=0;i<n;i++){var l=L[(i+s)%L.length];h+='<div class="sx-r bl"><span class="rn">'+(i+1)+'</span><span>'+l[0]+'</span><span>'+l[1]+'</span><span></span></div>';}return h;};
+var data=DW.map(function(r,i){return '<div class="sx-r d"><span class="rn">'+(pre+2+i)+'</span><span>'+r[0]+'</span><span class="n">'+r[1]+'</span><span class="g">'+(r[2]||'-')+'</span></div>';}).join('');
+var vh=pre*RH;
+return '<div class="sc"'+D(0)+'>'+sch(I.chart,'เปิด dbd-cache.md · รายได้ 5 ปีย้อนหลัง','โต +40.4%',3.2)+'<div class="sx" style="--o:'+off+'px;--tp:'+(off/tot*100).toFixed(1)+'%"><div class="sx-cl"><span></span><span>A</span><span>B</span><span>C</span></div><div class="sx-vp"><div class="sx-in">'+blur(pre,0)+'<div class="sx-r hd"><span class="rn">'+(pre+1)+'</span><span>ปีงบการเงิน</span><span class="n">รายได้ (ล้านบาท)</span><span class="g">เทียบปีก่อน</span></div>'+data+blur(post,3)+'</div><i class="sx-sel"></i><i class="sx-th" style="height:'+(vh/tot*100).toFixed(1)+'%"></i></div><div class="sx-sb"><span>เลือก B' + (pre+2) + ':B' + (pre+6) + '</span><b>228 → 320 ล้านบาท · +40.4%</b></div></div><button class="dw-open" data-art="dbd" data-page="0" style="--d:3.4s">'+ic(I.chart,16)+'เปิดกราฟแบบโต้ตอบ</button></div>';}
+function renderCard(c){return c.t==='cal'?calCard(c):c.t==='files'?filesCard(c):c.t==='list'?listCard(c):c.t==='draft'?draftCard(c):c.t==='line'?lineCard(c):c.t==='brand'?brandCard(c):c.t==='dw'?dwCard(c):sheetCard(c);}
 function stageHTML(sp){return '<div class="chips stgw"><button class="think">'+spark(18)+'<span>'+sp.title+'</span><i class="dur">'+sp.dur+'</i>'+ic(I.chev,14)+'</button><div class="stg">'+sp.cards.map(renderCard).join('')+'</div></div>';}
+var BGF=function(lines){return {name:'brand-style-guide.md',find:'สี และ ฟอนต์',lines:lines};};
 var STGMAP={
-'0.2':{ms:2500,title:'ตรวจปฏิทินและแฟ้มลูกค้า',dur:'2 วินาที',cards:[{t:'cal'},{t:'files',d:0.35,title:'อ่านแฟ้มและกฎที่เกี่ยวข้อง',icon:I.doc,tag:'บ้านเดียวกัน 2 คน',tagd:1.7,files:[{name:'client-portfolio.md',lines:[['คุณอาทิตย์ ศรีวัฒนกุล · Class A',null,0.4],['คุณปิยะดา · ภรรยา อยู่บ้านเดียวกัน','c',0.8],['พบล่าสุด 47 วันก่อน','r',1.1]]},{name:'fa-rules.md',lines:[['รอบพบ Class A ทุก 15 วัน',null,0.5],['คนบ้านเดียวกัน นัดวันเดียวกัน','c',0.9],['กันบ่ายศุกร์ 2 ช่องไว้เสนอขาย','g',1.2]]}],badges:[['เกินรอบ 32 วัน','r',1.4],['จัดคู่วันเดียวกัน','c',1.6],['กันช่องเสนอขาย','g',1.8]]}]},
-'0.4':{ms:2300,title:'เปิดแฟ้มคุณเจริญ เทียบกับกฎของคุณ',dur:'2 วินาที',cards:[{t:'files',title:'ดึงข้อเท็จจริงจากแฟ้มเดียวกัน',icon:I.doc,tag:'พบข้อห้าม 2 ข้อ',tagd:1.7,files:[{name:'client-portfolio.md',lines:[['คุณเจริญ มากทรัพย์ · Class B',null,0.35],['ก.พ. 2569 ยื่นสุขภาพ ไม่ผ่าน','r',0.7],['พบล่าสุด 28 พ.ย. ขอดู 2 ทางเลือก',null,1.0],['จะแนะนำ คุณสุธรรม ศรีสุข (MD)','c',1.3]]},{name:'fa-rules.md',lines:[['7. ห้ามเสนอสุขภาพซ้ำจนกว่าจะรู้เหตุผล','r',0.85],['8. ไม่รู้ชื่อคนในครอบครัว อย่าเดา',null,1.1],['9. เรื่องกรมธรรม์ของลูกค้าคนหนึ่ง ห้ามพูดกับอีกคน','r',1.4]]}],badges:[['② ห้ามเสนอสุขภาพ','r',1.5],['④ โอกาสใหม่ คุณสุธรรม','c',1.7],['⑤ ข้อมูล PDPA','y',1.9]]}]},
-'1.2':{ms:2300,title:'ตรวจเบี้ยเลยกำหนดทีละราย',dur:'2 วินาที',cards:[{t:'radar',rows:[['ส','คุณสมชาย ใจดี','เลย 29 วัน · ชำระเอง','ต้องโทรวันนี้','c',0.7],['ว','คุณวิภา พูนสุข','เลย 12 วัน · ชำระเอง','ต้องโทรวันนี้','c',1.1],['อ','คุณอรทัย มั่นคง','เลย 8 วัน · หักบัญชี','ห้ามโทรทวง','r',1.5]]}]},
+'0.2':{ms:4800,title:'เปิดปฏิทินและแฟ้มลูกค้า',dur:'5 วินาที',cards:[{t:'cal'},{t:'files',d:2.0,title:'ค้นแฟ้มและกฎที่เกี่ยวข้อง',icon:I.doc,tag:'บ้านเดียวกัน 2 คน',files:[{name:'client-portfolio.md',find:'ศรีวัฒนกุล',lines:[['คุณอาทิตย์ ศรีวัฒนกุล · Class A','y'],['คุณปิยะดา · ภรรยา อยู่บ้านเดียวกัน','c'],['พบล่าสุด 47 วันก่อน','r']]},{name:'fa-rules.md',find:'Class A',lines:[['รอบพบ Class A ทุก 15 วัน','y'],['คนบ้านเดียวกัน นัดวันเดียวกัน','c'],['กันบ่ายศุกร์ 2 ช่องไว้เสนอขาย','g']]}],badges:[['เกินรอบ 32 วัน','r'],['จัดคู่วันเดียวกัน','c'],['กันช่องเสนอขาย','g']]}]},
+'0.4':{ms:3400,title:'เปิดแฟ้มคุณเจริญ เทียบกับกฎของคุณ',dur:'3 วินาที',cards:[{t:'files',title:'ค้นข้อเท็จจริงจากแฟ้มเดียวกัน',icon:I.doc,tag:'พบข้อห้าม 2 ข้อ',files:[{name:'client-portfolio.md',find:'เจริญ',lines:[['คุณเจริญ มากทรัพย์ · Class B','y'],['ก.พ. 2569 ยื่นสุขภาพ ไม่ผ่าน','r'],['พบล่าสุด 28 พ.ย. ขอดู 2 ทางเลือก',null],['จะแนะนำ คุณสุธรรม ศรีสุข (MD)','c']]},{name:'fa-rules.md',find:'ห้าม',lines:[['7. ห้ามเสนอสุขภาพซ้ำ ถ้ายังไม่รู้เหตุผล','r'],['8. ไม่รู้ชื่อคนในครอบครัว อย่าเดา',null],['9. เรื่องกรมธรรม์ของลูกค้าคนหนึ่ง ห้ามพูดกับอีกคน','r']]}],badges:[['② ห้ามเสนอสุขภาพ','r'],['④ โอกาสใหม่ คุณสุธรรม','c'],['⑤ ข้อมูล PDPA','y']]}]},
+'1.2':{ms:4700,title:'เปิดแฟ้มลูกค้า ไล่ดูสถานะเบี้ยทีละราย',dur:'4 วินาที',cards:[{t:'list'}]},
+'1.3':{ms:3900,title:'ร่างข้อความและเปิดพอร์ทัลรอ',dur:'4 วินาที',cards:[{t:'draft'}]},
 '1.5':{ms:3300,title:'เปิด LINE แล้วส่งข้อความที่ร่างไว้',dur:'3 วินาที',cards:[{t:'line'}]},
-'1.3':{ms:2100,title:'ร่างข้อความและเปิดพอร์ทัลรอ',dur:'2 วินาที',cards:[{t:'draft'}]},
-'1.7':{ms:2400,title:'เปิดบันทึกการพบคุณศุภชัย',dur:'2 วินาที',cards:[{t:'files',title:'ค้นบันทึกการพบและคำรับปาก',icon:I.doc,tag:'ค้างส่ง 7 วัน',tagd:1.7,files:[{name:'บันทึกการพบ 24 พ.ย. 2569',lines:[['เปลี่ยนงานใหม่ รายได้เพิ่มขึ้น',null,0.4],['กังวลค่าเทอมลูกใน 5 ปี','c',0.75],['ขอดูแผนการศึกษา 2 ทางเลือก',null,1.05]]},{name:'คำรับปากที่ค้าง',lines:[['ส่งแผนการศึกษา ภายใน 4 ธ.ค.','r',0.6],['วันนี้ 11 ธ.ค. เลยมา 7 วัน','r',1.0],['รุ่นพี่ของคุณอาทิตย์','y',1.35]]}],badges:[['เลยกำหนด 7 วัน','r',1.4],['ไม่มีข้อมูลรายได้ใหม่','y',1.6],['เกี่ยวกับนัดวันจันทร์','c',1.8]]}]},
-'2.2':{ms:2500,title:'เตรียมสไลด์: สไตล์แบรนด์ ข้อห้าม และการจัดหน้า',dur:'2 วินาที',cards:[{t:'brand',title:'ประกอบสไลด์ 3 หน้า',tag:'พร้อมเปิดสไลด์',pdpa:'ไม่เปิดเผยข้อมูลลูกค้าจริง',wf:'deck',badges:[['ใช้ brand-style-guide.md','c'],['หน้า 2 ข้ามหมวดสุขภาพ ตามข้อห้าม ②','r'],['ตัวเลขดึงจากแฟ้มจริง','g']]}]},
-'2.5':{ms:2300,title:'จัดหน้า A4 และตรวจตัวเลขกับสไลด์',dur:'2 วินาที',cards:[{t:'brand',title:'ประกอบสรุปหน้าเดียว',tag:'ตัวเลขตรงกัน',pdpa:'เก็บในเครื่องเท่านั้น',wf:'a4',badges:[['268,000 ตรงกับสไลด์','g'],['2.4 ล้านบาท ตรงกัน','g'],['3 ฉบับ ตรงกัน','g']]}]},
-'2.7':{ms:2300,title:'ทำภาพโพสต์ 1:1 และตรวจข้อมูลลูกค้า',dur:'2 วินาที',cards:[{t:'brand',title:'ประกอบภาพโพสต์ Facebook',tag:'พร้อมโพสต์',pdpa:'ไม่มีชื่อและตัวเลขลูกค้า',wf:'sq',badges:[['ชื่อลูกค้า 0 ราย','g'],['ตัวเลขลูกค้า 0 ตัว','g'],['ขนาด 1:1','c']]}]},
-'3.2':{ms:2500,title:'ดึงข้อมูล DBD และอ่านแฟ้มลูกค้า',dur:'2 วินาที',cards:[{t:'files',title:'ข้อมูลเปิด DBD เทียบกับแฟ้มของคุณ',icon:I.chart,tag:'มีกำลังซื้อจริง',tagd:1.8,files:[{name:'dbd-cache.md · บจก. ศรีสุข กรุ๊ป',lines:[['ค้าส่งวัสดุก่อสร้าง · ก่อตั้ง 2551',null,0.4],['รายได้ 320 ล้านบาท (ปี 2568)','g',0.75],['กรรมการ 3 คน · ลงนามได้คนเดียว 1 คน','r',1.1],['หนี้สินรวม 140 ล้านบาท',null,1.4]]},{name:'client-portfolio.md',lines:[['คุณเจริญ · แนะนำคุณสุธรรม','c',0.9],['คุณอรทัย · ทำงานที่เดียวกัน','y',1.25]]}],badges:[['คนตัดสินใจจริง','r',1.5],['ห้ามพูดข้ามลูกค้า','y',1.7],['งบช้า 1 ปี','c',1.9]]}]},
-'3.4':{ms:2400,title:'คำนวณการเติบโตจาก dbd-cache.md',dur:'2 วินาที',cards:[{t:'dbd'}]}
+'1.7':{ms:3400,title:'เปิดบันทึกการพบคุณศุภชัย',dur:'3 วินาที',cards:[{t:'files',title:'ค้นบันทึกการพบและคำรับปาก',icon:I.doc,tag:'ค้างส่ง 7 วัน',files:[{name:'บันทึกการพบ 24 พ.ย. 2569',find:'ศุภชัย',lines:[['เปลี่ยนงานใหม่ รายได้เพิ่มขึ้น','y'],['กังวลค่าเทอมลูกใน 5 ปี','c'],['ขอดูแผนการศึกษา 2 ทางเลือก',null]]},{name:'คำรับปากที่ค้าง',find:'ส่ง',lines:[['ส่งแผนการศึกษา ภายใน 4 ธ.ค.','r'],['วันนี้ 11 ธ.ค. เลยมา 7 วัน','r'],['รุ่นพี่ของคุณอาทิตย์','y']]}],badges:[['เลยกำหนด 7 วัน','r'],['ไม่มีข้อมูลรายได้ใหม่','y'],['เกี่ยวกับนัดวันจันทร์','c']]}]},
+'2.2':{ms:4800,title:'เตรียมสไลด์: สไตล์แบรนด์ ข้อห้าม และการจัดหน้า',dur:'5 วินาที',cards:[{t:'brand',title:'ทำสไลด์ 3 หน้า',tag:'พร้อมเปิดสไลด์',ckTitle:'ตรวจ PDPA ก่อนส่งออก',wf:'deck',art:'deck',file:BGF([['ครีม #FBF7F0 พื้นหลัก','y','#FBF7F0'],['แดงเข้ม #921A1C ตัวเลขสำคัญ','r','#921A1C'],['ทอง #B8892E รายละเอียดเล็ก','y','#B8892E'],['หัวข้อ Source Serif 4 · เนื้อหา Noto Sans Thai','c']]),items:['ตัวเลขดึงจากแฟ้มคุณเจริญจริง','หน้า 2 ข้ามหมวดสุขภาพ ตามข้อห้าม ②','ใส่ป้าย PDPA บนสไลด์ลูกค้า','เก็บไฟล์ในเครื่องเท่านั้น ไม่ส่งขึ้นที่ไหน']}]},
+'2.5':{ms:4300,title:'จัดหน้า A4 และตรวจตัวเลขกับสไลด์',dur:'4 วินาที',cards:[{t:'brand',title:'ทำสรุปหน้าเดียว',tag:'ตัวเลขตรงกัน',ckTitle:'ตรวจตัวเลขกับสไลด์',wf:'a4',art:'onepage',file:BGF([['ตัวเลขใหญ่หนึ่งตัวต่อหน้า','c'],['ภาษาง่าย ไม่มีศัพท์เทคนิค','y'],['แดงเข้ม #921A1C ตัวเลขสำคัญ','r','#921A1C']]),items:['เบี้ยรวม 268,000 บาท ตรงกับสไลด์','ทุนรวม 2.4 ล้านบาท ตรงกัน','ถือ 3 ฉบับ ตรงกัน']}]},
+'2.7':{ms:4300,title:'ทำภาพโพสต์ 1:1 และตรวจข้อมูลลูกค้า',dur:'4 วินาที',cards:[{t:'brand',title:'ทำภาพโพสต์ Facebook',tag:'พร้อมโพสต์',ckTitle:'ตรวจก่อนเผยแพร่',wf:'sq',art:'fb',file:BGF([['สื่อสาธารณะ: ไม่มีชื่อลูกค้า','r'],['สื่อสาธารณะ: ไม่มีตัวเลขของลูกค้าคนไหน','r'],['ทอง #B8892E รายละเอียดเล็ก','y','#B8892E']]),items:['ไม่มีชื่อลูกค้า','ไม่มีตัวเลขของลูกค้า','ขนาด 1:1 ตามที่ขอ']}]},
+'3.2':{ms:5600,title:'เปิดเว็บ DBD แล้วดึงงบการเงิน',dur:'5 วินาที',cards:[{t:'dw'}]},
+'3.4':{ms:3900,title:'อ่านรายได้ 5 ปีจาก dbd-cache.md',dur:'3 วินาที',cards:[{t:'sheet'}]}
 };
 
 var LMSG={sc:'สวัสดีค่ะคุณสมชาย เบี้ยงวดล่าสุดยังไม่เข้าระบบนะคะ ถ้าชำระภายในวันอาทิตย์ที่ 13 ธ.ค. ความคุ้มครองจะเดินต่อตามปกติ สะดวกให้ส่งลิงก์ชำระให้เลยไหมคะ',wi:'สวัสดีค่ะคุณวิภา แจ้งเตือนเบี้ยงวดวันที่ 29 พ.ย. นะคะ ตอนนี้ยังอยู่ในระยะผ่อนผัน ชำระได้ถึงวันที่ 30 ธ.ค. สะดวกช่องทางไหนบอกได้เลยค่ะ'};
@@ -723,24 +966,39 @@ $('#pills').innerHTML='<button class="pill" data-pill="-1">ภาพรวม ·
 // flatten
 var flat=[],first=[];CH.forEach(function(c,ci){first.push(flat.length);c.beats.forEach(function(b,bi){var nx=c.beats[bi+1];b.end=b.t==='ai'&&(!nx||nx.t!=='ai');flat.push({ci:ci,bi:bi});});});
 var total=flat.length,BEAT=500,story=$('#story'),thread=$('#thread'),inner=$('#inner'),app=$('#app'),panel=$('#panel');
-var st={ci:-1,bi:-1},art=null,page=0,timer=null,play=null;
+var st={ci:-1,bi:-1},art=null,page=0,play=null;
 function layout(){BEAT=Math.max(340,Math.round(window.innerHeight*0.55));story.style.height=(total*BEAT+window.innerHeight)+'px';}
 function gNow(){var y=window.scrollY-story.offsetTop;if(y<0)return -1;return Math.min(total-1,Math.floor(y/BEAT));}
 function emptyHTML(c){return '<div class="empty">'+spark(40)+'<h2>'+c.role+' พร้อมทำงานค่ะ</h2><p>'+c.sub+'</p><span class="tag">'+c.tag+'</span></div>';}
 var ACT='<div class="actions"><span class="iconbtn" title="คัดลอก">'+ic(I.copy,16)+'</span><span class="iconbtn" title="ถูกใจ">'+ic(I.up,16)+'</span><span class="iconbtn" title="ไม่ถูกใจ">'+ic(I.down,16)+'</span><span class="iconbtn" title="ลองใหม่">'+ic(I.retry,16)+'</span></div>';
-function aiHTML(b,ci,bi){var sp=STGMAP[ci+'.'+bi];if(sp){return stageHTML(sp)+'<div class="body" style="animation-delay:'+(sp.ms/1000).toFixed(2)+'s">'+b.h+(b.end?ACT:'')+'</div>';}var h='',d=0.1;if(b.tools){h+='<div class="chips"><button class="think">'+spark(16)+'<span>'+b.think+'</span>'+ic(I.chev,14)+'</button>';b.tools.forEach(function(t,k){var dl=(0.5+k*0.35).toFixed(2);h+='<div class="chip" style="animation-delay:'+(k*0.35).toFixed(2)+'s"><span class="spin" style="animation-delay:0s,'+dl+'s"></span><span class="ok" style="animation-delay:'+dl+'s">'+ic(I.check,14)+'</span>'+t+'</div>';});h+='</div>';d=0.5+b.tools.length*0.35;}
+function aiHTML(b,ci,bi){var sp=STGMAP[ci+'.'+bi];if(sp){return stageHTML(sp)+'<div class="body" style="animation-delay:0s">'+b.h+(b.end?ACT:'')+'</div>';}var h='',d=0.1;if(b.tools){h+='<div class="chips"><button class="think">'+spark(16)+'<span>'+b.think+'</span>'+ic(I.chev,14)+'</button>';b.tools.forEach(function(t,k){var dl=(0.5+k*0.35).toFixed(2);h+='<div class="chip" style="animation-delay:'+(k*0.35).toFixed(2)+'s"><span class="spin" style="animation-delay:0s,'+dl+'s"></span><span class="ok" style="animation-delay:'+dl+'s">'+ic(I.check,14)+'</span>'+t+'</div>';});h+='</div>';d=0.5+b.tools.length*0.35;}
 return h+'<div class="body" style="animation-delay:'+d.toFixed(2)+'s">'+b.h+(b.end?ACT:'')+'</div>';}
-function addBeat(ci,i,anim){var c=CH[ci],b=c.beats[i];if(b.t==='empty'){inner.innerHTML=emptyHTML(c);if(!anim)inner.firstChild.classList.add('noanim');return;}
-var e=inner.querySelector('.empty');if(e)e.remove();var el=document.createElement('div');el.className='msg '+b.t+(anim?'':' noanim');el.setAttribute('data-bi',i);el.innerHTML=b.t==='user'?'<div class="b">'+b.h+'</div>':aiHTML(b,ci,i);inner.appendChild(el);
-var spx=STGMAP[ci+'.'+i];if(anim&&spx&&b.t==='ai'){var bd=el.querySelector('.body');if(bd){bd.style.display='none';setTimeout(function(){bd.style.display='';toBottom(true);},spx.ms);}}
-if(anim&&b.open&&wide()){clearTimeout(timer);var sp0=STGMAP[ci+'.'+i];var dl=sp0?sp0.ms+150:(b.tools?(0.9+b.tools.length*0.35)*1000:700);timer=setTimeout(function(){if(st.ci===ci&&st.bi>=i)openArt(b.open,0);},dl);}
-toBottom(anim);}
-function toBottom(anim){var go=function(){thread.scrollTo({top:thread.scrollHeight,behavior:anim?'smooth':'auto'});};go();if(anim){setTimeout(go,600);setTimeout(go,1600);setTimeout(go,2400);setTimeout(go,3300);setTimeout(go,4200);}}
-function buildChapter(ci,bi){closeArt();clearTimeout(timer);inner.innerHTML='';for(var i=0;i<bi;i++)addBeat(ci,i,false);addBeat(ci,bi,true);
-var c=CH[ci];$('#crumb').innerHTML='ทีม AI ส่วนตัว · FA &nbsp;/&nbsp; <b>'+c.role+' · '+c.chat+'</b>';$('#sbadge').textContent=c.slide;$('#ph').textContent='ตอบกลับ'+c.role+'…';
-$$('.chatitem').forEach(function(x,k){x.classList.toggle('on',k===ci);});}
-function render(g){var f=flat[g];if(f.ci!==st.ci){buildChapter(f.ci,f.bi);}else if(f.bi>st.bi){for(var i=st.bi+1;i<=f.bi;i++)addBeat(f.ci,i,true);}else if(f.bi<st.bi){$$('.msg',inner).forEach(function(m){if(+m.getAttribute('data-bi')>f.bi)m.remove();});if(f.bi===0)addBeat(f.ci,0,false);if(art)closeArt();toBottom(false);}
-st={ci:f.ci,bi:f.bi};}
+var npw=document.createElement('div');npw.className='npw';npw.innerHTML='<button class="npb" type="button">↓ ข้อความใหม่</button>';thread.appendChild(npw);
+var ph=$('#ph'),sendB=$('#cSend'),phText='',pend=null,unseen=false,hint=null,follow=true,progUntil=0;
+function prog(o){progUntil=Date.now()+1400;thread.scrollTo(o);}
+function atBottom(){return thread.scrollHeight-thread.scrollTop-thread.clientHeight<80;}
+function updPill(){if(atBottom())unseen=false;npw.classList.toggle('on',unseen);}
+thread.addEventListener('scroll',function(){if(Date.now()>progUntil)follow=atBottom();updPill();},{passive:true});
+thread.addEventListener('wheel',function(){progUntil=0;},{passive:true});thread.addEventListener('touchmove',function(){progUntil=0;},{passive:true});
+npw.querySelector('.npb').onclick=function(){unseen=false;follow=true;npw.classList.remove('on');prog({top:thread.scrollHeight,behavior:'smooth'});};
+thread.addEventListener('wheel',function(e){if(e.deltaY<0&&thread.scrollTop<=0&&thread.scrollHeight>thread.clientHeight+2)e.preventDefault();},{passive:false});
+function reveal(el,was,toEnd){if(was){var y=toEnd?thread.scrollHeight:el.getBoundingClientRect().top-thread.getBoundingClientRect().top+thread.scrollTop-16;prog({top:Math.max(0,y),behavior:'smooth'});}unseen=true;updPill();}
+function flushPend(){if(!pend)return;var p=pend;pend=null;clearTimeout(p.t);p.el.style.display='';p.el.classList.add('pop');ph.classList.remove('typing');ph.textContent=phText;sendB.classList.remove('ready','press');}
+function typeUser(el,text){var n=text.length,T=Math.min(1300,Math.max(750,n*16)),i=0,p={el:el};pend=p;ph.classList.add('typing');sendB.classList.add('ready');
+function step(){if(pend!==p)return;if(i>=n){finish();return;}var k=Math.max(1,Math.round(n/(T/36)+(Math.random()*2-1)));i=Math.min(n,i+k);ph.textContent=text.slice(0,i);var c=document.createElement('span');c.className='car';ph.appendChild(c);var ch=text.charAt(i-1);p.t=setTimeout(step,20+Math.random()*16+((ch===' '||ch===',')?55:0));}
+function finish(){sendB.classList.add('press');p.t=setTimeout(function(){if(pend!==p)return;var was=hint!==null?hint:follow;pend=null;ph.classList.remove('typing');ph.textContent=phText;sendB.classList.remove('ready','press');el.style.display='';el.classList.add('pop');reveal(el,was,true);},170);}
+p.t=setTimeout(step,110);}
+function addBeat(ci,i,anim){flushPend();var c=CH[ci],b=c.beats[i];if(b.t==='empty'){inner.innerHTML=emptyHTML(c);if(!anim)inner.firstChild.classList.add('noanim');return;}
+var e=inner.querySelector('.empty');if(e)e.remove();var was=hint!==null?hint:follow;var el=document.createElement('div');el.className='msg '+b.t+(anim?'':' noanim');el.setAttribute('data-bi',i);el.innerHTML=b.t==='user'?'<div class="b">'+b.h+'</div>':aiHTML(b,ci,i);
+if(b.t==='user'&&anim){el.style.display='none';inner.appendChild(el);typeUser(el,b.h.replace(/<[^>]+>/g,''));return;}
+inner.appendChild(el);
+var spx=STGMAP[ci+'.'+i];if(anim&&spx&&b.t==='ai'){var bd=el.querySelector('.body');if(bd){bd.style.display='none';setTimeout(function(){if(!bd.isConnected)return;var w2=follow;bd.style.display='';reveal(bd,w2,true);},spx.ms);}}
+if(anim)reveal(el,was,false);}
+function buildChapter(ci,bi){flushPend();closeArt();inner.innerHTML='';hint=false;for(var i=0;i<bi;i++)addBeat(ci,i,false);addBeat(ci,bi,true);hint=null;
+var c=CH[ci];phText='ตอบกลับ'+c.role+'…';ph.textContent=phText;$('#crumb').innerHTML='ทีม AI ส่วนตัว · FA &nbsp;/&nbsp; <b>'+c.role+' · '+c.chat+'</b>';$('#sbadge').textContent=c.slide;
+$$('.chatitem').forEach(function(x,k){x.classList.toggle('on',k===ci);});
+var ms=$$('.msg',inner).filter(function(m){return m.style.display!=='none';}),last=ms[ms.length-1];unseen=false;follow=true;prog({top:last?Math.max(0,last.getBoundingClientRect().top-thread.getBoundingClientRect().top+thread.scrollTop-16):0,behavior:'instant'});updPill();}
+function render(g){var f=flat[g];if(f.ci!==st.ci){buildChapter(f.ci,f.bi);}else if(f.bi>st.bi){hint=follow;for(var i=st.bi+1;i<=f.bi;i++)addBeat(f.ci,i,i===f.bi);hint=null;}else if(f.bi<st.bi){flushPend();$$('.msg',inner).forEach(function(m){if(+m.getAttribute('data-bi')>f.bi)m.remove();});if(f.bi===0)addBeat(f.ci,0,false);updPill();}st={ci:f.ci,bi:f.bi};}
 var lastG=-2;
 function onScroll(){var h=document.documentElement.scrollHeight-window.innerHeight;$('#prog').style.width=(h>0?Math.min(100,window.scrollY/h*100):0)+'%';var g=gNow();
 var pi=g<0?-1:flat[g].ci;$$('.pill').forEach(function(p){p.classList.toggle('on',+p.getAttribute('data-pill')===pi);});
@@ -749,7 +1007,7 @@ function goBeat(t){if(t<0){window.scrollTo({top:0,behavior:'smooth'});return;}if
 function next(){var g=gNow();if(g>=total-1){stopPlay();goBeat(total);return;}goBeat(g+1);}
 function prev(){goBeat(gNow()-1);}
 function stopPlay(){if(play){clearInterval(play);play=null;$('#bPlay').classList.remove('on');}}
-$('#bNext').onclick=next;$('#bPrev').onclick=prev;$('#bPlay').onclick=function(){if(play){stopPlay();return;}this.classList.add('on');next();play=setInterval(next,5200);};
+$('#bNext').onclick=next;$('#bPrev').onclick=prev;$('#bPlay').onclick=function(){if(play){stopPlay();return;}this.classList.add('on');next();play=setInterval(next,7500);};
 // artifacts
 function openArt(id,p){art=id;page=p||0;app.classList.add('art-open');renderPanel();}
 function closeArt(){art=null;app.classList.remove('art-open');panel.classList.remove('fs');document.body.classList.remove('fsmode');}
