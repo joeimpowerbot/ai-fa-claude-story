@@ -282,6 +282,240 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 }
 body.fsmode .sticky{z-index:70}
 @media (max-width:820px){.ptabs{display:none}.strip div{width:84px}}
+
+/* ===== v2: larger type + live stage cards ===== */
+.topnav{height:60px;gap:16px}
+.brand{font-size:17px}.brand .bt{letter-spacing:-.01em}
+.pill{font-size:15px;padding:8px 15px}
+.navctl button{height:40px;font-size:15px;padding:0 14px;min-width:40px}
+.hero{padding-top:104px;max-width:1240px}
+.hero .lead{font-size:20px}.eyebrow{font-size:15px}
+.role h3{font-size:18px}.role p{font-size:15px}.role .tg{font-size:14px}
+.map h2{font-size:30px}.map .sub{font-size:16px}.cue{font-size:16px}
+.sticky{top:60px;height:calc(100vh - 60px);height:calc(100dvh - 60px)}
+.side{width:296px}
+.app.art-open .side{width:58px}.app.art-open .side .hc{display:none}
+.logo{font-size:23px}
+.newchat,.navi{font-size:15.5px}
+.sect{font-size:13.5px}
+.proj .pt{font-size:15.5px}.proj .pd{font-size:13.5px}.kh{font-size:13px}
+.kf{font-size:14.5px;padding:6px 6px}.kf .doc{width:24px;height:28px;font-size:8px}
+.chatitem{font-size:14.5px;padding:10px 11px}
+.me{font-size:14px}.me small{font-size:12.5px}
+.mhead{height:58px}.crumb{font-size:15.5px}.sbadge{font-size:14px;padding:4px 12px}.share{font-size:14.5px}
+.inner{max-width:880px;padding:16px 34px 40px}
+.msg{margin-bottom:26px}
+.msg.user .b{font-size:18.5px;line-height:1.68;padding:12px 20px;border-radius:20px;max-width:88%}
+.msg.ai{font-size:18.5px;line-height:1.7}
+.msg.ai p{margin:0 0 12px}
+.think{font-size:16px;padding:4px 0}
+.chip{font-size:15px}
+.card{border-radius:14px}
+.card .ch{font-size:16.5px;padding:12px 16px}
+.card ul{padding:6px 16px 8px}
+.card li{font-size:16.5px;line-height:1.65;padding:8px 0 8px 22px}
+.card li:before{top:19px}
+.card .grp{font-size:15.5px;padding:12px 16px 0}
+.card .foot{font-size:15px;padding:12px 16px 14px}
+.sched{font-size:16px}.sched td{padding:10px 16px}
+.callout{font-size:17.5px;padding:13px 18px}
+.draft{font-size:17px;padding:13px 16px;line-height:1.7}.draft .to{font-size:14px}
+.portal{font-size:15px;padding:9px 14px}
+.quote{font-size:28px}
+.art{padding:12px 14px}.art .ico{width:52px;height:52px}.art .t{font-size:17px}.art .s{font-size:14.5px}.art .go{font-size:15px;padding:9px 13px}
+.inl{padding:14px 16px}.inl .rt{font-size:16.5px}
+.empty h2{font-size:34px}.empty p{font-size:18px;max-width:600px}.empty .tag{font-size:14px;padding:5px 14px}
+.composer{padding:0 34px 12px}.cbox{max-width:880px}.cbox .ph{font-size:17px}.model{font-size:14.5px}.disc{font-size:13px;max-width:880px}
+.actions .iconbtn{width:34px;height:34px}
+.app.art-open .panel{width:min(54%,880px)}
+.phead{height:60px}.phead .pt{font-size:16.5px}.phead .ps{font-size:13.5px}.ptabs{font-size:13.5px}
+.pbody{padding:24px 22px}
+.pager{font-size:15px}.pager button{font-size:15px;padding:8px 14px}
+.strip div{width:132px}
+.sl .in{font-size:1.92cqw}
+.doc .in{font-size:2.95cqw}
+.fb .in{font-size:3.6cqw}
+.rep{padding:26px}.rep h3{font-size:30px}.rep .rs{font-size:15.5px}.rep .rk{font-size:14px}.rep .badge{font-size:14px}
+.rkpi b{font-size:27px}.rkpi span{font-size:14.5px}
+.rcard .rt{font-size:16.5px}.rcard table{font-size:16px}.rcard th{font-size:14.5px}.rcard.warn{font-size:16.5px}
+.mbd{font-size:17px}.mhd .t{font-size:17px}.ro{font-size:13px}
+.endsec p{font-size:18px}.endsec .fine{font-size:14px}
+.mhint{display:none}
+/* stage cards */
+.stgw{width:100%}
+.stg{display:flex;flex-direction:column;gap:10px;width:100%;margin:6px 0 12px}
+.chips.stgw .think{font-size:16px;gap:8px}
+.think .dur{font-style:normal;font-size:13.5px;color:#9a968c;margin-left:2px}
+.think svg:last-child{transition:transform .2s}
+.chips.cl .think svg:last-child{transform:rotate(-90deg)}
+.chips.cl .stg{display:none}
+.sc{border:1px solid var(--line);background:linear-gradient(#fff,#FDFCF9);border-radius:16px;padding:14px 16px 14px;box-shadow:0 1px 2px rgba(60,40,20,.04),0 6px 22px rgba(60,40,20,.05);animation:rise .4s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0s);overflow:hidden;position:relative;font-size:15px;line-height:1.5}
+.sc-h{display:flex;align-items:center;gap:9px;font-weight:700;font-size:16px;margin-bottom:12px;flex-wrap:wrap}
+.sc-h .ic{color:var(--clay);display:grid;place-items:center}
+.sc-h .sct{min-width:0}
+.tagp{margin-left:auto;font-size:14px;font-weight:700;color:#1F7A57;background:#E4F2EA;border:1px solid #BBDCCB;border-radius:999px;padding:3px 12px;animation:pop .45s cubic-bezier(.3,1.5,.5,1) both;animation-delay:var(--d,0s);white-space:nowrap}
+@keyframes pop{from{opacity:0;transform:scale(.55)}}
+@keyframes sweep{from{top:0;opacity:1}92%{opacity:1}to{top:100%;opacity:0}}
+@keyframes glow{from{box-shadow:0 0 0 0 rgba(217,119,87,.75)}to{box-shadow:0 0 0 16px rgba(217,119,87,0)}}
+@keyframes hlg{from{background-size:0 100%}}
+@keyframes growx{from{transform:scaleX(0)}}
+@keyframes fout{to{opacity:0;transform:translateY(-6px);visibility:hidden}}
+@keyframes fin{from{opacity:0;transform:translateY(6px)}}
+@keyframes fcol{from{max-height:70px;opacity:1}to{max-height:0;opacity:0;margin:0}}
+@keyframes wv{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+@keyframes spinr{from{transform:rotate(-45deg);opacity:1}85%{opacity:1}to{transform:rotate(675deg);opacity:0}}
+@keyframes snap{from{opacity:0;transform:translateY(-26px) scale(.5) rotate(-10deg)}}
+@keyframes snapin{from{opacity:0;transform:translate(var(--x,0),-16px) scale(.8)}}
+@keyframes tickd{from{stroke-dashoffset:16}}
+@keyframes sc-in{from{opacity:0;transform:scaleX(0)}}
+/* calendar */
+.calw{font-size:14px}
+.calh,.calb{display:grid;grid-template-columns:48px repeat(3,1fr)}
+.calh span{padding:0 6px 8px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;color:var(--mute)}
+.calh b{color:var(--ink);font-size:15px}.calh small{font-size:12.5px;color:var(--clay);font-weight:700}
+.calh .today b{color:var(--crim)}
+.calb{position:relative;background:repeating-linear-gradient(to bottom,transparent 0,transparent 31px,#EEEBE3 31px,#EEEBE3 32px);border-top:1px solid #EEEBE3;border-bottom:1px solid #EEEBE3}
+.tls{position:relative}
+.tl{position:absolute;right:8px;font-size:12.5px;color:var(--mute);transform:translateY(-8px);background:#fff;padding:0 2px}
+.cd{position:relative;border-left:1px solid #EEEBE3}
+.cd.today{background:rgba(217,119,87,.06)}
+.ev{position:absolute;left:4px;right:4px;height:29px;border-radius:8px;padding:0 9px;display:flex;align-items:center;justify-content:space-between;gap:6px;color:#fff;font-size:14.5px;white-space:nowrap;overflow:hidden;z-index:2;animation:pop .45s cubic-bezier(.3,1.5,.5,1) both,glow 1s ease-out both;animation-delay:var(--d),var(--d)}
+.ev i{font-style:normal;font-size:12.5px;font-weight:500;opacity:.92}
+.ev.clay{background:#D97757}.ev.crim{background:#921A1C}.ev.gold{background:#B8892E}
+.scanbar{position:absolute;left:48px;right:0;top:0;height:3px;border-radius:2px;background:linear-gradient(90deg,#D97757,#EAA989);box-shadow:0 0 16px 4px rgba(217,119,87,.45);animation:sweep 1.5s linear .25s both;z-index:3;pointer-events:none}
+.scanbar:before{content:"";position:absolute;left:0;right:0;bottom:3px;height:64px;background:linear-gradient(to top,rgba(217,119,87,.2),transparent)}
+/* files */
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fc{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px 12px 12px;animation:rise .35s both;animation-delay:var(--d,0s)}
+.fh{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:#4c4a44;margin-bottom:8px;word-break:break-all}
+.fh .doc{width:22px;height:26px;border:1px solid var(--line);background:#FBF7F0;border-radius:4px;font-size:8px;display:grid;place-items:center;color:var(--mute);flex-shrink:0}
+.ln{font-size:15px;line-height:1.85;color:#33312c}
+.hlt{border-radius:4px;padding:1px 4px;margin:0 -4px;background-repeat:no-repeat;background-size:100% 100%;-webkit-box-decoration-break:clone;box-decoration-break:clone;animation:hlg .5s ease-out both;animation-delay:var(--d,0s)}
+.hlt.r{background-image:linear-gradient(rgba(180,71,44,.2),rgba(180,71,44,.2));font-weight:600;color:#8E2F18}
+.hlt.c{background-image:linear-gradient(rgba(217,119,87,.28),rgba(217,119,87,.28));font-weight:600}
+.hlt.g{background-image:linear-gradient(rgba(47,143,107,.2),rgba(47,143,107,.2));font-weight:600;color:#1F6B4D}
+.hlt.y{background-image:linear-gradient(rgba(184,137,46,.26),rgba(184,137,46,.26));font-weight:600;color:#6E5114}
+.fscan{position:absolute;left:0;right:0;top:0;height:2px;background:#D97757;box-shadow:0 0 12px 3px rgba(217,119,87,.5);animation:sweep 1.1s linear both;animation-delay:var(--d,.2s);opacity:0}
+.bds{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.bd{font-size:14.5px;font-weight:600;border-radius:999px;padding:4px 13px;border:1px solid var(--line);background:#fff;animation:pop .4s cubic-bezier(.3,1.5,.5,1) both;animation-delay:var(--d,0s);white-space:nowrap}
+.bd.r{background:#F9E9E4;border-color:#EBC3B6;color:#8E2F18}
+.bd.c{background:#FBEDE6;border-color:#F0CDBE;color:#A4472A}
+.bd.g{background:#E4F2EA;border-color:#BBDCCB;color:#1F6B4D}
+.bd.y{background:#F8EFD6;border-color:#E6D49C;color:#6E5114}
+/* radar */
+.rd{display:flex;gap:16px;align-items:center}
+.rdr{width:132px;flex-shrink:0}.rdr svg{width:100%;height:auto;display:block}
+.rsweep{transform-box:view-box;transform-origin:50% 50%;animation:spinr 1.7s linear .1s both}
+.blip{animation:pop .4s cubic-bezier(.3,1.5,.5,1) both;animation-delay:var(--d);transform-box:fill-box;transform-origin:center}
+.rrows{flex:1;display:flex;flex-direction:column;gap:8px;min-width:0}
+.rr{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.av2{width:34px;height:34px;border-radius:50%;background:#EFEBE1;display:grid;place-items:center;font-weight:700;color:#6B6860;flex-shrink:0}
+.rn{flex:1;min-width:0;display:flex;flex-direction:column}.rn b{font-size:15.5px}.rn small{font-size:13.5px;color:var(--mute)}
+.flip{display:inline-grid;justify-items:end;align-items:center}
+.flip>*{grid-area:1/1}
+.fo{animation:fout .3s both;animation-delay:var(--d,0s)}
+.fi{animation:fin .35s both;animation-delay:var(--d,0s)}
+.pl{font-size:14px;font-weight:700;border-radius:999px;padding:4px 12px;white-space:nowrap}
+.pl.wait{background:#EFEBE1;color:#6B6860}
+.pl.c{background:#FBEDE6;color:#A4472A;border:1px solid #F0CDBE}
+.pl.r{background:#F9E9E4;color:#8E2F18;border:1px solid #EBC3B6}
+/* draft */
+.sc-h .st2{margin-left:auto;font-size:14px;font-weight:700}
+.wavew{display:inline-flex;align-items:center;gap:8px;color:var(--clay)}
+.wave{display:inline-flex;gap:3px;align-items:center;height:18px}
+.wave i{width:4px;height:100%;background:var(--clay);border-radius:2px;animation:wv .45s ease-in-out 4 alternate}
+.wave i:nth-child(2){animation-delay:.08s}.wave i:nth-child(3){animation-delay:.16s}.wave i:nth-child(4){animation-delay:.24s}.wave i:nth-child(5){animation-delay:.32s}
+.okt{color:#1F7A57;background:#E4F2EA;border:1px solid #BBDCCB;border-radius:999px;padding:3px 12px}
+.dr{border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin-bottom:8px;background:#fff}
+.dn{font-size:14.5px;font-weight:700;color:#4c4a44}
+.skw{overflow:hidden;margin-top:8px;animation:fcol .35s ease both;animation-delay:var(--d)}
+.sk{height:9px;border-radius:5px;background:#EAE5D8;margin-bottom:7px;transform-origin:left;animation:growx .5s ease-out both;animation-delay:var(--d)}
+/* brand */
+.brw{display:flex;gap:14px;align-items:stretch;flex-wrap:wrap}
+.sws{display:flex;gap:12px;flex-wrap:wrap}
+.sw{display:flex;flex-direction:column;align-items:center;gap:2px;animation:snap .55s cubic-bezier(.3,1.6,.5,1) both;animation-delay:var(--d)}
+.sw i{width:50px;height:50px;border-radius:14px;border:1px solid rgba(0,0,0,.1);box-shadow:0 3px 8px rgba(0,0,0,.12)}
+.sw b{font-size:13.5px}.sw small{font-size:12px;color:var(--mute)}
+.pdpa2{display:flex;align-items:center;gap:10px;margin-left:auto;border:1px solid #BBDCCB;background:#F1F9F4;border-radius:14px;padding:8px 14px}
+.shw{display:grid;animation:pop .5s cubic-bezier(.3,1.6,.5,1) both;animation-delay:.9s}
+.shield .tk{stroke-dasharray:16;animation:tickd .4s ease-out both;animation-delay:1.2s}
+.pt2{display:flex;flex-direction:column;line-height:1.35}.pt2 b{font-size:15px}.pt2 em{font-style:normal;font-size:14px;color:#1F7A57;font-weight:600}
+.wfs{display:flex;gap:10px;margin-top:14px;align-items:flex-start}
+.wf{position:relative;background:#FBF7F0;border:1px solid #E6DCCB;border-radius:6px;overflow:hidden}
+.wf.deck{width:31%;aspect-ratio:16/9}
+.wf.a4{width:120px;aspect-ratio:1/1.414}
+.wf.sq{width:130px;aspect-ratio:1}
+.wb{position:absolute;border-radius:2px;animation:snapin .45s cubic-bezier(.3,1.4,.5,1) both;animation-delay:var(--d)}
+/* dbd */
+.dbrows{display:flex;flex-direction:column;gap:8px}
+.dbr{display:flex;align-items:center;gap:10px;animation:rise .3s both;animation-delay:var(--d)}
+.yr{width:46px;font-size:14.5px;color:var(--mute)}
+.trk{flex:1;height:18px;background:#F1EEE6;border-radius:6px;overflow:hidden}
+.bf{display:block;height:100%;background:#CFC9B9;border-radius:6px;transform-origin:left;animation:growx .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d)}
+.bf.hot{background:linear-gradient(90deg,#D97757,#E58C69)}
+.vl{width:78px;text-align:right;font-weight:700;font-size:15.5px;animation:fin .3s both;animation-delay:var(--d)}
+.noanim .fo,.noanim .scanbar,.noanim .rsweep,.noanim .fscan,.noanim .skw{display:none}
+.noanim .fi,.noanim .hlt,.noanim .tagp,.noanim .ev,.noanim .bd,.noanim .sw{opacity:1}
+@media (max-width:820px){
+.app.art-open .panel{width:100%}.app.art-open .side{width:300px}.app.art-open .side .hc{display:revert}
+.topnav{height:56px}.sticky{top:56px;height:calc(100vh - 56px);height:calc(100dvh - 56px)}
+.hero{padding-top:84px}.hero .lead{font-size:17.5px}
+.pill{font-size:14.5px}.navctl button{height:38px}
+.side{width:300px}
+.inner{padding:12px 16px 28px}.composer{padding:0 10px 8px}
+.msg.user .b,.msg.ai{font-size:16.5px;line-height:1.68}
+.msg.user .b{max-width:92%;padding:11px 16px}
+.card li,.card .ch{font-size:16px}.card .foot,.card .grp{font-size:14.5px}.sched{font-size:15px}.sched td{padding:9px 12px}
+.callout{font-size:16.5px}.draft{font-size:16px}.quote{font-size:23px}
+.art .t{font-size:16px}.art .go{font-size:14px;padding:8px 10px}
+.cbox .ph{font-size:16px}
+.mhead{height:54px}.crumb{font-size:14.5px}
+.stg .sc{padding:12px}
+.fgrid{grid-template-columns:1fr}
+.ln{font-size:15px}
+.rdr{width:84px}.rn b{font-size:14.5px}.rn small{font-size:12.5px}.pl{font-size:12.5px;padding:3px 9px}
+.ev i{display:none}.ev{font-size:13px;padding:0 6px}
+.calh b{font-size:13.5px}.calh small{display:none}
+.pdpa2{margin-left:0;width:100%}
+.wf.deck{width:31%}
+.tagp{font-size:12.5px}
+.bd{font-size:13px;white-space:normal}
+.pbody{align-items:flex-start;padding:18px 14px}
+.stage.st-deck{min-width:680px}
+.stage.st-onepage,.stage.st-fb{min-width:0;width:100%}
+.doc .in{font-size:3.6cqw}.fb .in{font-size:4.1cqw}
+.mhint{display:block;font-size:13.5px;color:var(--mute);text-align:center;width:100%}
+.rep{padding:16px}.rep h3{font-size:24px}.rkpi b{font-size:22px}.rcard table{font-size:14.5px}
+.stage.st-dbd{min-width:0}
+.phead .ps{white-space:normal}
+}
+
+/* LINE mock */
+.lps{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lp{border-radius:18px;overflow:hidden;border:1px solid #cfd8e3;background:#7494C0;display:flex;flex-direction:column;min-height:330px;box-shadow:0 8px 22px rgba(30,60,100,.16);font-family:var(--sans)}
+.lp2{animation:lpact .5s ease both;animation-delay:1.5s}
+@keyframes lpact{from{opacity:.38;filter:grayscale(.9);transform:scale(.97)}}
+@keyframes lpop{from{opacity:0;transform:translateY(26px) scale(.8)}}
+@keyframes lpress{from{transform:scale(1)}50%{transform:scale(.8);background:#04a548}}
+.lph{background:#06C755;color:#fff;display:flex;align-items:center;gap:8px;padding:11px 12px;font-size:17px}
+.lph b{flex:1;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lhi{display:flex;gap:12px;opacity:.95}
+.lbk{display:grid;place-items:center}
+.lpc{flex:1;background:#8CABD9;background:linear-gradient(#8CABD9,#7494C0);padding:12px 10px 14px;display:flex;flex-direction:column;gap:12px}
+.dchip{align-self:center;background:rgba(0,0,0,.25);color:#fff;font-size:13px;padding:3px 12px;border-radius:999px}
+.lrow{display:flex;align-items:flex-end;justify-content:flex-end;gap:7px;animation:lpop .5s cubic-bezier(.3,1.4,.5,1) both;animation-delay:var(--d);transform-origin:right bottom}
+.lbub{position:relative;background:#98E165;color:#111;border-radius:16px;border-bottom-right-radius:4px;padding:10px 13px;font-size:17px;line-height:1.55;max-width:80%;box-shadow:0 1px 1px rgba(0,0,0,.12)}
+.lbub:after{content:"";position:absolute;right:-6px;bottom:0;border-left:8px solid #98E165;border-top:8px solid transparent}
+.lstat{display:flex;flex-direction:column;align-items:flex-end;color:#fff;font-size:12.5px;line-height:1.3;white-space:nowrap}
+.lstat small{font-size:13.5px;font-weight:700;animation:fin .3s both;animation-delay:calc(var(--d) + .5s)}
+.lpf{background:#fff;display:flex;align-items:center;gap:8px;padding:8px 10px;border-top:1px solid #dfe5ee}
+.lpl{width:28px;height:28px;border-radius:50%;background:#EEF1F5;display:grid;place-items:center;color:#6B7280;font-size:20px;flex-shrink:0}
+.lin{flex:1;background:#F2F4F7;border-radius:999px;padding:6px 14px;font-size:15px;color:#6B7280;justify-items:start;min-height:32px;overflow:hidden}
+.lin .snip{color:#111;white-space:nowrap}
+.lsend{width:32px;height:32px;border-radius:50%;background:#06C755;color:#fff;display:grid;place-items:center;flex-shrink:0;animation:lpress .35s ease both;animation-delay:var(--d)}
+.noanim .lp2{animation:none}
+@media (max-width:820px){.lps{grid-template-columns:1fr}.lbub{font-size:16px}.lph{font-size:16px}.lp{min-height:280px}}
+.mapwrap svg{min-width:900px}
 </style></head><body>
 <header class="topnav"><div class="brand" id="brandSpark"><span class="bt">AI for FA · ทีม AI ส่วนตัว</span></div><nav class="pills" id="pills"></nav><div class="navctl"><button id="bPrev" title="ก่อนหน้า (ลูกศรขึ้น)"></button><button id="bNext" title="ถัดไป (ลูกศรลง หรือ Space)"><span class="lb">ถัดไป</span></button><button id="bPlay" title="เล่นอัตโนมัติ"><span class="lb">เล่นอัตโนมัติ</span></button></div><div class="progress" id="prog"></div></header>
 <section class="hero" id="hero">
@@ -369,7 +603,7 @@ var CH=[
 {pill:'บทที่ 1 · เลขาฯ',slide:'สไลด์ 31',role:'เลขาฯ ที่ลืมไม่เป็น',chat:'จัดคิวนัด 2 สัปดาห์ · เตรียมพบคุณเจริญ',sub:'จัดคิวตามกฎของคุณ ไม่ใช่ตามความสะดวก',tag:'สไลด์ 31 · ทีม AI ของคุณ · รู้ว่าใครกำลังจะหลุด',beats:[
 {t:'empty'},
 {t:'user',h:'ช่วยจัดตารางนัดพบลูกค้าสองสัปดาห์ล่วงหน้าให้หน่อย ตาม priority'},
-{t:'ai',think:'คิดอยู่ 4 วินาที',tools:['อ่าน client-portfolio.md','ตรวจรอบการพบจาก fa-rules.md','เปิดปฏิทิน 14 ถึง 25 ธ.ค. 2569'],h:'<p>จัดตาม <b>«ใครเกินรอบต้องพบก่อน»</b> นะคะ ไม่ใช่ตามความสะดวก</p><div class="card"><div class="ch">เกินรอบแล้ว · ใส่ให้ก่อน 2 ราย (บ้านเดียวกัน)</div><ul>'+li('red','<b>คุณอาทิตย์ ศรีวัฒนกุล</b> Class A · พบล่าสุด 47 วันก่อน · <span class="hot">เกินรอบมา 32 วัน หนักสุด</span>')+li('red','<b>คุณปิยะดา ศรีวัฒนกุล</b> Class B · เกินรอบ 9 วัน · ภรรยาคุณอาทิตย์ อยู่บ้านเดียวกัน <span class="hot">จัดวันเดียวกันให้แล้ว</span>')+'</ul><div class="grp">ล็อกไว้แล้ว และต้องทำก่อน</div><ul>'+li('','<b>คุณเจริญ มากทรัพย์</b> เสาร์ 12 ธ.ค. 10:00 · นัดเดิม ไม่ย้าย')+li('','<b>คุณศุภชัย ดีตระกูล</b> ค้างส่งแผนการศึกษา เลยกำหนด 7 วัน · ใส่ช่องเช้าวันจันทร์ก่อนไปบ้านศรีวัฒนกุล เพราะเขาเป็นรุ่นพี่ของคุณอาทิตย์')+'</ul><table class="sched"><tr><td>จ. 14 ธ.ค. 09:00</td><td>ส่งแผนการศึกษา 2 ทางเลือกให้คุณศุภชัย</td></tr><tr><td>จ. 14 ธ.ค. 13:30</td><td>บ้านศรีวัฒนกุล · คุณอาทิตย์ และคุณปิยะดา</td></tr><tr class="blk"><td>ศ. 18 ธ.ค. บ่าย</td><td>กันไว้ 2 ช่อง · งานเสนอขาย</td></tr><tr class="blk"><td>ศ. 25 ธ.ค. บ่าย</td><td>กันไว้ 2 ช่อง · งานเสนอขาย</td></tr></table><div class="foot">รอบตาม Class: A ทุก 15 วัน · B ทุก 30 วัน · C ทุก 60 วัน · D ทุก 90 วัน · E ทุก 180 วัน<br>ยังไม่ถึงรอบอีก 6 ราย ตั้งใจไม่ใส่ จะขึ้นมาเองเมื่อถึงกำหนด ไม่ต้องจำค่ะ</div></div><p>กันบ่ายวันศุกร์ไว้ 2 ช่องสำหรับงานเสนอขายค่ะ สองสัปดาห์ที่ผ่านมาคุณเสนอขาย 0 ราย ถ้าไม่กันช่องไว้ งานบริการจะกินเวลาหมดเหมือนเดิม</p>'},
+{t:'ai',think:'คิดอยู่ 4 วินาที',tools:['อ่าน client-portfolio.md','ตรวจรอบการพบจาก fa-rules.md','เปิดปฏิทิน 14 ถึง 25 ธ.ค. 2569'],h:'<p>จัดตาม <b>«ใครเกินรอบต้องพบก่อน»</b> นะคะ ไม่ใช่ตามความสะดวก</p><div class="card"><div class="ch">เกินรอบแล้ว · ใส่ให้ก่อน 2 ราย (บ้านเดียวกัน)</div><ul>'+li('red','<b>คุณอาทิตย์ ศรีวัฒนกุล</b> Class A · พบล่าสุด 47 วันก่อน · <span class="hot">เกินรอบมา 32 วัน หนักสุด</span>')+li('red','<b>คุณปิยะดา ศรีวัฒนกุล</b> Class B · เกินรอบ 9 วัน · ภรรยาคุณอาทิตย์ อยู่บ้านเดียวกัน <span class="hot">จัดวันเดียวกันให้แล้ว</span>')+'</ul><div class="grp">ล็อกไว้แล้ว และต้องทำก่อน</div><ul>'+li('','<b>คุณเจริญ มากทรัพย์</b> เสาร์ 12 ธ.ค. 10:00 · นัดเดิม ไม่ย้าย')+li('','<b>คุณศุภชัย ดีตระกูล</b> ค้างส่งแผนการศึกษา เลยกำหนด 7 วัน · ใส่ช่องเช้าวันจันทร์ก่อนไปบ้านศรีวัฒนกุล เพราะเขาเป็นรุ่นพี่ของคุณอาทิตย์')+'</ul><table class="sched"><tr><td>ศ. 11 ธ.ค. 16:00</td><td>โทรคุณวิภา เรื่องเบี้ยเลยกำหนด</td></tr><tr><td>จ. 14 ธ.ค. 09:00</td><td>ส่งแผนการศึกษา 2 ทางเลือกให้คุณศุภชัย</td></tr><tr><td>จ. 14 ธ.ค. 13:30</td><td>บ้านศรีวัฒนกุล · คุณอาทิตย์ และคุณปิยะดา</td></tr><tr class="blk"><td>ศ. 18 ธ.ค. บ่าย</td><td>กันไว้ 2 ช่อง · งานเสนอขาย</td></tr><tr class="blk"><td>ศ. 25 ธ.ค. บ่าย</td><td>กันไว้ 2 ช่อง · งานเสนอขาย</td></tr></table><div class="foot">รอบตาม Class: A ทุก 15 วัน · B ทุก 30 วัน · C ทุก 60 วัน · D ทุก 90 วัน · E ทุก 180 วัน<br>ยังไม่ถึงรอบอีก 6 ราย ตั้งใจไม่ใส่ จะขึ้นมาเองเมื่อถึงกำหนด ไม่ต้องจำค่ะ</div></div><p>กันบ่ายวันศุกร์ไว้ 2 ช่องสำหรับงานเสนอขายค่ะ สองสัปดาห์ที่ผ่านมาคุณเสนอขาย 0 ราย ถ้าไม่กันช่องไว้ งานบริการจะกินเวลาหมดเหมือนเดิม</p>'},
 {t:'user',h:'พรุ่งนี้จะไปหาคุณเจริญ มากทรัพย์ ต้องเตรียมอะไรบ้าง'},
 {t:'ai',think:'คิดอยู่ 3 วินาที',tools:['อ่านแฟ้มคุณเจริญ มากทรัพย์','ตรวจข้อห้ามจาก fa-rules.md','ค้นบันทึกการพบ 28 พ.ย. 2569'],h:'<p>เตรียมให้แล้วค่ะ ดู<b>ข้อ ②</b> ก่อนออกจากบ้านนะคะ</p><div class="card"><div class="ch">เตรียมก่อนพบ · คุณเจริญ มากทรัพย์ · เสาร์ 12 ธ.ค. 2569</div><ul>'+li('','<b>① ถืออะไรอยู่</b> 3 ฉบับ · เบี้ยรวม 268,000 บาท/ปี · ทุนรวม 2.4 ล้านบาท · Class B')+li('red','<span class="hot">② ห้ามเสนอประกันสุขภาพซ้ำ</span> ยื่นเมื่อ ก.พ. 2569 ไม่ผ่าน ยังไม่รู้เหตุผล อย่าเพิ่งเสนอจนกว่าจะรู้')+li('','<b>③ ค้างจากครั้งก่อน</b> 28 พ.ย. เขาขอดู 2 ทางเลือก แผนออมทรัพย์กับแผนส่งต่อมรดก · ให้ครีเอทีฟทำสไลด์ได้เลย')+li('','<b>④ โอกาสใหม่</b> เขาบอกว่าจะแนะนำคุณสุธรรม ศรีสุข MD ของบริษัทให้รู้จัก · ให้นักวิเคราะห์เตรียมข้อมูลบริษัทไว้ก่อน')+li('red','<span class="hot">⑤ อย่าเอ่ยถึงเรื่องเบี้ยของคุณอรทัย</span> คุณอรทัย มั่นคง ทำงานที่เดียวกัน ข้อมูลกรมธรรม์ของเธอเป็นเรื่องส่วนตัว (PDPA)')+li('red','<span class="hot">⑥ ชื่อภรรยาและลูก ระบบไม่มีข้อมูล</span> อย่าเดาชื่อ เรียกผิดเสียหายกว่าไม่เรียก')+'</ul></div>'},
 {t:'ai',h:'<p>บันทึกนัดนี้ลงแฟ้มเดียวกับทีมแล้วค่ะ ครีเอทีฟและนักวิเคราะห์จะเห็นข้อ ② กับข้อ ⑤ ทันที โดยคุณไม่ต้องบอกซ้ำ</p>'}
@@ -378,7 +612,9 @@ var CH=[
 {t:'empty'},
 {t:'user',h:'ตอนนี้ใครที่เบี้ยครบกำหนดหรือเลยกำหนดแล้วบ้างคะ'},
 {t:'ai',think:'คิดอยู่ 3 วินาที',tools:['อ่าน client-portfolio.md','ตรวจกฎเรื่องเบี้ยจาก fa-rules.md','เช็กสถานะการชำระในพอร์ทัล'],h:'<p>มี 3 รายค่ะ แต่<b>ต้องทำคนละแบบ</b>นะคะ</p><div class="card"><div class="ch">เบี้ยเลยกำหนด · 3 ราย · คนละวิธี</div><div class="grp">โทรเองวันนี้ · 2 ราย (ชำระเอง)</div><ul>'+li('red','<b>คุณสมชาย ใจดี</b> เลยกำหนด 29 วัน · <span class="hot">เหลืออีก 2 วันจะพ้นระยะผ่อนผัน 31 วัน</span> หลังจากนั้นระบบจะกู้อัตโนมัติจากมูลค่าเวนคืน')+li('','<b>คุณวิภา พูนสุข</b> เลยกำหนด 12 วัน · เพื่อนสนิทคุณปิยะดา โทรก่อนวันจันทร์ที่จะไปบ้านศรีวัฒนกุล')+'</ul><div class="grp">ห้ามโทรทวง · 1 ราย (หักบัญชีอัตโนมัติ)</div><ul>'+li('grey','<b>คุณอรทัย มั่นคง</b> เลยกำหนด 8 วัน · งานคือเช็กในพอร์ทัลว่าตัดผ่านไหม ไม่ใช่โทรหาเธอ')+'</ul><div class="foot">โทรทวงคนที่ตั้งหักบัญชีอัตโนมัติ เสียหน้าทั้งสองฝ่าย เธอจ่ายตรงมาตลอด อยู่ๆ โทรไปทวง เธอจะรู้สึกว่าเราไม่ได้ดูแลจริง และเธอทำงานที่เดียวกับคุณเจริญที่คุณจะพบพรุ่งนี้ค่ะ</div></div>'},
-{t:'ai',h:'<p>ร่างข้อความให้ 2 รายแรกแล้วค่ะ · รายที่ 3 เปิดหน้าพอร์ทัลรอไว้ให้แทน</p><div class="draft"><div class="to"><span>ถึง คุณสมชาย ใจดี · LINE</span><span>ร่าง</span></div>สวัสดีค่ะคุณสมชาย เบี้ยงวดล่าสุดยังไม่เข้าระบบนะคะ ถ้าชำระภายในวันอาทิตย์ที่ 13 ธ.ค. ความคุ้มครองจะเดินต่อตามปกติ สะดวกให้ส่งลิงก์ชำระให้เลยไหมคะ</div><div class="draft"><div class="to"><span>ถึง คุณวิภา พูนสุข · LINE</span><span>ร่าง</span></div>สวัสดีค่ะคุณวิภา แจ้งเตือนเบี้ยงวดวันที่ 29 พ.ย. นะคะ ตอนนี้ยังอยู่ในระยะผ่อนผัน ชำระได้ถึงวันที่ 30 ธ.ค. สะดวกช่องทางไหนบอกได้เลยค่ะ</div><div class="portal">'+ic(I.check,15)+' พอร์ทัล · คุณอรทัย มั่นคง · รอบหักบัญชี 3 ธ.ค. 2569 · รอตรวจ</div>'},
+{t:'ai',h:'<p>ร่างข้อความให้ 2 รายแรกแล้วค่ะ · รายที่ 3 เปิดหน้าพอร์ทัลรอไว้ให้แทน</p><div class="draft"><div class="to"><span>ถึง คุณสมชาย ใจดี · LINE</span><span>ร่าง</span></div>สวัสดีค่ะคุณสมชาย เบี้ยงวดล่าสุดยังไม่เข้าระบบนะคะ ถ้าชำระภายในวันอาทิตย์ที่ 13 ธ.ค. ความคุ้มครองจะเดินต่อตามปกติ สะดวกให้ส่งลิงก์ชำระให้เลยไหมคะ</div><div class="draft"><div class="to"><span>ถึง คุณวิภา พูนสุข · LINE</span><span>ร่าง</span></div>สวัสดีค่ะคุณวิภา แจ้งเตือนเบี้ยงวดวันที่ 29 พ.ย. นะคะ ตอนนี้ยังอยู่ในระยะผ่อนผัน ชำระได้ถึงวันที่ 30 ธ.ค. สะดวกช่องทางไหนบอกได้เลยค่ะ</div><div class="portal">'+ic(I.check,15)+' พอร์ทัล · คุณอรทัย มั่นคง · รอบหักบัญชี 3 ธ.ค. 2569 · รอตรวจ</div><p style="margin-top:14px"><b>อยากแก้ข้อความก่อนไหมคะ หรือให้ส่งไลน์ให้เลยไหมคะ</b></p>'},
+{t:'user',h:'ส่งไลน์ได้เลยครับ'},
+{t:'ai',h:'<p>ส่งไลน์ให้<b>คุณสมชายและคุณวิภา</b>เรียบร้อยแล้วค่ะ พร้อมลงบันทึกการติดตามในแฟ้มลูกค้าให้แล้ว</p>'},
 {t:'user',h:'ล่าสุดที่เราเจอคุณศุภชัย ดีตระกูล คุยเรื่องอะไรไปบ้าง แล้วได้ข้อสรุปอะไร'},
 {t:'ai',think:'คิดอยู่ 2 วินาที',tools:['ค้นบันทึกการพบ คุณศุภชัย ดีตระกูล','ตรวจคำรับปากที่ยังค้าง'],h:'<p>เจอกันเมื่อ <b>24 พ.ย. 2569 · 17 วันที่แล้ว</b>ค่ะ</p><div class="card"><div class="ch">บันทึกการพบ และสิ่งที่ค้าง</div><ul>'+li('','<b>คุยเรื่อง</b> ปรับแผนหลังเปลี่ยนงานใหม่ รายได้เพิ่มขึ้น')+li('','<b>กังวล</b> ค่าเทอมลูกในอีก 5 ปีข้างหน้า')+li('','<b>ข้อสรุป</b> ขอดูแผนการศึกษา 2 ทางเลือกก่อนตัดสินใจ')+'</ul><div class="grp">คำรับปากที่ยังค้าง</div><ul>'+li('red','คุณรับปากส่งแผนการศึกษา 2 ทางเลือก <b>ภายใน 4 ธ.ค.</b> วันนี้ 11 ธ.ค. <span class="hot">เลยมา 7 วัน ยังไม่มีบันทึกว่าส่ง</span> · ถ้าส่งแล้วบอกได้เลยค่ะ จะได้ปิดงาน ถ้ายังไม่ได้ส่ง ควรทำก่อนเรื่องอื่นวันนี้')+li('','<b>เรื่องที่ระบบยังไม่รู้</b> เขาเพิ่งเปลี่ยนงาน รายได้เพิ่ม แต่ในแฟ้มยังไม่มีตัวเลขรายได้ อัปเดตให้หน่อยนะคะ จะจัดคิวติดตามได้แม่นขึ้น')+li('','<b>ความเชื่อมโยง</b> คุณศุภชัยเป็นรุ่นพี่ของคุณอาทิตย์ ที่คุณจะไปพบวันจันทร์ ส่งแผนให้ก่อน ถ้าคุณอาทิตย์ถามถึงจะได้ไม่เสียหน้าค่ะ')+'</ul></div>'},
 {t:'ai',h:'<div class="quote">คำรับปากที่ลืม กู้ยากกว่าเสียการขาย</div>'}
@@ -409,6 +645,54 @@ var KF={
 'dbd-cache.md':'<span class="h1">dbd-cache.md</span>\nข้อมูลดิบจาก DBD ที่นักวิเคราะห์เก็บไว้ · ดึงเมื่อ 11 ธ.ค. 2569\nตัวละครสมมติเพื่อการสอน\n\n<span class="h2">บจก. ศรีสุข กรุ๊ป จำกัด</span>\n· ธุรกิจ: ค้าส่งวัสดุก่อสร้าง · ก่อตั้ง 2551\n· ทุนจดทะเบียน: 50 ล้านบาท\n· งบล่าสุดที่ยื่น: ปี 2568\n\n<span class="h3">รายได้ (ล้านบาท)</span>\n2564: 228 · 2565: 247 · 2566: 268 · 2567: 286 · 2568: 320\nโตเฉลี่ยราว 9% ต่อปี\n\n<span class="h3">งบดุลปี 2568</span>\n· ส่วนของผู้ถือหุ้น 180 ล้านบาท\n· หนี้สินรวม 140 ล้านบาท\n· ปีล่าสุดกำไรโตช้ากว่ารายได้\n\n<span class="h3">กรรมการ</span>\n· คุณสุธรรม ศรีสุข · กรรมการผู้จัดการ · ลงนามได้คนเดียว\n· คุณวรรณา ศรีสุข · กรรมการ · ไม่มีอำนาจลงนาม\n· คุณธนกฤต ศรีสุข · กรรมการ รุ่นที่สอง · ไม่มีอำนาจลงนาม'
 };
 
+/* ---------- live action stage cards ---------- */
+function D(x){return ' style="--d:'+x+'s"';}
+function sch(icon,txt,tag,td){return '<div class="sc-h"><span class="ic">'+ic(icon,20)+'</span><span class="sct">'+txt+'</span>'+(tag?'<span class="tagp"'+D(td||1.9)+'>'+tag+'</span>':'')+'</div>';}
+function pad2(n){return ('0'+n).slice(-2);}
+function calCard(c){var RH=32,H=8*RH,days=[{h:'ศ. 11 ธ.ค.',n:'วันนี้',ev:[[16,0,'โทรคุณวิภา','gold']]},{h:'ส. 12 ธ.ค.',n:'พรุ่งนี้',ev:[[10,0,'คุณเจริญ','clay']]},{h:'จ. 14 ธ.ค.',n:'',ev:[[13,30,'คุณอาทิตย์','crim']]}];
+var tl='';for(var i=0;i<=8;i++)tl+='<span class="tl" style="top:'+(i*RH)+'px">'+pad2(9+i)+':00</span>';
+var head='<div class="calh"><span></span>'+days.map(function(d,k){return '<span class="'+(k===0?'today':'')+'"><b>'+d.h+'</b>'+(d.n?'<small>'+d.n+'</small>':'')+'</span>';}).join('')+'</div>';
+var cols=days.map(function(d,k){return '<div class="cd'+(k===0?' today':'')+'">'+d.ev.map(function(v){var top=((v[0]-9)+v[1]/60)*RH,t=(0.25+top/H*1.5+0.05).toFixed(2);return '<div class="ev '+v[3]+'" style="top:'+top+'px;--d:'+t+'s"><b>'+v[2]+'</b><i>'+pad2(v[0])+':'+pad2(v[1])+'</i></div>';}).join('')+'</div>';}).join('');
+return '<div class="sc"'+D(c.d||0)+'>'+sch(I.cal,'สแกนปฏิทิน 09:00 ถึง 17:00','พบ 3 นัดสำคัญ',1.9)+'<div class="calw">'+head+'<div class="calb" style="height:'+H+'px"><div class="tls">'+tl+'</div>'+cols+'<div class="scanbar"></div></div></div></div>';}
+function filesCard(c){var d0=c.d||0;var fs=c.files.map(function(f,k){return '<div class="fc" style="--d:'+(d0+k*0.15).toFixed(2)+'s"><div class="fh"><span class="doc">MD</span>'+f.name+'</div><div class="fscan" style="--d:'+(d0+0.2+k*0.1).toFixed(2)+'s"></div>'+f.lines.map(function(l){return '<div class="ln"><span class="hlt '+(l[1]||'')+'" style="--d:'+(d0+l[2]).toFixed(2)+'s">'+l[0]+'</span></div>';}).join('')+'</div>';}).join('');
+var bd=(c.badges||[]).map(function(b){return '<span class="bd '+b[1]+'" style="--d:'+(d0+b[2]).toFixed(2)+'s">'+b[0]+'</span>';}).join('');
+return '<div class="sc"'+D(d0)+'>'+sch(c.icon||I.doc,c.title,c.tag,d0+(c.tagd||1.6))+'<div class="fgrid">'+fs+'</div>'+(bd?'<div class="bds">'+bd+'</div>':'')+'</div>';}
+function radarCard(c){var rows=c.rows.map(function(r){return '<div class="rr"><span class="av2">'+r[0]+'</span><span class="rn"><b>'+r[1]+'</b><small>'+r[2]+'</small></span><span class="flip" style="--d:'+r[5]+'s"><span class="fo pl wait">รอตรวจ</span><span class="fi pl '+r[4]+'">'+r[3]+'</span></span></div>';}).join('');
+var svg='<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#FCFBF8" stroke="#E5E2D9"/><circle cx="50" cy="50" r="31" fill="none" stroke="#E5E2D9"/><circle cx="50" cy="50" r="16" fill="none" stroke="#E5E2D9"/><path d="M50 4V96M4 50H96" stroke="#EEEBE3"/><g class="rsweep"><path d="M50 50 L50 4 A46 46 0 0 1 82.5 17.5 Z" fill="rgba(217,119,87,.38)"/></g><circle class="blip" style="--d:.5s" cx="70" cy="30" r="4.5" fill="#B4472C"/><circle class="blip" style="--d:.9s" cx="28" cy="62" r="4.5" fill="#D97757"/><circle class="blip" style="--d:1.3s" cx="62" cy="76" r="4.5" fill="#8A857A"/></svg>';
+return '<div class="sc"'+D(c.d||0)+'>'+sch(I.team,'เรดาร์ติดตามลูกค้า · ตรวจเบี้ย 3 ราย','จัดคิวแล้ว',1.9)+'<div class="rd"><div class="rdr">'+svg+'</div><div class="rrows">'+rows+'</div></div></div>';}
+function draftCard(c){var one=function(n,d){return '<div class="dr"><span class="dn">ถึง '+n+' · LINE</span><div class="skw" style="--d:1.55s"><div class="sk" style="--d:'+d+'s;width:96%"></div><div class="sk" style="--d:'+(d+0.25)+'s;width:84%"></div><div class="sk" style="--d:'+(d+0.5)+'s;width:55%"></div></div></div>';};
+return '<div class="sc"'+D(0)+'><div class="sc-h"><span class="ic">'+ic(I.doc,20)+'</span><span class="sct">ร่างข้อความตามนิสัยลูกค้าแต่ละคน</span><span class="flip st2" style="--d:1.6s"><span class="fo wavew"><span class="wave"><i></i><i></i><i></i><i></i><i></i></span>กำลังร่าง</span><span class="fi okt">ร่างเสร็จ 2 ฉบับ ✓</span></span></div>'+one('คุณสมชาย ใจดี',0.2)+one('คุณวิภา พูนสุข',0.45)+'</div>';}
+var WF={deck:[[[0,0,3,100,'#921A1C'],[9,12,52,9,'#2A2420'],[9,32,26,24,'#fff',1],[38,32,26,24,'#fff',1],[67,32,26,24,'#fff',1],[9,64,84,6,'#EADFCF'],[9,74,84,6,'#EADFCF'],[9,84,50,6,'#C9A04A']],[[0,0,3,100,'#921A1C'],[9,12,52,9,'#2A2420'],[9,32,15,40,'#fff',1],[26,32,15,40,'#fff',1],[43,32,15,40,'#fff',1],[60,32,15,40,'#F6D9CC',1],[77,32,15,40,'#EEE9E1',1],[9,82,84,7,'#F7E7A3']],[[0,0,3,100,'#921A1C'],[9,12,52,9,'#2A2420'],[9,32,40,50,'#fff',1],[52,32,40,50,'#F4E3E3',1],[9,86,84,5,'#EADFCF']]],a4:[[[0,0,100,6,'#2A2420'],[8,12,55,6,'#2A2420'],[8,24,84,16,'#921A1C'],[8,46,84,5,'#EADFCF'],[8,55,84,5,'#EADFCF'],[8,64,84,5,'#EADFCF'],[8,76,40,14,'#FBF7F0',1],[52,76,40,14,'#FBF7F0',1]]],sq:[[[0,0,100,100,'#921A1C'],[10,9,50,6,'#F2D49B'],[10,19,70,10,'#fff'],[10,36,80,9,'#FBF7F0'],[10,48,80,9,'#FBF7F0'],[10,60,80,9,'#FBF7F0'],[10,72,80,9,'#FBF7F0'],[10,84,80,9,'#FBF7F0']]]};
+function wfCard(v,d0){var arr=WF[v];return arr.map(function(blocks,k){return '<div class="wf '+v+'">'+blocks.map(function(b,i){return '<span class="wb" style="left:'+b[0]+'%;top:'+b[1]+'%;width:'+b[2]+'%;height:'+b[3]+'%;background:'+b[4]+';'+(b[5]?'border:1px solid #EADFCF;':'')+'--d:'+(d0+0.55+k*0.22+i*0.07).toFixed(2)+'s;--x:'+((i%3-1)*18)+'px"></span>';}).join('')+'</div>';}).join('');}
+function brandCard(c){var sw=[['#FBF7F0','ครีม','พื้นหลัง'],['#921A1C','แดงเข้ม','#921A1C'],['#B8892E','ทอง','#B8892E'],['#2A2420','หมึก','ตัวอักษร']].map(function(s,i){return '<span class="sw" style="--d:'+(0.1+i*0.14).toFixed(2)+'s"><i style="background:'+s[0]+'"></i><b>'+s[1]+'</b><small>'+s[2]+'</small></span>';}).join('');
+var shield='<svg class="shield" viewBox="0 0 24 24" width="38" height="38" aria-hidden="true"><path d="M12 2.5L20.5 6V12C20.5 16.8 17 20.2 12 21.5C7 20.2 3.5 16.8 3.5 12V6Z" fill="#E4F2EA" stroke="#2F8F6B" stroke-width="1.6" stroke-linejoin="round"/><path class="tk" d="M8 12.3l3 3 5-6" fill="none" stroke="#2F8F6B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var bd=c.badges.map(function(b,i){return '<span class="bd '+b[1]+'" style="--d:'+(1.5+i*0.18).toFixed(2)+'s">'+b[0]+'</span>';}).join('');
+return '<div class="sc"'+D(0)+'>'+sch(I.brush,c.title,c.tag,1.9)+'<div class="brw"><div class="sws">'+sw+'</div><div class="pdpa2"><span class="shw">'+shield+'</span><span class="pt2"><b>ตรวจ PDPA</b><em>'+c.pdpa+' ✓</em></span></div></div><div class="wfs '+c.wf+'">'+wfCard(c.wf,0.2)+'</div><div class="bds">'+bd+'</div></div>';}
+function dbdCard(c){var rows=REV.map(function(r,i){var w=(r[1]/320*100).toFixed(1);return '<div class="dbr" style="--d:'+(0.15+i*0.2).toFixed(2)+'s"><span class="yr">'+r[0]+'</span><span class="trk"><span class="bf'+(i>2?' hot':'')+'" style="width:'+w+'%;--d:'+(0.25+i*0.2).toFixed(2)+'s"></span></span><span class="vl" style="--d:'+(0.6+i*0.2).toFixed(2)+'s">'+r[1]+' ล้าน</span></div>';}).join('');
+return '<div class="sc"'+D(0)+'>'+sch(I.chart,'ดึงงบจาก DBD Registry · ปี 2564 ถึง 2568','',0)+'<div class="dbrows">'+rows+'</div><div class="bds"><span class="bd g" style="--d:1.3s">228 ล้าน → 320 ล้าน · +40.4%</span><span class="bd c" style="--d:1.5s">โตเฉลี่ย 9% ต่อปี</span><span class="bd y" style="--d:1.7s">งบล่าสุดคือปี 2568</span></div></div>';}
+function renderCard(c){return c.t==='cal'?calCard(c):c.t==='files'?filesCard(c):c.t==='radar'?radarCard(c):c.t==='draft'?draftCard(c):c.t==='line'?lineCard(c):c.t==='brand'?brandCard(c):dbdCard(c);}
+function stageHTML(sp){return '<div class="chips stgw"><button class="think">'+spark(18)+'<span>'+sp.title+'</span><i class="dur">'+sp.dur+'</i>'+ic(I.chev,14)+'</button><div class="stg">'+sp.cards.map(renderCard).join('')+'</div></div>';}
+var STGMAP={
+'0.2':{ms:2500,title:'ตรวจปฏิทินและแฟ้มลูกค้า',dur:'2 วินาที',cards:[{t:'cal'},{t:'files',d:0.35,title:'อ่านแฟ้มและกฎที่เกี่ยวข้อง',icon:I.doc,tag:'บ้านเดียวกัน 2 คน',tagd:1.7,files:[{name:'client-portfolio.md',lines:[['คุณอาทิตย์ ศรีวัฒนกุล · Class A',null,0.4],['คุณปิยะดา · ภรรยา อยู่บ้านเดียวกัน','c',0.8],['พบล่าสุด 47 วันก่อน','r',1.1]]},{name:'fa-rules.md',lines:[['รอบพบ Class A ทุก 15 วัน',null,0.5],['คนบ้านเดียวกัน นัดวันเดียวกัน','c',0.9],['กันบ่ายศุกร์ 2 ช่องไว้เสนอขาย','g',1.2]]}],badges:[['เกินรอบ 32 วัน','r',1.4],['จัดคู่วันเดียวกัน','c',1.6],['กันช่องเสนอขาย','g',1.8]]}]},
+'0.4':{ms:2300,title:'เปิดแฟ้มคุณเจริญ เทียบกับกฎของคุณ',dur:'2 วินาที',cards:[{t:'files',title:'ดึงข้อเท็จจริงจากแฟ้มเดียวกัน',icon:I.doc,tag:'พบข้อห้าม 2 ข้อ',tagd:1.7,files:[{name:'client-portfolio.md',lines:[['คุณเจริญ มากทรัพย์ · Class B',null,0.35],['ก.พ. 2569 ยื่นสุขภาพ ไม่ผ่าน','r',0.7],['พบล่าสุด 28 พ.ย. ขอดู 2 ทางเลือก',null,1.0],['จะแนะนำ คุณสุธรรม ศรีสุข (MD)','c',1.3]]},{name:'fa-rules.md',lines:[['7. ห้ามเสนอสุขภาพซ้ำจนกว่าจะรู้เหตุผล','r',0.85],['8. ไม่รู้ชื่อคนในครอบครัว อย่าเดา',null,1.1],['9. เรื่องกรมธรรม์ของลูกค้าคนหนึ่ง ห้ามพูดกับอีกคน','r',1.4]]}],badges:[['② ห้ามเสนอสุขภาพ','r',1.5],['④ โอกาสใหม่ คุณสุธรรม','c',1.7],['⑤ ข้อมูล PDPA','y',1.9]]}]},
+'1.2':{ms:2300,title:'ตรวจเบี้ยเลยกำหนดทีละราย',dur:'2 วินาที',cards:[{t:'radar',rows:[['ส','คุณสมชาย ใจดี','เลย 29 วัน · ชำระเอง','ต้องโทรวันนี้','c',0.7],['ว','คุณวิภา พูนสุข','เลย 12 วัน · ชำระเอง','ต้องโทรวันนี้','c',1.1],['อ','คุณอรทัย มั่นคง','เลย 8 วัน · หักบัญชี','ห้ามโทรทวง','r',1.5]]}]},
+'1.5':{ms:3300,title:'เปิด LINE แล้วส่งข้อความที่ร่างไว้',dur:'3 วินาที',cards:[{t:'line'}]},
+'1.3':{ms:2100,title:'ร่างข้อความและเปิดพอร์ทัลรอ',dur:'2 วินาที',cards:[{t:'draft'}]},
+'1.7':{ms:2400,title:'เปิดบันทึกการพบคุณศุภชัย',dur:'2 วินาที',cards:[{t:'files',title:'ค้นบันทึกการพบและคำรับปาก',icon:I.doc,tag:'ค้างส่ง 7 วัน',tagd:1.7,files:[{name:'บันทึกการพบ 24 พ.ย. 2569',lines:[['เปลี่ยนงานใหม่ รายได้เพิ่มขึ้น',null,0.4],['กังวลค่าเทอมลูกใน 5 ปี','c',0.75],['ขอดูแผนการศึกษา 2 ทางเลือก',null,1.05]]},{name:'คำรับปากที่ค้าง',lines:[['ส่งแผนการศึกษา ภายใน 4 ธ.ค.','r',0.6],['วันนี้ 11 ธ.ค. เลยมา 7 วัน','r',1.0],['รุ่นพี่ของคุณอาทิตย์','y',1.35]]}],badges:[['เลยกำหนด 7 วัน','r',1.4],['ไม่มีข้อมูลรายได้ใหม่','y',1.6],['เกี่ยวกับนัดวันจันทร์','c',1.8]]}]},
+'2.2':{ms:2500,title:'เตรียมสไลด์: สไตล์แบรนด์ ข้อห้าม และการจัดหน้า',dur:'2 วินาที',cards:[{t:'brand',title:'ประกอบสไลด์ 3 หน้า',tag:'พร้อมเปิดสไลด์',pdpa:'ไม่เปิดเผยข้อมูลลูกค้าจริง',wf:'deck',badges:[['ใช้ brand-style-guide.md','c'],['หน้า 2 ข้ามหมวดสุขภาพ ตามข้อห้าม ②','r'],['ตัวเลขดึงจากแฟ้มจริง','g']]}]},
+'2.5':{ms:2300,title:'จัดหน้า A4 และตรวจตัวเลขกับสไลด์',dur:'2 วินาที',cards:[{t:'brand',title:'ประกอบสรุปหน้าเดียว',tag:'ตัวเลขตรงกัน',pdpa:'เก็บในเครื่องเท่านั้น',wf:'a4',badges:[['268,000 ตรงกับสไลด์','g'],['2.4 ล้านบาท ตรงกัน','g'],['3 ฉบับ ตรงกัน','g']]}]},
+'2.7':{ms:2300,title:'ทำภาพโพสต์ 1:1 และตรวจข้อมูลลูกค้า',dur:'2 วินาที',cards:[{t:'brand',title:'ประกอบภาพโพสต์ Facebook',tag:'พร้อมโพสต์',pdpa:'ไม่มีชื่อและตัวเลขลูกค้า',wf:'sq',badges:[['ชื่อลูกค้า 0 ราย','g'],['ตัวเลขลูกค้า 0 ตัว','g'],['ขนาด 1:1','c']]}]},
+'3.2':{ms:2500,title:'ดึงข้อมูล DBD และอ่านแฟ้มลูกค้า',dur:'2 วินาที',cards:[{t:'files',title:'ข้อมูลเปิด DBD เทียบกับแฟ้มของคุณ',icon:I.chart,tag:'มีกำลังซื้อจริง',tagd:1.8,files:[{name:'dbd-cache.md · บจก. ศรีสุข กรุ๊ป',lines:[['ค้าส่งวัสดุก่อสร้าง · ก่อตั้ง 2551',null,0.4],['รายได้ 320 ล้านบาท (ปี 2568)','g',0.75],['กรรมการ 3 คน · ลงนามได้คนเดียว 1 คน','r',1.1],['หนี้สินรวม 140 ล้านบาท',null,1.4]]},{name:'client-portfolio.md',lines:[['คุณเจริญ · แนะนำคุณสุธรรม','c',0.9],['คุณอรทัย · ทำงานที่เดียวกัน','y',1.25]]}],badges:[['คนตัดสินใจจริง','r',1.5],['ห้ามพูดข้ามลูกค้า','y',1.7],['งบช้า 1 ปี','c',1.9]]}]},
+'3.4':{ms:2400,title:'คำนวณการเติบโตจาก dbd-cache.md',dur:'2 วินาที',cards:[{t:'dbd'}]}
+};
+
+var LMSG={sc:'สวัสดีค่ะคุณสมชาย เบี้ยงวดล่าสุดยังไม่เข้าระบบนะคะ ถ้าชำระภายในวันอาทิตย์ที่ 13 ธ.ค. ความคุ้มครองจะเดินต่อตามปกติ สะดวกให้ส่งลิงก์ชำระให้เลยไหมคะ',wi:'สวัสดีค่ะคุณวิภา แจ้งเตือนเบี้ยงวดวันที่ 29 พ.ย. นะคะ ตอนนี้ยังอยู่ในระยะผ่อนผัน ชำระได้ถึงวันที่ 30 ธ.ค. สะดวกช่องทางไหนบอกได้เลยค่ะ'};
+function linePane(name,msg,time,t0,dim){var snip=msg.slice(0,26)+'…';
+return '<div class="lp'+(dim?' lp2':'')+'"><div class="lph"><span class="lbk">'+ic('<path d="M15 5l-7 7 7 7"/>',20)+'</span><b>'+name+'</b><span class="lhi">'+ic('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A15 15 0 0 1 4 5a1 1 0 0 1 1-1z"/>',19)+ic(I.menu,19)+'</span></div>'
++'<div class="lpc"><span class="dchip">วันนี้ · ศ. 11 ธ.ค. 2569</span><div class="lrow" style="--d:'+t0+'s"><span class="lstat"><small>ส่งแล้ว ✓</small><time>'+time+'</time></span><div class="lbub">'+msg+'</div></div></div>'
++'<div class="lpf"><span class="lpl">+</span><span class="lin flip" style="--d:'+(t0-0.1).toFixed(2)+'s"><span class="fo snip">'+snip+'</span><span class="fi ph2">Aa</span></span><span class="lsend" style="--d:'+(t0-0.25).toFixed(2)+'s">'+ic(I.send,17)+'</span></div></div>';}
+function lineCard(c){return '<div class="sc"'+D(0)+'>'+sch(I.chat,'ส่งผ่าน LINE ให้ 2 ราย','ส่งแล้ว 2 จาก 2 ✓',2.7)+'<div class="lps">'+linePane('คุณสมชาย ใจดี',LMSG.sc,'15:42',0.7,false)+linePane('คุณวิภา พูนสุข',LMSG.wi,'15:43',2.0,true)+'</div></div>';}
+
 (function(){
 function $(s){return document.querySelector(s);}
 function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
@@ -423,13 +707,14 @@ $('#bPrev').innerHTML=ic(I.prev.replace('M15 5l-7 7 7 7','M5 15l7-7 7 7'),16);$(
 var ROLES=[['เลขาฯ ที่ลืมไม่เป็น','จำลูกค้าได้ทุกคน จำผลิตภัณฑ์ได้ทุกตัว จำตารางคุณได้ทุกวัน','บทที่ 1 และ 2',I.cal,'#C2603E'],['โค้ชส่วนตัว','โคลนนิ่งสมองของคุณมาไว้ใน AI เป็นผู้ช่วยและโค้ชของคุณ','',I.brain,'#3E5C76'],['ผู้ช่วยหัวหน้าทีม','ก็อปตัวคุณเองให้ AI สิ่งที่ต้องทวงทีมซ้ำทุกวัน เขาคิดให้ วางแผนให้','',I.team,'#6B5B8E'],['ครีเอทีฟ','ทำสไลด์ ทำภาพโพสต์ ตรงแบรนด์คุณทุกชิ้น','บทที่ 3',I.brush,'#921A1C'],['นักวิเคราะห์','หาข้อมูลได้ทุกบริษัท เจาะได้ทุกกรรมการ','บทที่ 4',I.chart,'#2F6B5B']];
 $('#roles').innerHTML=ROLES.map(function(r){return '<div class="role"><div class="av" style="background:'+r[4]+'">'+ic(r[3],22)+'</div><h3>'+r[0]+'</h3><p>'+r[1]+'</p><div class="tg'+(r[2]?'':' off')+'">'+(r[2]?'ดูทำงานจริงใน'+r[2]:'อ่านแฟ้มชุดเดียวกัน')+'</div></div>';}).join('');
 // map
-(function(){var N={su:[180,95,'คุณสุธรรม ศรีสุข','MD · ว่าที่ลูกค้า · บทที่ 4'],ja:[180,235,'คุณเจริญ มากทรัพย์','ฝ่ายจัดซื้อ · Class B · บทที่ 1, 3'],on:[180,375,'คุณอรทัย มั่นคง','ฝ่ายบุคคล · หักบัญชี · บทที่ 2'],ar:[742,262,'คุณอาทิตย์ ศรีวัฒนกุล','Class A · เกินรอบ 32 วัน'],pi:[912,262,'คุณปิยะดา ศรีวัฒนกุล','ภรรยา · Class B'],sp:[742,82,'คุณศุภชัย ดีตระกูล','Class B · ค้างส่งแผน'],sc:[912,82,'คุณสมชาย ใจดี','ชำระเอง · เหลือ 2 วัน'],wi:[912,410,'คุณวิภา พูนสุข','ชำระเอง · เลย 12 วัน']};
-var E=[['ja','su','แนะนำให้รู้จัก'],['ja','on','ทำงานที่เดียวกัน'],['ar','pi','บ้านเดียวกัน'],['sp','ar','รุ่นพี่'],['sc','sp','ลูกน้องเก่า'],['wi','pi','เพื่อนสนิท']];
-var s='<svg viewBox="0 0 1010 460" font-family="Noto Sans Thai, sans-serif"><rect x="40" y="30" width="280" height="410" rx="18" fill="#FBF6F1" stroke="#EAD9CC"/><text x="58" y="56" font-size="13" font-weight="700" fill="#921A1C">บจก. ศรีสุข กรุ๊ป จำกัด</text><rect x="650" y="200" width="352" height="124" rx="18" fill="#F4F6F8" stroke="#D6DEE6"/><text x="666" y="222" font-size="13" font-weight="700" fill="#3E5C76">บ้านศรีวัฒนกุล</text>';
-Object.keys(N).forEach(function(k){var n=N[k];s+='<line x1="505" y1="235" x2="'+n[0]+'" y2="'+n[1]+'" stroke="#E5C9BB" stroke-dasharray="4 5"/>';});
-E.forEach(function(e){var a=N[e[0]],b=N[e[1]],mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;s+='<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="#1C1B18" stroke-width="1.6"/><rect x="'+(mx-46)+'" y="'+(my-11)+'" width="92" height="22" rx="11" fill="#1C1B18"/><text x="'+mx+'" y="'+(my+4.5)+'" font-size="11.5" text-anchor="middle" fill="#fff">'+e[2]+'</text>';});
-s+='<circle cx="505" cy="235" r="92" fill="#fff" stroke="#D97757" stroke-width="2"/><g transform="translate(485,160) scale(.4)">'+spark(100).replace(/<\/?svg[^>]*>/g,'')+'</g><text x="505" y="232" text-anchor="middle" font-size="15" font-weight="700" fill="#1C1B18">แฟ้มลูกค้าชุดเดียว</text><text x="505" y="254" text-anchor="middle" font-size="12" fill="#6B6860">client-portfolio.md</text><text x="505" y="276" text-anchor="middle" font-size="12" fill="#D97757" font-weight="600">ทีม AI 5 บทบาทอ่านร่วมกัน</text>';
-Object.keys(N).forEach(function(k){var n=N[k];s+='<rect x="'+(n[0]-82)+'" y="'+(n[1]-25)+'" width="164" height="50" rx="12" fill="#fff" stroke="#D9D4C8"/><text x="'+n[0]+'" y="'+(n[1]-4)+'" text-anchor="middle" font-size="14" font-weight="700" fill="#1C1B18">'+n[2]+'</text><text x="'+n[0]+'" y="'+(n[1]+14)+'" text-anchor="middle" font-size="11" fill="#6B6860">'+n[3]+'</text>';});
+(function(){var N={su:[190,98,'คุณสุธรรม ศรีสุข','MD · ว่าที่ลูกค้า · บทที่ 4'],ja:[190,238,'คุณเจริญ มากทรัพย์','จัดซื้อ · Class B · บทที่ 1, 3'],on:[190,378,'คุณอรทัย มั่นคง','ฝ่ายบุคคล · หักบัญชี · บทที่ 2'],ar:[760,262,'คุณอาทิตย์ ศรีวัฒนกุล','Class A · เกินรอบ 32 วัน'],pi:[985,262,'คุณปิยะดา ศรีวัฒนกุล','ภรรยา · Class B'],sp:[760,82,'คุณศุภชัย ดีตระกูล','Class B · ค้างส่งแผน'],sc:[985,82,'คุณสมชาย ใจดี','ชำระเอง · เหลือ 2 วัน'],wi:[985,410,'คุณวิภา พูนสุข','ชำระเอง · เลย 12 วัน']};
+var HX=540,HY=235;
+var E=[['ja','su','แนะนำให้รู้จัก',0],['ja','on','ทำงานที่เดียวกัน',0],['ar','pi','บ้านเดียวกัน',-44],['sp','ar','รุ่นพี่',0],['sc','sp','ลูกน้องเก่า',-44],['wi','pi','เพื่อนสนิท',0]];
+var s='<svg viewBox="0 0 1110 470" font-family="Noto Sans Thai, sans-serif"><rect x="40" y="32" width="300" height="410" rx="18" fill="#FBF6F1" stroke="#EAD9CC"/><text x="58" y="60" font-size="16" font-weight="700" fill="#921A1C">บจก. ศรีสุข กรุ๊ป จำกัด</text><rect x="645" y="196" width="450" height="132" rx="18" fill="#F4F6F8" stroke="#D6DEE6"/><text x="663" y="222" font-size="16" font-weight="700" fill="#3E5C76">บ้านศรีวัฒนกุล</text>';
+Object.keys(N).forEach(function(k){var n=N[k];s+='<line x1="'+HX+'" y1="'+HY+'" x2="'+n[0]+'" y2="'+n[1]+'" stroke="#E5C9BB" stroke-dasharray="4 5"/>';});
+E.forEach(function(e){var a=N[e[0]],b=N[e[1]],mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2+e[3];s+='<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="#1C1B18" stroke-width="1.8"/><rect x="'+(mx-58)+'" y="'+(my-13)+'" width="116" height="26" rx="13" fill="#1C1B18"/><text x="'+mx+'" y="'+(my+5)+'" font-size="14" text-anchor="middle" fill="#fff">'+e[2]+'</text>';});
+s+='<circle cx="'+HX+'" cy="'+HY+'" r="94" fill="#fff" stroke="#D97757" stroke-width="2"/><g transform="translate('+(HX-20)+',158) scale(.4)">'+spark(100).replace(/<\/?svg[^>]*>/g,'')+'</g><text x="'+HX+'" y="232" text-anchor="middle" font-size="17" font-weight="700" fill="#1C1B18">แฟ้มลูกค้าชุดเดียว</text><text x="'+HX+'" y="254" text-anchor="middle" font-size="13.5" fill="#6B6860">client-portfolio.md</text><text x="'+HX+'" y="277" text-anchor="middle" font-size="14" fill="#D97757" font-weight="600">ทีม AI 5 บทบาทอ่านร่วมกัน</text>';
+Object.keys(N).forEach(function(k){var n=N[k];s+='<rect x="'+(n[0]-102)+'" y="'+(n[1]-28)+'" width="204" height="56" rx="12" fill="#fff" stroke="#D9D4C8"/><text x="'+n[0]+'" y="'+(n[1]-5)+'" text-anchor="middle" font-size="16" font-weight="700" fill="#1C1B18">'+n[2]+'</text><text x="'+n[0]+'" y="'+(n[1]+16)+'" text-anchor="middle" font-size="12.5" fill="#6B6860">'+n[3]+'</text>';});
 $('#map').innerHTML=s+'</svg>';})();
 // knowledge + chats
 $('#kfs').innerHTML=Object.keys(KF).map(function(k){return '<button class="kf" data-kf="'+k+'"><span class="doc">MD</span>'+k+'</button>';}).join('');
@@ -443,13 +728,14 @@ function layout(){BEAT=Math.max(340,Math.round(window.innerHeight*0.55));story.s
 function gNow(){var y=window.scrollY-story.offsetTop;if(y<0)return -1;return Math.min(total-1,Math.floor(y/BEAT));}
 function emptyHTML(c){return '<div class="empty">'+spark(40)+'<h2>'+c.role+' พร้อมทำงานค่ะ</h2><p>'+c.sub+'</p><span class="tag">'+c.tag+'</span></div>';}
 var ACT='<div class="actions"><span class="iconbtn" title="คัดลอก">'+ic(I.copy,16)+'</span><span class="iconbtn" title="ถูกใจ">'+ic(I.up,16)+'</span><span class="iconbtn" title="ไม่ถูกใจ">'+ic(I.down,16)+'</span><span class="iconbtn" title="ลองใหม่">'+ic(I.retry,16)+'</span></div>';
-function aiHTML(b){var h='',d=0.1;if(b.tools){h+='<div class="chips"><button class="think">'+spark(16)+'<span>'+b.think+'</span>'+ic(I.chev,14)+'</button>';b.tools.forEach(function(t,k){var dl=(0.5+k*0.35).toFixed(2);h+='<div class="chip" style="animation-delay:'+(k*0.35).toFixed(2)+'s"><span class="spin" style="animation-delay:0s,'+dl+'s"></span><span class="ok" style="animation-delay:'+dl+'s">'+ic(I.check,14)+'</span>'+t+'</div>';});h+='</div>';d=0.5+b.tools.length*0.35;}
+function aiHTML(b,ci,bi){var sp=STGMAP[ci+'.'+bi];if(sp){return stageHTML(sp)+'<div class="body" style="animation-delay:'+(sp.ms/1000).toFixed(2)+'s">'+b.h+(b.end?ACT:'')+'</div>';}var h='',d=0.1;if(b.tools){h+='<div class="chips"><button class="think">'+spark(16)+'<span>'+b.think+'</span>'+ic(I.chev,14)+'</button>';b.tools.forEach(function(t,k){var dl=(0.5+k*0.35).toFixed(2);h+='<div class="chip" style="animation-delay:'+(k*0.35).toFixed(2)+'s"><span class="spin" style="animation-delay:0s,'+dl+'s"></span><span class="ok" style="animation-delay:'+dl+'s">'+ic(I.check,14)+'</span>'+t+'</div>';});h+='</div>';d=0.5+b.tools.length*0.35;}
 return h+'<div class="body" style="animation-delay:'+d.toFixed(2)+'s">'+b.h+(b.end?ACT:'')+'</div>';}
 function addBeat(ci,i,anim){var c=CH[ci],b=c.beats[i];if(b.t==='empty'){inner.innerHTML=emptyHTML(c);if(!anim)inner.firstChild.classList.add('noanim');return;}
-var e=inner.querySelector('.empty');if(e)e.remove();var el=document.createElement('div');el.className='msg '+b.t+(anim?'':' noanim');el.setAttribute('data-bi',i);el.innerHTML=b.t==='user'?'<div class="b">'+b.h+'</div>':aiHTML(b);inner.appendChild(el);
-if(anim&&b.open&&wide()){clearTimeout(timer);var dl=b.tools?(0.9+b.tools.length*0.35)*1000:700;timer=setTimeout(function(){if(st.ci===ci&&st.bi>=i)openArt(b.open,0);},dl);}
+var e=inner.querySelector('.empty');if(e)e.remove();var el=document.createElement('div');el.className='msg '+b.t+(anim?'':' noanim');el.setAttribute('data-bi',i);el.innerHTML=b.t==='user'?'<div class="b">'+b.h+'</div>':aiHTML(b,ci,i);inner.appendChild(el);
+var spx=STGMAP[ci+'.'+i];if(anim&&spx&&b.t==='ai'){var bd=el.querySelector('.body');if(bd){bd.style.display='none';setTimeout(function(){bd.style.display='';toBottom(true);},spx.ms);}}
+if(anim&&b.open&&wide()){clearTimeout(timer);var sp0=STGMAP[ci+'.'+i];var dl=sp0?sp0.ms+150:(b.tools?(0.9+b.tools.length*0.35)*1000:700);timer=setTimeout(function(){if(st.ci===ci&&st.bi>=i)openArt(b.open,0);},dl);}
 toBottom(anim);}
-function toBottom(anim){var go=function(){thread.scrollTo({top:thread.scrollHeight,behavior:anim?'smooth':'auto'});};go();if(anim){setTimeout(go,600);setTimeout(go,1600);setTimeout(go,2400);}}
+function toBottom(anim){var go=function(){thread.scrollTo({top:thread.scrollHeight,behavior:anim?'smooth':'auto'});};go();if(anim){setTimeout(go,600);setTimeout(go,1600);setTimeout(go,2400);setTimeout(go,3300);setTimeout(go,4200);}}
 function buildChapter(ci,bi){closeArt();clearTimeout(timer);inner.innerHTML='';for(var i=0;i<bi;i++)addBeat(ci,i,false);addBeat(ci,bi,true);
 var c=CH[ci];$('#crumb').innerHTML='ทีม AI ส่วนตัว · FA &nbsp;/&nbsp; <b>'+c.role+' · '+c.chat+'</b>';$('#sbadge').textContent=c.slide;$('#ph').textContent='ตอบกลับ'+c.role+'…';
 $$('.chatitem').forEach(function(x,k){x.classList.toggle('on',k===ci);});}
@@ -463,13 +749,13 @@ function goBeat(t){if(t<0){window.scrollTo({top:0,behavior:'smooth'});return;}if
 function next(){var g=gNow();if(g>=total-1){stopPlay();goBeat(total);return;}goBeat(g+1);}
 function prev(){goBeat(gNow()-1);}
 function stopPlay(){if(play){clearInterval(play);play=null;$('#bPlay').classList.remove('on');}}
-$('#bNext').onclick=next;$('#bPrev').onclick=prev;$('#bPlay').onclick=function(){if(play){stopPlay();return;}this.classList.add('on');next();play=setInterval(next,3400);};
+$('#bNext').onclick=next;$('#bPrev').onclick=prev;$('#bPlay').onclick=function(){if(play){stopPlay();return;}this.classList.add('on');next();play=setInterval(next,5200);};
 // artifacts
 function openArt(id,p){art=id;page=p||0;app.classList.add('art-open');renderPanel();}
 function closeArt(){art=null;app.classList.remove('art-open');panel.classList.remove('fs');document.body.classList.remove('fsmode');}
 function renderPanel(){var A=ART[art],n=A.pages.length;$('#pIco').innerHTML=ic(A.icon,18);$('#pT').textContent=A.title;$('#pS').textContent=n>1?('หน้า '+(page+1)+' จาก '+n+' · ใช้ลูกศรซ้ายขวาเปลี่ยนหน้า'):A.sub;
 var sg=$('#stage');sg.className='stage st-'+art;sg.innerHTML=A.pages[page]();$('#pager').style.display=n>1?'flex':'none';$('#pNum').textContent=(page+1)+' / '+n;
-$('#strip').innerHTML=n>1?A.pages.map(function(f,i){return '<div data-sp="'+i+'" class="'+(i===page?'on':'')+'">'+f()+'</div>';}).join(''):'';}
+$('#strip').innerHTML=(art==='deck'?'<div class="mhint">เลื่อนดูสไลด์ไปทางซ้ายขวา หรือหมุนจอเป็นแนวนอนเพื่อให้อ่านง่ายขึ้น</div>':'')+(n>1?A.pages.map(function(f,i){return '<div data-sp="'+i+'" class="'+(i===page?'on':'')+'">'+f()+'</div>';}).join(''):'');}
 function turn(d){if(!art)return;var n=ART[art].pages.length;page=(page+d+n)%n;renderPanel();}
 $('#pPrev').onclick=function(){turn(-1);};$('#pNext').onclick=function(){turn(1);};$('#pX').onclick=closeArt;$('#pFs').onclick=function(){panel.classList.toggle('fs');document.body.classList.toggle('fsmode',panel.classList.contains('fs'));};
 // modal
